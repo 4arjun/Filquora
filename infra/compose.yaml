@@ -1,0 +1,141 @@
+name: filquora-ingestion
+x-runtime: &runtime
+  image: filquora-service:dev
+  read_only: true
+  user: "10001:10001"
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 80
+  mem_limit: 512m
+  tmpfs: ["/tmp:size=320m,mode=1777,noexec,nosuid,nodev"]
+x-env: &env
+  FILQUORA_DATABASE_URL: postgresql+psycopg://fq_runtime_login:${FQ_RUNTIME_DB_SECRET}@db/filquora
+  FQ_S3_ENDPOINT: http://store:9000
+  FQ_STAGING_BUCKET: fq-stage
+  FQ_ORIGINAL_BUCKET: fq-original
+  AWS_EC2_METADATA_DISABLED: "true"
+  FQ_VAULT_SOCKET: /vault/password.sock
+  FQ_LAUNCHER_SOCKET: /launcher/inspection.sock
+services:
+  db:
+    image: postgres:18-bookworm@sha256:194e55feb2597b1465dbee81cc9fd8d204566cd2eb42c8d22fd6c931a38781b1
+    environment:
+      POSTGRES_PASSWORD: ${FQ_ADMIN_DB_SECRET}
+      POSTGRES_DB: filquora
+    volumes: [pg:/var/lib/postgresql]
+    networks: [private]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres","-d","filquora"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  store:
+    image: filquora-minio:dev
+    environment:
+      MINIO_ROOT_USER: fq-local-admin
+      MINIO_ROOT_PASSWORD: ${FQ_ADMIN_S3_SECRET}
+    volumes: [objects:/data]
+    networks: [private,edge]
+    ports: ["127.0.0.1:8910:9000"]
+  policies:
+    image: filquora-mc:dev
+    networks: [private]
+    environment:
+      MINIO_ROOT_USER: fq-local-admin
+      MINIO_ROOT_PASSWORD: ${FQ_ADMIN_S3_SECRET}
+      FQ_API_S3_SECRET: ${FQ_API_S3_SECRET}
+      FQ_WORKER_S3_SECRET: ${FQ_WORKER_S3_SECRET}
+      FQ_CLEANUP_S3_SECRET: ${FQ_CLEANUP_S3_SECRET}
+    depends_on: [store]
+  migrate:
+    image: filquora-service:dev
+    networks: [private]
+    environment:
+      FILQUORA_DATABASE_URL: postgresql+psycopg://postgres:${FQ_ADMIN_DB_SECRET}@db/filquora
+      FQ_RUNTIME_DB_SECRET: ${FQ_RUNTIME_DB_SECRET}
+      FQ_DISPATCH_DB_SECRET: ${FQ_DISPATCH_DB_SECRET}
+      FQ_CLEANUP_DB_SECRET: ${FQ_CLEANUP_DB_SECRET}
+    command: ["sh","-ec","chown 10001:10001 /vault; python -m filquora_worker.admin bootstrap"]
+    volumes: [vault:/vault]
+    depends_on:
+      db: {condition: service_healthy}
+  launcher:
+    image: filquora-launcher:dev
+    network_mode: none
+    read_only: true
+    environment:
+      FQ_SANDBOX_IMAGE: ${FQ_SANDBOX_IMAGE}
+      FQ_LAUNCHER_SOCKET: /launcher/inspection.sock
+    volumes: [launcher:/launcher, "/var/run/docker.sock:/var/run/docker.sock"]
+    healthcheck:
+      test: ["CMD","test","-S","/launcher/inspection.sock"]
+      interval: 2s
+      retries: 20
+  vault:
+    <<: *runtime
+    network_mode: none
+    environment: {FQ_VAULT_SOCKET: /vault/password.sock}
+    volumes: [vault:/vault]
+    command: ["python","-m","filquora_ingestion.secrets"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+  api:
+    <<: *runtime
+    environment:
+      <<: *env
+      AWS_ACCESS_KEY_ID: fq-api
+      AWS_SECRET_ACCESS_KEY: ${FQ_API_S3_SECRET}
+      FQ_PUBLIC_S3_ENDPOINT: http://127.0.0.1:8910
+      FQ_DIRECT_VERIFIED: "1"
+      FQ_ENV: development
+      FQ_BIND: 0.0.0.0
+    command: ["python","-m","filquora_api.app"]
+    volumes: [vault:/vault]
+    networks: [edge,private]
+    ports: ["127.0.0.1:8108:8108"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      policies: {condition: service_completed_successfully}
+      vault: {condition: service_started}
+      worker: {condition: service_healthy}
+  worker:
+    <<: *runtime
+    networks: [private]
+    environment:
+      <<: *env
+      AWS_ACCESS_KEY_ID: fq-worker
+      AWS_SECRET_ACCESS_KEY: ${FQ_WORKER_S3_SECRET}
+      FQ_DISPATCH_DATABASE_URL: postgresql+psycopg://fq_dispatch_login:${FQ_DISPATCH_DB_SECRET}@db/filquora
+    volumes: [launcher:/launcher:ro,vault:/vault:ro]
+    command: ["python","-m","filquora_worker.ingest_worker"]
+    restart: on-failure:3
+    healthcheck:
+      test: ["CMD","test","-f","/tmp/profile-ready"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      launcher: {condition: service_healthy}
+      policies: {condition: service_completed_successfully}
+  cleanup:
+    <<: *runtime
+    networks: [private]
+    environment:
+      <<: *env
+      AWS_ACCESS_KEY_ID: fq-cleanup
+      AWS_SECRET_ACCESS_KEY: ${FQ_CLEANUP_S3_SECRET}
+      FQ_CLEANUP_DATABASE_URL: postgresql+psycopg://fq_cleanup_login:${FQ_CLEANUP_DB_SECRET}@db/filquora
+    command: ["python","-m","filquora_ingestion.reconcile"]
+    restart: on-failure:3
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      policies: {condition: service_completed_successfully}
+networks:
+  private: {internal: true}
+  edge: {}
+volumes:
+  objects: {}
+  pg: {}
+  vault: {}
+  launcher: {}

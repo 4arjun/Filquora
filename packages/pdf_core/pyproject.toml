@@ -2,7 +2,7 @@
 name = "filquora-pdf-core"
 version = "1.0.0"
 requires-python = ">=3.11,<3.12"
-dependencies = ["filquora-financial-types", "filquora-contracts","filquora-geometry","pypdf==7.1.1","pypdfium2==5.15.2","pillow==13.0.0"]
+dependencies = ["cryptography==50.0.2", "filquora-financial-types", "filquora-contracts","filquora-geometry","pypdf==7.1.1","pypdfium2==5.15.2","pillow==13.0.0"]
 
 [build-system]
 requires = ["uv_build==0.12.10"]

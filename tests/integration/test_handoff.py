@@ -57,8 +57,16 @@ def test_module_boundaries() -> None:
         "contracts": {"geometry", "financial_types"},
         "pdf_core": {"contracts", "geometry", "financial_types"},
         "evaluation": {"financial_types"},
-        "api": {"contracts"},
-        "worker": {"contracts", "geometry", "pdf_core", "evaluation", "financial_types"},
+        "ingestion": {"contracts"},
+        "api": {"contracts", "ingestion"},
+        "worker": {
+            "ingestion",
+            "contracts",
+            "geometry",
+            "pdf_core",
+            "evaluation",
+            "financial_types",
+        },
     }
     for path in [
         *ROOT.glob("packages/*/src/filquora_*/*.py"),

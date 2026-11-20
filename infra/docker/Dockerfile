@@ -3,6 +3,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy
 WORKDIR /work
 RUN python -m pip install --no-cache-dir uv==0.12.10
 COPY pyproject.toml uv.lock .python-version ./
+COPY packages/ingestion/pyproject.toml packages/ingestion/
 COPY packages/contracts/pyproject.toml packages/contracts/
 COPY packages/geometry/pyproject.toml packages/geometry/
 COPY packages/pdf_core/pyproject.toml packages/pdf_core/

@@ -5,7 +5,7 @@ members = ["packages/*", "apps/*"]
 required-version = "==0.12.10"
 
 [dependency-groups]
-dev = ["pytest==9.2.0", "hypothesis==6.170.16", "ruff==0.17.6", "mypy==2.4.1", "uv_build==0.12.10"]
+dev = ["httpx==0.28.1", "pytest==9.2.0", "hypothesis==6.170.16", "ruff==0.17.6", "mypy==2.4.1", "uv_build==0.12.10"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -24,8 +24,8 @@ strict = true
 files = ["packages", "apps", "scripts", "tests"]
 explicit_package_bases = true
 plugins = ["pydantic.mypy"]
-mypy_path = ["packages/contracts/src", "packages/geometry/src", "packages/financial_types/src", "packages/pdf_core/src", "packages/evaluation/src", "apps/worker/src", "apps/api/src"]
+mypy_path = ["packages/ingestion/src", "packages/contracts/src", "packages/geometry/src", "packages/financial_types/src", "packages/pdf_core/src", "packages/evaluation/src", "apps/worker/src", "apps/api/src"]
 
 [[tool.mypy.overrides]]
-module = ["reportlab.*", "pypdfium2.*"]
+module = ["boto3.*","botocore.*","reportlab.*", "pypdfium2.*"]
 ignore_missing_imports = true

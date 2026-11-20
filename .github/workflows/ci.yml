@@ -1,4 +1,4 @@
-name: Part 1
+name: Filquora
 on: [push, pull_request]
 permissions:
   contents: read
@@ -23,6 +23,22 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/tools"
           "$RUNNER_TEMP/tools/bin/pip" install uv==0.12.10
           echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
-      - run: uv sync --locked --all-packages --group dev
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ~/.cache/filquora
+          key: cpython-${{ runner.os }}-${{ runner.arch }}-9120e0a653868f6e3698d36cdd99e5a58903ec9469e448f21d98f7b16d8fa290-${{ hashFiles('scripts/verify/macos-python.sh') }}
+      - run: bash scripts/verify/macos-python.sh
+      - run: uv sync --locked --all-packages --group dev --python "$UV_PYTHON"
+      - run: uv run --locked python -c 'import ssl, pypdf, pypdfium2, psycopg, cryptography, fastapi; print(ssl.OPENSSL_VERSION)'
       - run: uv build --all-packages
       - run: sh scripts/verify/gates.sh
+
+  ingestion:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: sh scripts/ingestion/dev.sh up
+      - run: python3 scripts/ingestion/smoke.py tests/synthetic/raster-control.pdf
+      - run: sh scripts/ingestion/dev.sh down
+        if: always()
