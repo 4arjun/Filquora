@@ -10,7 +10,17 @@ if [[ ! -x "$prefix/bin/python3.11" ]]; then
  echo "$digest  python-source.tar.xz" | shasum -a 256 -c -
  tar xf python-source.tar.xz
  cd "Python-$version"
- ./configure --prefix="$prefix" --with-openssl="$(brew --prefix openssl@3)" --with-openssl-rpath=auto --with-ensurepip=install
+ ssl_prefix="$(brew --prefix openssl@3)"
+ # Apple's linker accepts -rpath and Homebrew dylibs have absolute install names.
+ # CPython 3.11's automatic OpenSSL rpath probe can select GNU linker flags.
+ export CPPFLAGS="-I$ssl_prefix/include"
+ export LDFLAGS="-L$ssl_prefix/lib -Wl,-rpath,$ssl_prefix/lib"
+ export PKG_CONFIG_PATH="$ssl_prefix/lib/pkgconfig"
+ ./configure --prefix="$prefix" --with-openssl="$ssl_prefix" --with-openssl-rpath=no --with-ensurepip=install
+ if ! grep -q '^MODULE__SSL_STATE=yes' Makefile; then
+   grep -A45 'whether OpenSSL provides required ssl module APIs' config.log | head -50
+   exit 1
+ fi
  make -j"$(sysctl -n hw.ncpu)"
  make install
 fi
