@@ -1,0 +1,19 @@
+[project]
+name = "filquora-worker"
+version = "1.0.0"
+requires-python = ">=3.11,<3.12"
+dependencies = ["filquora-financial-types", "filquora-pdf-core","filquora-contracts","filquora-geometry","filquora-evaluation","reportlab==5.1.0","pillow==13.0.0","pypdf==7.1.1","pydantic==2.14.4"]
+
+[build-system]
+requires = ["uv_build==0.12.10"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+filquora-financial-types = { workspace = true }
+filquora-pdf-core = { workspace = true }
+filquora-contracts = { workspace = true }
+filquora-geometry = { workspace = true }
+filquora-evaluation = { workspace = true }
+
+[project.scripts]
+filquora = "filquora_worker.cli:main"

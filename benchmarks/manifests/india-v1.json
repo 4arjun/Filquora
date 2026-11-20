@@ -1,0 +1,68 @@
+{
+  "schema_version": "1",
+  "documents": [
+    {
+      "company": "Larsen & Toubro",
+      "filing_type": "Quarter and year-end financial results",
+      "country": "IN",
+      "framework": "Indian corporate financial results / Ind AS",
+      "official_url": "https://investors.larsentoubro.com/upload/Quarterly/FY2025QuarterlyFinancial%20Results%20March%202025.pdf",
+      "publication_date": "2025-05-08",
+      "reporting_date": "2025-03-31",
+      "sha256": "a77115fa5d78c11ec657321771d8c70342fe40053f542aa193d51e31e5374fc0",
+      "page_count": 10,
+      "format": "PDF 1.7, first page A3",
+      "usage": "Issuer publication. Link and verify privately. Redistribution and annotation reuse rights require review.",
+      "tags": [
+        "G01",
+        "G15"
+      ],
+      "tag_basis": "coverage targets",
+      "annotation_status": "unannotated",
+      "review_status": "identity_verified",
+      "verified_date": "2026-11-20"
+    },
+    {
+      "company": "HDFC Bank",
+      "filing_type": "Integrated annual report",
+      "country": "IN",
+      "framework": "Indian banking / statutory annual reporting",
+      "official_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/annual-reports/2024-25/HDFC_Bank_Annual_Report_2024_25-310202.pdf",
+      "publication_date": "2025-07-14",
+      "reporting_date": "2025-03-31",
+      "sha256": "2a1879eee544526b7cecacb5380c2664f92e0d031361f5d54ffe55370c9487ea",
+      "page_count": 590,
+      "format": "PDF 1.5, first page 594 × 738 pt",
+      "usage": "Issuer publication. Link and verify privately. Redistribution and annotation reuse rights require review.",
+      "tags": [
+        "A12",
+        "G04"
+      ],
+      "tag_basis": "coverage targets",
+      "annotation_status": "unannotated",
+      "review_status": "identity_verified",
+      "verified_date": "2026-11-20"
+    },
+    {
+      "company": "Tata Motors",
+      "filing_type": "Stock-exchange-filed investor presentation",
+      "country": "IN",
+      "framework": "Indian listed issuer / exchange disclosure",
+      "official_url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2025/05/NSEBSEINVESTOR.pdf",
+      "publication_date": "2025-05-13",
+      "reporting_date": "2025-03-31",
+      "sha256": "c9c714e1a2ecbdc7d13bb4fc0a71b419b3351babdab46bf654d69981593cfae2",
+      "page_count": 57,
+      "format": "PDF 1.6, cover letter and investor slides",
+      "usage": "Issuer publication. Link and verify privately. Redistribution and annotation reuse rights require review.",
+      "tags": [
+        "A17",
+        "G10"
+      ],
+      "tag_basis": "coverage targets",
+      "annotation_status": "unannotated",
+      "review_status": "identity_verified",
+      "verified_date": "2026-11-20"
+    }
+  ]
+}

@@ -1,0 +1,591 @@
+{
+  "canonical_space": "media-top-left-physical-pt-v1",
+  "cells": [
+    {
+      "column": 0,
+      "column_span": 1,
+      "header": null,
+      "id": "operating/0/0",
+      "page": 0,
+      "polygon": [
+        [
+          177.0,
+          415.0
+        ],
+        [
+          177.0,
+          307.0
+        ],
+        [
+          222.0,
+          307.0
+        ],
+        [
+          222.0,
+          415.0
+        ]
+      ],
+      "row": 0,
+      "row_span": 1,
+      "table": "operating",
+      "text": "Measure",
+      "text_rotation_degrees": 90.0
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "header": null,
+      "id": "operating/0/1",
+      "page": 0,
+      "polygon": [
+        [
+          177.0,
+          307.0
+        ],
+        [
+          177.0,
+          241.0
+        ],
+        [
+          222.0,
+          241.0
+        ],
+        [
+          222.0,
+          307.0
+        ]
+      ],
+      "row": 0,
+      "row_span": 1,
+      "table": "operating",
+      "text": "FY25",
+      "text_rotation_degrees": 180.0
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "header": null,
+      "id": "operating/0/2",
+      "page": 0,
+      "polygon": [
+        [
+          177.0,
+          241.0
+        ],
+        [
+          177.00000000000003,
+          175.0
+        ],
+        [
+          222.0,
+          175.0
+        ],
+        [
+          222.0,
+          241.0
+        ]
+      ],
+      "row": 0,
+      "row_span": 1,
+      "table": "operating",
+      "text": "FY24",
+      "text_rotation_degrees": 180.0
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "header": "operating/0/0",
+      "id": "operating/1/0",
+      "page": 0,
+      "polygon": [
+        [
+          222.0,
+          415.0
+        ],
+        [
+          222.0,
+          307.0
+        ],
+        [
+          250.0,
+          307.0
+        ],
+        [
+          250.0,
+          415.0
+        ]
+      ],
+      "row": 1,
+      "row_span": 1,
+      "table": "operating",
+      "text": "Revenue",
+      "text_rotation_degrees": 90.0
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "header": "operating/0/1",
+      "id": "operating/1/1",
+      "page": 0,
+      "polygon": [
+        [
+          222.0,
+          307.0
+        ],
+        [
+          222.0,
+          241.0
+        ],
+        [
+          250.0,
+          241.0
+        ],
+        [
+          250.0,
+          307.0
+        ]
+      ],
+      "row": 1,
+      "row_span": 1,
+      "table": "operating",
+      "text": "125.00",
+      "text_rotation_degrees": 90.0
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "header": "operating/0/2",
+      "id": "operating/1/2",
+      "page": 0,
+      "polygon": [
+        [
+          222.0,
+          241.0
+        ],
+        [
+          222.0,
+          175.0
+        ],
+        [
+          250.0,
+          175.0
+        ],
+        [
+          250.0,
+          241.0
+        ]
+      ],
+      "row": 1,
+      "row_span": 1,
+      "table": "operating",
+      "text": "110.00",
+      "text_rotation_degrees": 90.0
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "header": null,
+      "id": "other/0/0",
+      "page": 0,
+      "polygon": [
+        [
+          44.0,
+          481.0
+        ],
+        [
+          225.0,
+          481.0
+        ],
+        [
+          225.0,
+          509.0
+        ],
+        [
+          44.0,
+          509.0
+        ]
+      ],
+      "row": 0,
+      "row_span": 1,
+      "table": "other",
+      "text": "Other measures",
+      "text_rotation_degrees": 0.0
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "header": null,
+      "id": "other/0/1",
+      "page": 0,
+      "polygon": [
+        [
+          225.0,
+          481.0
+        ],
+        [
+          338.0,
+          481.0
+        ],
+        [
+          338.0,
+          509.0
+        ],
+        [
+          225.0,
+          509.0
+        ]
+      ],
+      "row": 0,
+      "row_span": 1,
+      "table": "other",
+      "text": "FY25",
+      "text_rotation_degrees": 0.0
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "header": "other/0/0",
+      "id": "other/1/0",
+      "page": 0,
+      "polygon": [
+        [
+          44.0,
+          509.0
+        ],
+        [
+          225.0,
+          509.0
+        ],
+        [
+          225.0,
+          537.0
+        ],
+        [
+          44.0,
+          537.0
+        ]
+      ],
+      "row": 1,
+      "row_span": 1,
+      "table": "other",
+      "text": "Shares outstanding",
+      "text_rotation_degrees": 0.0
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "header": "other/0/1",
+      "id": "other/1/1",
+      "page": 0,
+      "polygon": [
+        [
+          225.0,
+          509.0
+        ],
+        [
+          338.0,
+          509.0
+        ],
+        [
+          338.0,
+          537.0
+        ],
+        [
+          225.0,
+          537.0
+        ]
+      ],
+      "row": 1,
+      "row_span": 1,
+      "table": "other",
+      "text": "1,200",
+      "text_rotation_degrees": 0.0
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "header": null,
+      "id": "continued/0/0",
+      "page": 1,
+      "polygon": [
+        [
+          44.0,
+          100.0
+        ],
+        [
+          164.0,
+          100.0
+        ],
+        [
+          164.0,
+          128.0
+        ],
+        [
+          44.0,
+          128.0
+        ]
+      ],
+      "row": 0,
+      "row_span": 1,
+      "table": "continued",
+      "text": "Measure",
+      "text_rotation_degrees": 0.0
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "header": null,
+      "id": "continued/0/1",
+      "page": 1,
+      "polygon": [
+        [
+          164.0,
+          100.0
+        ],
+        [
+          236.0,
+          100.0
+        ],
+        [
+          236.0,
+          128.0
+        ],
+        [
+          164.0,
+          128.0
+        ]
+      ],
+      "row": 0,
+      "row_span": 1,
+      "table": "continued",
+      "text": "FY25",
+      "text_rotation_degrees": 0.0
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "header": null,
+      "id": "continued/0/2",
+      "page": 1,
+      "polygon": [
+        [
+          236.0,
+          100.0
+        ],
+        [
+          308.0,
+          100.0
+        ],
+        [
+          308.0,
+          128.0
+        ],
+        [
+          236.0,
+          128.0
+        ]
+      ],
+      "row": 0,
+      "row_span": 1,
+      "table": "continued",
+      "text": "FY24",
+      "text_rotation_degrees": 0.0
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "header": "continued/0/0",
+      "id": "continued/1/0",
+      "page": 1,
+      "polygon": [
+        [
+          44.0,
+          128.0
+        ],
+        [
+          164.0,
+          128.0
+        ],
+        [
+          164.0,
+          156.0
+        ],
+        [
+          44.0,
+          156.0
+        ]
+      ],
+      "row": 1,
+      "row_span": 1,
+      "table": "continued",
+      "text": "Expenses",
+      "text_rotation_degrees": 0.0
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "header": "continued/0/1",
+      "id": "continued/1/1",
+      "page": 1,
+      "polygon": [
+        [
+          164.0,
+          128.0
+        ],
+        [
+          236.0,
+          128.0
+        ],
+        [
+          236.0,
+          156.0
+        ],
+        [
+          164.0,
+          156.0
+        ]
+      ],
+      "row": 1,
+      "row_span": 1,
+      "table": "continued",
+      "text": "(45.00)",
+      "text_rotation_degrees": 0.0
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "header": "continued/0/2",
+      "id": "continued/1/2",
+      "page": 1,
+      "polygon": [
+        [
+          236.0,
+          128.0
+        ],
+        [
+          308.0,
+          128.0
+        ],
+        [
+          308.0,
+          156.0
+        ],
+        [
+          236.0,
+          156.0
+        ]
+      ],
+      "row": 1,
+      "row_span": 1,
+      "table": "continued",
+      "text": "(42.00)",
+      "text_rotation_degrees": 0.0
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "header": "continued/0/0",
+      "id": "continued/2/0",
+      "page": 1,
+      "polygon": [
+        [
+          44.0,
+          156.0
+        ],
+        [
+          164.0,
+          156.0
+        ],
+        [
+          164.0,
+          184.0
+        ],
+        [
+          44.0,
+          184.0
+        ]
+      ],
+      "row": 2,
+      "row_span": 1,
+      "table": "continued",
+      "text": "Surplus",
+      "text_rotation_degrees": 0.0
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "header": "continued/0/1",
+      "id": "continued/2/1",
+      "page": 1,
+      "polygon": [
+        [
+          164.0,
+          156.0
+        ],
+        [
+          236.0,
+          156.0
+        ],
+        [
+          236.0,
+          184.0
+        ],
+        [
+          164.0,
+          184.0
+        ]
+      ],
+      "row": 2,
+      "row_span": 1,
+      "table": "continued",
+      "text": "80.00",
+      "text_rotation_degrees": 0.0
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "header": "continued/0/2",
+      "id": "continued/2/2",
+      "page": 1,
+      "polygon": [
+        [
+          236.0,
+          156.0
+        ],
+        [
+          308.0,
+          156.0
+        ],
+        [
+          308.0,
+          184.0
+        ],
+        [
+          236.0,
+          184.0
+        ]
+      ],
+      "row": 2,
+      "row_span": 1,
+      "table": "continued",
+      "text": "68.00",
+      "text_rotation_degrees": 0.0
+    }
+  ],
+  "fixture": "split",
+  "page_count": 2,
+  "paragraphs": [
+    "Operating statement",
+    "The following tables summarise illustrative operating results.",
+    "Year ended 31 March 2025",
+    "Synthetic sample  /  Filquora",
+    "Operating statement (continued)"
+  ],
+  "parameters": {
+    "recipe": "split"
+  },
+  "parents": [],
+  "pdf_sha256": "0ac6a8039abf00097ea60ea5006ede53581d8b65d63fb2743a380644148fe194",
+  "schema_version": "1",
+  "seed": 2025
+}

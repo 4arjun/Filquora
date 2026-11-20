@@ -1,0 +1,28 @@
+name: Part 1
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: docker build --platform linux/amd64 -f infra/docker/Dockerfile -t filquora-test .
+      - run: docker run --rm --network none --memory 2g filquora-test
+      - run: |
+          for run in first second; do
+            docker run --rm --network none --memory 2g filquora-test python scripts/verify/reproduce.py > "$RUNNER_TEMP/$run"
+          done
+          diff "$RUNNER_TEMP/first" "$RUNNER_TEMP/second"
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          test "$(uname -m)" = arm64
+          python3 -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/pip" install uv==0.12.10
+          echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
+      - run: uv sync --locked --all-packages --group dev
+      - run: uv build --all-packages
+      - run: sh scripts/verify/gates.sh

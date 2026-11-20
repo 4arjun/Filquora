@@ -1,0 +1,18 @@
+{
+  "canonical_space": "media-top-left-physical-pt-v1",
+  "cells": [],
+  "fixture": "baseline",
+  "page_count": 1,
+  "paragraphs": [
+    "Financial summary",
+    "Revenue 125.00",
+    "Expenses (45.00)"
+  ],
+  "parameters": {
+    "recipe": "native-text"
+  },
+  "parents": [],
+  "pdf_sha256": "7006ab4b5093097bec2a1275ec20e56762460985a014cd95e34f8cdd5b49cd6e",
+  "schema_version": "1",
+  "seed": 2025
+}

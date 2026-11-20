@@ -1,0 +1,12 @@
+.venv/
+.cache/
+.uv-cache/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.hypothesis/
+__pycache__/
+*.pyc
+dist/
+.DS_Store
+.local/

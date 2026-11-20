@@ -1,0 +1,81 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "artifact_page_index": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Artifact Page Index"
+    },
+    "canonical_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Canonical Id",
+      "type": "string"
+    },
+    "document_version_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Document Version Id",
+      "type": "string"
+    },
+    "id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Id",
+      "type": "string"
+    },
+    "label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Label"
+    },
+    "physical_index": {
+      "minimum": 0,
+      "title": "Physical Index",
+      "type": "integer"
+    },
+    "revision_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tenant_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "tenant_id",
+    "document_version_id",
+    "revision_id",
+    "physical_index",
+    "label",
+    "canonical_id"
+  ],
+  "title": "Page",
+  "type": "object"
+}

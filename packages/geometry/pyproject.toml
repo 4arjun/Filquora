@@ -1,0 +1,9 @@
+[project]
+name = "filquora-geometry"
+version = "1.0.0"
+requires-python = ">=3.11,<3.12"
+dependencies = ["pydantic==2.14.4"]
+
+[build-system]
+requires = ["uv_build==0.12.10"]
+build-backend = "uv_build"

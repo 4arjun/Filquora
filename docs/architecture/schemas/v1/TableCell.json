@@ -1,0 +1,121 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "canonical_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Canonical Id",
+      "type": "string"
+    },
+    "column_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Column Id",
+      "type": "string"
+    },
+    "column_span": {
+      "exclusiveMinimum": 0,
+      "title": "Column Span",
+      "type": "integer"
+    },
+    "document_version_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Document Version Id",
+      "type": "string"
+    },
+    "id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Id",
+      "type": "string"
+    },
+    "page_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Page Id",
+      "type": "string"
+    },
+    "polygon": {
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
+      "minItems": 3,
+      "title": "Polygon",
+      "type": "array"
+    },
+    "raw_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Raw Text"
+    },
+    "revision_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision Id",
+      "type": "string"
+    },
+    "row_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Row Id",
+      "type": "string"
+    },
+    "row_span": {
+      "exclusiveMinimum": 0,
+      "title": "Row Span",
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "table_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Table Id",
+      "type": "string"
+    },
+    "tenant_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "tenant_id",
+    "document_version_id",
+    "revision_id",
+    "page_id",
+    "canonical_id",
+    "polygon",
+    "table_id",
+    "row_id",
+    "column_id",
+    "row_span",
+    "column_span",
+    "raw_text"
+  ],
+  "title": "TableCell",
+  "type": "object"
+}

@@ -1,0 +1,68 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "document_version_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Document Version Id",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Id",
+      "type": "string"
+    },
+    "next_table_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Next Table Id",
+      "type": "string"
+    },
+    "previous_table_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Previous Table Id",
+      "type": "string"
+    },
+    "revision_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tenant_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "tenant_id",
+    "document_version_id",
+    "revision_id",
+    "previous_table_id",
+    "next_table_id",
+    "evidence_ids"
+  ],
+  "title": "TableContinuation",
+  "type": "object"
+}

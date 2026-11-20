@@ -1,0 +1,189 @@
+{
+  "checks": {
+    "independent_control": "passed",
+    "native_baseline": "passed"
+  },
+  "engine": "pypdf",
+  "engine_version": "7.1.1",
+  "issues": [],
+  "matching": {
+    "duplicates": 0,
+    "outside_scope": 0,
+    "unmatched_in_scope": 0
+  },
+  "native_transcript": {
+    "character_error_rate": {
+      "denominator": 49,
+      "implementation": "implemented",
+      "numerator": 0,
+      "population": "reference characters",
+      "run": "measured",
+      "score": 0.0
+    },
+    "continuation_accuracy": {
+      "denominator": null,
+      "implementation": "NOT IMPLEMENTED",
+      "numerator": null,
+      "population": "requires reviewed annotations and compatible engine output",
+      "run": "not_run",
+      "score": null
+    },
+    "document_success": {
+      "denominator": 1,
+      "implementation": "implemented",
+      "numerator": 1,
+      "population": "attempted baseline documents",
+      "run": "measured",
+      "score": 1.0
+    },
+    "grits_topology": {
+      "denominator": null,
+      "implementation": "NOT IMPLEMENTED",
+      "numerator": null,
+      "population": "requires reviewed annotations and compatible engine output",
+      "run": "not_run",
+      "score": null
+    },
+    "header_association": {
+      "denominator": null,
+      "implementation": "NOT IMPLEMENTED",
+      "numerator": null,
+      "population": "requires reviewed annotations and compatible engine output",
+      "run": "not_run",
+      "score": null
+    },
+    "missing_table_rate": {
+      "denominator": null,
+      "implementation": "NOT IMPLEMENTED",
+      "numerator": null,
+      "population": "requires reviewed annotations and compatible engine output",
+      "run": "not_run",
+      "score": null
+    },
+    "ocr_character_error_rate": {
+      "denominator": null,
+      "implementation": "NOT IMPLEMENTED",
+      "numerator": null,
+      "population": "requires reviewed annotations and compatible engine output",
+      "run": "not_run",
+      "score": null
+    },
+    "ocr_word_error_rate": {
+      "denominator": null,
+      "implementation": "NOT IMPLEMENTED",
+      "numerator": null,
+      "population": "requires reviewed annotations and compatible engine output",
+      "run": "not_run",
+      "score": null
+    },
+    "page_detection_recall": {
+      "denominator": null,
+      "implementation": "NOT IMPLEMENTED",
+      "numerator": null,
+      "population": "requires reviewed annotations and compatible engine output",
+      "run": "not_run",
+      "score": null
+    },
+    "provenance_polygon_correctness": {
+      "denominator": null,
+      "implementation": "NOT IMPLEMENTED",
+      "numerator": null,
+      "population": "requires reviewed annotations and compatible engine output",
+      "run": "not_run",
+      "score": null
+    },
+    "region_detection_recall": {
+      "denominator": null,
+      "implementation": "NOT IMPLEMENTED",
+      "numerator": null,
+      "population": "requires reviewed annotations and compatible engine output",
+      "run": "not_run",
+      "score": null
+    },
+    "word_error_rate": {
+      "denominator": 6,
+      "implementation": "implemented",
+      "numerator": 0,
+      "population": "reference whitespace-delimited words",
+      "run": "measured",
+      "score": 0.0
+    }
+  },
+  "outcome": "complete",
+  "schema_version": "1",
+  "scorer_control": {
+    "correct_abstention": {
+      "denominator": 1,
+      "implementation": "implemented",
+      "numerator": 1,
+      "population": "eligible annotated slots",
+      "run": "measured",
+      "score": 1.0
+    },
+    "currency_accuracy": {
+      "denominator": 3,
+      "implementation": "implemented",
+      "numerator": 2,
+      "population": "eligible annotated slots",
+      "run": "measured",
+      "score": 0.6666666666666666
+    },
+    "digit_sequence_exact": {
+      "denominator": 3,
+      "implementation": "implemented",
+      "numerator": 2,
+      "population": "eligible annotated slots",
+      "run": "measured",
+      "score": 0.6666666666666666
+    },
+    "entity_accuracy": {
+      "denominator": 3,
+      "implementation": "implemented",
+      "numerator": 2,
+      "population": "eligible annotated slots",
+      "run": "measured",
+      "score": 0.6666666666666666
+    },
+    "missing_fact_rate": {
+      "denominator": 3,
+      "implementation": "implemented",
+      "numerator": 1,
+      "population": "eligible annotated slots",
+      "run": "measured",
+      "score": 0.3333333333333333
+    },
+    "numeric_exact": {
+      "denominator": 3,
+      "implementation": "implemented",
+      "numerator": 1,
+      "population": "eligible annotated slots",
+      "run": "measured",
+      "score": 0.3333333333333333
+    },
+    "period_accuracy": {
+      "denominator": 3,
+      "implementation": "implemented",
+      "numerator": 1,
+      "population": "eligible annotated slots",
+      "run": "measured",
+      "score": 0.3333333333333333
+    },
+    "sign_accuracy": {
+      "denominator": 3,
+      "implementation": "implemented",
+      "numerator": 1,
+      "population": "eligible annotated slots",
+      "run": "measured",
+      "score": 0.3333333333333333
+    },
+    "unit_accuracy": {
+      "denominator": 3,
+      "implementation": "implemented",
+      "numerator": 2,
+      "population": "eligible annotated slots",
+      "run": "measured",
+      "score": 0.6666666666666666
+    }
+  },
+  "source_sha256": "7006ab4b5093097bec2a1275ec20e56762460985a014cd95e34f8cdd5b49cd6e"
+}

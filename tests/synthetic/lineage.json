@@ -1,0 +1,142 @@
+{
+  "documents": {
+    "baseline": {
+      "original_page_map": [
+        0
+      ],
+      "parent_pdf_hashes": [],
+      "pdf_sha256": "7006ab4b5093097bec2a1275ec20e56762460985a014cd95e34f8cdd5b49cd6e",
+      "truth_sha256": "e0abc3e3a272f85a68d0a3473b1a92e65b37728bf31fbcc9e13c6cda782544ca"
+    },
+    "borderless": {
+      "original_page_map": [
+        0
+      ],
+      "parent_pdf_hashes": [],
+      "pdf_sha256": "66c5bb95fa12b2fdbf8c073b6a8f80cc36604a062a377d26e2fc15134a8eccfc",
+      "truth_sha256": "2cc9933e611ebcc464dd34c2370d6b89148070d893a5ea14a4cb723f15211d85"
+    },
+    "broken-unicode": {
+      "original_page_map": [
+        0
+      ],
+      "parent_pdf_hashes": [
+        "90f933e710fc0f9a355de6be0e2f7255dee9790b6046eb60e58e52b28250dac2"
+      ],
+      "pdf_sha256": "9a37a20befdb4e24fedccfd897386448ed117101c802f30a37e7df70602f1ac6",
+      "truth_sha256": "a65c5dd6f69ff2d6c1c5c37996fc47a1aa074490da03fe54a0b03aedeb712e6a"
+    },
+    "compound-stale": {
+      "original_page_map": [
+        0
+      ],
+      "parent_pdf_hashes": [
+        "66c5bb95fa12b2fdbf8c073b6a8f80cc36604a062a377d26e2fc15134a8eccfc"
+      ],
+      "pdf_sha256": "a0c157668a3e79d35146b791d7ee7dcd997f8faef94726b195edde8f22546ec9",
+      "truth_sha256": "0ebbb1e67ff4f8aa5640e9fc462d6eb104aee67d6fc0e2c0cc420f1edd40d309"
+    },
+    "compound-unicode": {
+      "original_page_map": [
+        0
+      ],
+      "parent_pdf_hashes": [
+        "85c6225cdd6c628cfb341cb1b570e5eb5612a6fcef00ec40df398acefb3b6fc6"
+      ],
+      "pdf_sha256": "3ac56d367a239d248596672ad4814744b1295c8e9784f1fe612178ccfa5177cd",
+      "truth_sha256": "d05a56a6f912114f4b54df6d9750f1ffcbb565f794cb6958a842779960ab1303"
+    },
+    "formats": {
+      "original_page_map": [
+        0
+      ],
+      "parent_pdf_hashes": [],
+      "pdf_sha256": "7fc4d75fcd4c623ae909037918d09e87c40fffb9cdcafa496da396117ab1cd2a",
+      "truth_sha256": "4be74a8553e802e2159bca72cce2ef8efbe7efa42b77d253984d0faef831dbe1"
+    },
+    "hybrid-control": {
+      "original_page_map": [
+        0
+      ],
+      "parent_pdf_hashes": [
+        "66c5bb95fa12b2fdbf8c073b6a8f80cc36604a062a377d26e2fc15134a8eccfc"
+      ],
+      "pdf_sha256": "85c6225cdd6c628cfb341cb1b570e5eb5612a6fcef00ec40df398acefb3b6fc6",
+      "truth_sha256": "16130e69c67e6423850f5cab5c05429ad989fb4201968358727e4aa8ca7adfa6"
+    },
+    "raster-control": {
+      "original_page_map": [
+        0
+      ],
+      "parent_pdf_hashes": [
+        "66c5bb95fa12b2fdbf8c073b6a8f80cc36604a062a377d26e2fc15134a8eccfc"
+      ],
+      "pdf_sha256": "e988d9c465682a3dcdc80ea09440316ae866edef8541b8d6aa1eaa31fddc39a9",
+      "truth_sha256": "31647fbb23375cecb496de363adcf6639b0d867a7cf560b0ba3c91c36076d04f"
+    },
+    "rotated": {
+      "original_page_map": [
+        0
+      ],
+      "parent_pdf_hashes": [],
+      "pdf_sha256": "90f933e710fc0f9a355de6be0e2f7255dee9790b6046eb60e58e52b28250dac2",
+      "truth_sha256": "2529ae5109580df90a5e25785a0b46213fd9967fbfe3baebbd382afc1ec5f960"
+    },
+    "skew": {
+      "original_page_map": [
+        0
+      ],
+      "parent_pdf_hashes": [],
+      "pdf_sha256": "3927fbfe98cf3937838527548503d3e4563b3570fe76de1ee6122fae130c487b",
+      "truth_sha256": "1a7732c6cbe501d6c6dd602db98482774cdfb9d2a8d7f4873fc3f29fa2922562"
+    },
+    "split": {
+      "original_page_map": [
+        0,
+        1
+      ],
+      "parent_pdf_hashes": [],
+      "pdf_sha256": "0ac6a8039abf00097ea60ea5006ede53581d8b65d63fb2743a380644148fe194",
+      "truth_sha256": "6be94a7e199514ea6e9598de1a135a54bfe3959d8667f2a97799df4146655b52"
+    }
+  },
+  "font_sha256": "c4c45690b345435b2cba52ecabe275f05e49b389b39fe68ad03afbb551288d3d",
+  "previews": [
+    {
+      "artifact": "rotated.png",
+      "canonical_to_pixels": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "dpi": 72,
+      "page": 0,
+      "parent": "90f933e710fc0f9a355de6be0e2f7255dee9790b6046eb60e58e52b28250dac2",
+      "sha256": "0e39b33065e6a2996919d7814e1dbf390e1a9bc8985a3317d4c28bf6e2306746"
+    },
+    {
+      "artifact": "rotated-overlay.png",
+      "operation": "draw canonical cell outlines",
+      "parents": [
+        "0e39b33065e6a2996919d7814e1dbf390e1a9bc8985a3317d4c28bf6e2306746",
+        "2529ae5109580df90a5e25785a0b46213fd9967fbfe3baebbd382afc1ec5f960"
+      ],
+      "sha256": "77b4e87476df7cabdd61640fb711185cb847e59a1573860349c19c2e61c1a4ad"
+    }
+  ],
+  "producer_versions": {
+    "PDFium": "159.0.8149.0@sourcebuild-toolchained",
+    "filquora-worker": "1.0.0",
+    "pillow": "13.0.0",
+    "pypdf": "7.1.1",
+    "pypdfium2": "5.15.2",
+    "reportlab": "5.1.0"
+  },
+  "schema_version": "1"
+}

@@ -1,0 +1,125 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "canonical_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Canonical Id",
+      "type": "string"
+    },
+    "cell_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Cell Id"
+    },
+    "document_version_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Document Version Id",
+      "type": "string"
+    },
+    "execution_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Execution Id",
+      "type": "string"
+    },
+    "id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Id",
+      "type": "string"
+    },
+    "original_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Original Sha256",
+      "type": "string"
+    },
+    "page_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Page Id",
+      "type": "string"
+    },
+    "polygon": {
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
+      "minItems": 3,
+      "title": "Polygon",
+      "type": "array"
+    },
+    "raw_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Raw Text"
+    },
+    "revision_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision Id",
+      "type": "string"
+    },
+    "role": {
+      "enum": [
+        "value",
+        "context",
+        "structure"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tenant_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "tenant_id",
+    "document_version_id",
+    "revision_id",
+    "page_id",
+    "canonical_id",
+    "polygon",
+    "original_sha256",
+    "raw_text",
+    "role",
+    "execution_id",
+    "cell_id"
+  ],
+  "title": "SourceEvidence",
+  "type": "object"
+}

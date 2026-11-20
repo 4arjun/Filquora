@@ -1,0 +1,92 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "document_version_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Document Version Id",
+      "type": "string"
+    },
+    "dpi": {
+      "exclusiveMinimum": 0,
+      "title": "Dpi",
+      "type": "number"
+    },
+    "execution_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Execution Id",
+      "type": "string"
+    },
+    "height": {
+      "exclusiveMinimum": 0,
+      "title": "Height",
+      "type": "integer"
+    },
+    "id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Id",
+      "type": "string"
+    },
+    "page_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Page Id",
+      "type": "string"
+    },
+    "revision_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "tenant_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "transform_ids": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Transform Ids",
+      "type": "array"
+    },
+    "width": {
+      "exclusiveMinimum": 0,
+      "title": "Width",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "tenant_id",
+    "document_version_id",
+    "revision_id",
+    "page_id",
+    "sha256",
+    "width",
+    "height",
+    "dpi",
+    "transform_ids",
+    "execution_id"
+  ],
+  "title": "PageRender",
+  "type": "object"
+}

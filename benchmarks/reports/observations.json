@@ -1,0 +1,9 @@
+{
+  "architecture": "arm64",
+  "elapsed_seconds": 0.29796179200639017,
+  "engine": "pypdf",
+  "engine_version": "7.1.1",
+  "peak_child_rss_bytes": 43745280,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "scope": "native-text subprocess including process startup and input verification"
+}

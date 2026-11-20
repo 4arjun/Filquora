@@ -1,0 +1,11 @@
+.git
+.venv
+.cache
+.uv-cache
+.mypy_cache
+.hypothesis
+.ruff_cache
+.pytest_cache
+**/__pycache__
+dist
+.local

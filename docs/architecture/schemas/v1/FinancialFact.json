@@ -1,0 +1,161 @@
+{
+  "$defs": {
+    "Reading": {
+      "additionalProperties": false,
+      "properties": {
+        "raw": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Raw"
+        },
+        "state": {
+          "$ref": "#/$defs/Reporting"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "pattern": "^[+-]?[0-9]+(?:\\.[0-9]+)?(?:[Ee][+-]?[0-9]+)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "state",
+        "raw",
+        "value"
+      ],
+      "title": "Reading",
+      "type": "object"
+    },
+    "Reporting": {
+      "enum": [
+        "reported",
+        "reported_zero",
+        "not_extracted",
+        "not_reported",
+        "not_applicable",
+        "blank",
+        "unreadable",
+        "ambiguous",
+        "conflicting"
+      ],
+      "title": "Reporting",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "candidate_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "concept_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Concept Id"
+    },
+    "context_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Context Id",
+      "type": "string"
+    },
+    "document_version_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Document Version Id",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Id",
+      "type": "string"
+    },
+    "original_label": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Original Label",
+      "type": "string"
+    },
+    "reading": {
+      "$ref": "#/$defs/Reading"
+    },
+    "revision_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "state": {
+      "const": "validated",
+      "title": "State",
+      "type": "string"
+    },
+    "tenant_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "validation_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Validation Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "tenant_id",
+    "document_version_id",
+    "revision_id",
+    "original_label",
+    "concept_id",
+    "reading",
+    "context_id",
+    "evidence_ids",
+    "state",
+    "candidate_id",
+    "validation_id"
+  ],
+  "title": "FinancialFact",
+  "type": "object"
+}

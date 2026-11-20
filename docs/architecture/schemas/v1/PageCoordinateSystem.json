@@ -1,0 +1,115 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "convention": {
+      "const": "media-top-left-physical-pt-v1",
+      "default": "media-top-left-physical-pt-v1",
+      "title": "Convention",
+      "type": "string"
+    },
+    "crop_box": {
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Crop Box",
+      "type": "array"
+    },
+    "document_version_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Document Version Id",
+      "type": "string"
+    },
+    "id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Id",
+      "type": "string"
+    },
+    "media_box": {
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Media Box",
+      "type": "array"
+    },
+    "page_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Page Id",
+      "type": "string"
+    },
+    "revision_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision Id",
+      "type": "string"
+    },
+    "rotation": {
+      "enum": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "title": "Rotation",
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tenant_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "user_unit": {
+      "exclusiveMinimum": 0,
+      "title": "User Unit",
+      "type": "number"
+    }
+  },
+  "required": [
+    "id",
+    "tenant_id",
+    "document_version_id",
+    "revision_id",
+    "page_id",
+    "media_box",
+    "crop_box",
+    "user_unit",
+    "rotation"
+  ],
+  "title": "PageCoordinateSystem",
+  "type": "object"
+}

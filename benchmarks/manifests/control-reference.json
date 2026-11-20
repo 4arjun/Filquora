@@ -1,0 +1,41 @@
+{
+  "schema_version": "1",
+  "scope": [
+    "p0/r1/c1",
+    "p0/r2/c1",
+    "p0/r3/c1",
+    "p0/r4/c1",
+    "p0/r5/c1"
+  ],
+  "items": [
+    {
+      "slot": "p0/r1/c1",
+      "value": "-45.00",
+      "entity": "Example Ltd",
+      "period": "FY25",
+      "unit": "crore",
+      "currency": "INR"
+    },
+    {
+      "slot": "p0/r2/c1",
+      "value": "125.00",
+      "entity": "Example Ltd",
+      "period": "FY25",
+      "unit": "crore",
+      "currency": "INR"
+    },
+    {
+      "slot": "p0/r3/c1",
+      "value": "80.00",
+      "entity": "Example Ltd",
+      "period": "FY25",
+      "unit": "crore",
+      "currency": "INR"
+    },
+    {
+      "slot": "p0/r4/c1",
+      "value": null,
+      "abstained": true
+    }
+  ]
+}

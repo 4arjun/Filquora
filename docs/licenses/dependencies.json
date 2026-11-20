@@ -1,0 +1,491 @@
+{
+  "schema_version": "1",
+  "inventory": [
+    {
+      "id": "pydantic",
+      "version": "2.14.4",
+      "decision": "required",
+      "repository": "https://github.com/pydantic/pydantic",
+      "documentation": "https://docs.pydantic.dev/latest/",
+      "code_license": "MIT",
+      "weights_license": null,
+      "installation": "Pinned wheel on CPython 3.11; see uv.lock",
+      "functionality": "Typed validation and wire schemas",
+      "limitations": "JSON and Python strict modes differ for Decimal",
+      "commercial_considerations": "Retain license, notices, and separately identified bundled components.",
+      "devices": {
+        "cpu": "tested",
+        "cuda": "unverified",
+        "apple_silicon": "tested"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "pypdf",
+      "version": "7.1.1",
+      "decision": "required",
+      "repository": "https://github.com/py-pdf/pypdf",
+      "documentation": "https://pypdf.readthedocs.io/",
+      "code_license": "BSD-3-Clause",
+      "weights_license": null,
+      "installation": "Pinned wheel on CPython 3.11; see uv.lock",
+      "functionality": "Page dictionaries and native text",
+      "limitations": "Drawing order and visibility can disagree with rendered evidence",
+      "commercial_considerations": "Retain license, notices, and separately identified bundled components.",
+      "devices": {
+        "cpu": "tested",
+        "cuda": "unverified",
+        "apple_silicon": "tested"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "pypdfium2",
+      "version": "5.15.2",
+      "decision": "required",
+      "repository": "https://github.com/pypdfium2-team/pypdfium2",
+      "documentation": "https://pypdfium2.readthedocs.io/en/stable/python_api.html",
+      "code_license": "Apache-2.0 OR BSD-3-Clause",
+      "weights_license": null,
+      "installation": "Pinned wheel on CPython 3.11; see uv.lock",
+      "functionality": "PDFium renderer binding",
+      "limitations": "CPU rasterizer, single process serialization, explicit UserUnit correction",
+      "commercial_considerations": "Retain license, notices, and separately identified bundled components.",
+      "devices": {
+        "cpu": "tested",
+        "cuda": "unverified",
+        "apple_silicon": "tested"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "reportlab",
+      "version": "5.1.0",
+      "decision": "required",
+      "repository": "https://hg.reportlab.com/hg-public/reportlab",
+      "documentation": "https://docs.reportlab.com/reportlab/",
+      "code_license": "BSD-3-Clause",
+      "weights_license": null,
+      "installation": "Pinned wheel on CPython 3.11; see uv.lock",
+      "functionality": "Deterministic PDF authoring",
+      "limitations": "Bundled Bitstream Vera has separate font terms",
+      "commercial_considerations": "Retain license, notices, and separately identified bundled components.",
+      "devices": {
+        "cpu": "tested",
+        "cuda": "unverified",
+        "apple_silicon": "tested"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "pillow",
+      "version": "13.0.0",
+      "decision": "required",
+      "repository": "https://github.com/python-pillow/Pillow",
+      "documentation": "https://pillow.readthedocs.io/",
+      "code_license": "MIT-CMU",
+      "weights_license": null,
+      "installation": "Pinned wheel on CPython 3.11; see uv.lock",
+      "functionality": "Raster perturbations and PNG",
+      "limitations": "Wheel codec and compression versions can affect byte determinism",
+      "commercial_considerations": "Retain license, notices, and separately identified bundled components.",
+      "devices": {
+        "cpu": "tested",
+        "cuda": "unverified",
+        "apple_silicon": "tested"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "pytest",
+      "version": "9.2.0",
+      "decision": "required",
+      "repository": "https://github.com/pytest-dev/pytest",
+      "documentation": "https://docs.pytest.org/",
+      "code_license": "MIT",
+      "weights_license": null,
+      "installation": "Pinned wheel on CPython 3.11; see uv.lock",
+      "functionality": "Test runner",
+      "limitations": "Development only",
+      "commercial_considerations": "Retain license, notices, and separately identified bundled components.",
+      "devices": {
+        "cpu": "tested",
+        "cuda": "unverified",
+        "apple_silicon": "tested"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "hypothesis",
+      "version": "6.170.16",
+      "decision": "required",
+      "repository": "https://github.com/HypothesisWorks/hypothesis",
+      "documentation": "https://hypothesis.readthedocs.io/",
+      "code_license": "MPL-2.0",
+      "weights_license": null,
+      "installation": "Pinned wheel on CPython 3.11; see uv.lock",
+      "functionality": "Property-based tests",
+      "limitations": "Development only; retain license and review changes to MPL files",
+      "commercial_considerations": "Retain license, notices, and separately identified bundled components.",
+      "devices": {
+        "cpu": "tested",
+        "cuda": "unverified",
+        "apple_silicon": "tested"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "ruff",
+      "version": "0.17.6",
+      "decision": "required",
+      "repository": "https://github.com/astral-sh/ruff",
+      "documentation": "https://docs.astral.sh/ruff/",
+      "code_license": "MIT",
+      "weights_license": null,
+      "installation": "Pinned wheel on CPython 3.11; see uv.lock",
+      "functionality": "Lint and format",
+      "limitations": "Development only",
+      "commercial_considerations": "Retain license, notices, and separately identified bundled components.",
+      "devices": {
+        "cpu": "tested",
+        "cuda": "unverified",
+        "apple_silicon": "tested"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "mypy",
+      "version": "2.4.1",
+      "decision": "required",
+      "repository": "https://github.com/python/mypy",
+      "documentation": "https://mypy.readthedocs.io/",
+      "code_license": "MIT",
+      "weights_license": null,
+      "installation": "Pinned wheel on CPython 3.11; see uv.lock",
+      "functionality": "Strict static type checking",
+      "limitations": "Third-party untyped rendering interfaces use narrow adapters",
+      "commercial_considerations": "Retain license, notices, and separately identified bundled components.",
+      "devices": {
+        "cpu": "tested",
+        "cuda": "unverified",
+        "apple_silicon": "tested"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "uv",
+      "version": "0.12.10",
+      "decision": "required",
+      "repository": "https://github.com/astral-sh/uv",
+      "documentation": "https://docs.astral.sh/uv/",
+      "code_license": "MIT OR Apache-2.0",
+      "weights_license": null,
+      "installation": "Pinned wheel on CPython 3.11; see uv.lock",
+      "functionality": "Workspace locking and installation",
+      "limitations": "Build tool",
+      "commercial_considerations": "Retain license, notices, and separately identified bundled components.",
+      "devices": {
+        "cpu": "tested",
+        "cuda": "unverified",
+        "apple_silicon": "tested"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "uv_build",
+      "version": "0.12.10",
+      "decision": "required",
+      "repository": "https://github.com/astral-sh/uv",
+      "documentation": "https://docs.astral.sh/uv/concepts/build-backend/",
+      "code_license": "MIT OR Apache-2.0",
+      "weights_license": null,
+      "installation": "Pinned wheel on CPython 3.11; see uv.lock",
+      "functionality": "PEP 517 backend",
+      "limitations": "Build tool",
+      "commercial_considerations": "Retain license, notices, and separately identified bundled components.",
+      "devices": {
+        "cpu": "tested",
+        "cuda": "unverified",
+        "apple_silicon": "tested"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "PDFium",
+      "version": "159.0.8149.0",
+      "decision": "required",
+      "repository": "https://pdfium.googlesource.com/pdfium/",
+      "documentation": "https://pypdfium2.readthedocs.io/en/stable/readme.html",
+      "code_license": "BSD-style + bundled dependency notices",
+      "weights_license": null,
+      "installation": "Bundled in the selected pypdfium2 wheel",
+      "functionality": "Rasterize PDF page contents",
+      "limitations": "Native code runs in an isolated process",
+      "commercial_considerations": "Ship the wheel's BUILD_LICENSES and platform-specific notices.",
+      "devices": {
+        "cpu": "tested",
+        "cuda": "unverified",
+        "apple_silicon": "tested"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "PaddleOCR / PP-StructureV3",
+      "version": "3.7.0",
+      "decision": "optional",
+      "repository": "https://github.com/PaddlePaddle/PaddleOCR",
+      "documentation": "https://www.paddleocr.ai/main/en/version3.x/pipeline_usage/PP-StructureV3.html",
+      "code_license": "Apache-2.0",
+      "weights_license": "Per-component review pending",
+      "installation": "PaddleOCR plus compatible Paddle runtime and layout/OCR weights",
+      "functionality": "Page layout, region OCR, table recognition",
+      "limitations": "Pipeline behavior and support depend on component selection",
+      "commercial_considerations": "Record every selected PaddleX model card and weight hash before approval.",
+      "devices": {
+        "cpu": "documented",
+        "cuda": "documented",
+        "apple_silicon": "unverified"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "Docling",
+      "version": "2.151.1",
+      "decision": "optional",
+      "repository": "https://github.com/docling-project/docling",
+      "documentation": "https://docling-project.github.io/docling/getting_started/installation/",
+      "code_license": "MIT",
+      "weights_license": "Model bundle lists CDLA-Permissive-2.0 and Apache-2.0; map individual files",
+      "installation": "Python/PyTorch, selected parser extras and locally staged models",
+      "functionality": "Layout and table structure",
+      "limitations": "Model bundles, backends and OCR downloads vary by configuration",
+      "commercial_considerations": "Review each selected artifact including https://huggingface.co/docling-project/docling-models",
+      "devices": {
+        "cpu": "documented",
+        "cuda": "documented",
+        "apple_silicon": "documented"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "Table Transformer",
+      "version": "v1.1-All",
+      "decision": "optional",
+      "repository": "https://github.com/microsoft/table-transformer",
+      "documentation": "https://huggingface.co/microsoft/table-transformer-structure-recognition-v1.1-all",
+      "code_license": "MIT",
+      "weights_license": "MIT on selected model card",
+      "installation": "PyTorch and pinned weights; separate word observations for content",
+      "functionality": "Table structure, reference GriTS",
+      "limitations": "Separate detection and recognition checkpoints; dataset rights differ",
+      "commercial_considerations": "Review FinTabNet/PubTables data grants separately from inference weights.",
+      "devices": {
+        "cpu": "documented",
+        "cuda": "documented",
+        "apple_silicon": "unverified"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "OpenCV headless",
+      "version": "5.1.0.95",
+      "decision": "optional",
+      "repository": "https://github.com/opencv/opencv-python",
+      "documentation": "https://pypi.org/project/opencv-python-headless/5.1.0.95/",
+      "code_license": "OpenCV Apache-2.0; wrapper MIT; FFmpeg LGPL-2.1",
+      "weights_license": null,
+      "installation": "CPU headless wheel; custom build for CUDA",
+      "functionality": "Geometric image preprocessing",
+      "limitations": "Wheel format and linked native libraries vary",
+      "commercial_considerations": "Inspect per-wheel third-party notices before binary distribution.",
+      "devices": {
+        "cpu": "documented",
+        "cuda": "unverified",
+        "apple_silicon": "documented"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "Tesseract",
+      "version": "5.5.4",
+      "decision": "optional",
+      "repository": "https://github.com/tesseract-ocr/tesseract",
+      "documentation": "https://tesseract-ocr.github.io/tessdoc/",
+      "code_license": "Apache-2.0",
+      "weights_license": "Apache-2.0 for official tessdata_fast; hash each language file",
+      "installation": "Native binary, Leptonica, local language data",
+      "functionality": "OCR on raster text",
+      "limitations": "Region segmentation and language selection affect results",
+      "commercial_considerations": "Keep executable and model notices; attest built distribution.",
+      "devices": {
+        "cpu": "documented",
+        "cuda": "unverified",
+        "apple_silicon": "documented"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "Arelle",
+      "version": "2.47.5",
+      "decision": "optional",
+      "repository": "https://github.com/Arelle/Arelle",
+      "documentation": "https://arelle.readthedocs.io/en/latest/install.html",
+      "code_license": "Apache-2.0",
+      "weights_license": null,
+      "installation": "arelle-release, approved local taxonomy packages",
+      "functionality": "XBRL validation and fact access",
+      "limitations": "Taxonomies, plugins and network cache require explicit configuration",
+      "commercial_considerations": "Check regulatory taxonomy and third-party plugin terms independently.",
+      "devices": {
+        "cpu": "documented",
+        "cuda": "unverified",
+        "apple_silicon": "documented"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "OCRmyPDF",
+      "version": "17.14.2",
+      "decision": "excluded",
+      "repository": "https://github.com/ocrmypdf/OCRmyPDF",
+      "documentation": "https://ocrmypdf.readthedocs.io/en/stable/installation.html",
+      "code_license": "MPL-2.0",
+      "weights_license": "Tesseract language packs separately licensed",
+      "installation": "Tesseract and PDFium or Ghostscript; pikepdf[pdfa]; selected optional optimizers",
+      "functionality": "Produce searchable PDF derivatives",
+      "limitations": "Ghostscript remains necessary for some PDF/A conversions; veraPDF no longer required at runtime in this release",
+      "commercial_considerations": "Review Ghostscript AGPL/commercial terms, optional unpaper, pngquant, jbig2enc and all enabled tools individually.",
+      "devices": {
+        "cpu": "documented",
+        "cuda": "unverified",
+        "apple_silicon": "documented"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "PyMuPDF",
+      "version": "2.1",
+      "decision": "excluded",
+      "repository": "https://github.com/pymupdf/PyMuPDF",
+      "documentation": "https://pymupdf.readthedocs.io/en/latest/about.html",
+      "code_license": "AGPL-3.0 or commercial",
+      "weights_license": null,
+      "installation": "Native MuPDF binding",
+      "functionality": "Native extraction and rendering",
+      "limitations": "Deployment obligations depend on chosen license",
+      "commercial_considerations": "Commercial distribution or hosted use needs a deployment-specific review.",
+      "devices": {
+        "cpu": "documented",
+        "cuda": "unverified",
+        "apple_silicon": "documented"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "MinerU",
+      "version": "4.2.3",
+      "decision": "excluded",
+      "repository": "https://github.com/opendatalab/MinerU",
+      "documentation": "https://github.com/opendatalab/MinerU/blob/mineru-4.2.3-released/LICENSE.md",
+      "code_license": "LicenseRef-MinerU-Open-Source-License",
+      "weights_license": "Review per pipeline checkpoint",
+      "installation": "Install selected backend and approved weights",
+      "functionality": "Document parsing",
+      "limitations": "Model auto-acquisition and backend/hardware requirements vary",
+      "commercial_considerations": "Tagged license requires service attribution and separate licensing above consolidated commercial thresholds (100M MAU or USD 20M monthly revenue).",
+      "devices": {
+        "cpu": "documented",
+        "cuda": "documented",
+        "apple_silicon": "unverified"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "Qwen2.5-VL-7B-Instruct",
+      "version": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+      "decision": "optional",
+      "repository": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
+      "documentation": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/tree/cc594898137f460bfe9f0759e9844b3ce807cfb5",
+      "code_license": "Runtime code depends on selected Transformers implementation",
+      "weights_license": "Apache-2.0 on pinned card",
+      "installation": "Approved local checkpoint and compatible inference runtime",
+      "functionality": "Vision-language observations",
+      "limitations": "Output needs evidence and validation; no Part 1 inference",
+      "commercial_considerations": "Review notices and inference dependencies separately. No weights acquired.",
+      "devices": {
+        "cpu": "unverified",
+        "cuda": "documented",
+        "apple_silicon": "unverified"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "granite-docling-258M",
+      "version": "982fe3b40f2fa73c365bdb1bcacf6c81b7184bfe",
+      "decision": "optional",
+      "repository": "https://huggingface.co/ibm-granite/granite-docling-258M",
+      "documentation": "https://huggingface.co/ibm-granite/granite-docling-258M/tree/982fe3b40f2fa73c365bdb1bcacf6c81b7184bfe",
+      "code_license": "Runtime code depends on selected Transformers implementation",
+      "weights_license": "Apache-2.0 on pinned card",
+      "installation": "Approved local checkpoint and compatible inference runtime",
+      "functionality": "Document-to-structured-sequence inference",
+      "limitations": "Output needs evidence and validation; no Part 1 inference",
+      "commercial_considerations": "Review notices and inference dependencies separately. No weights acquired.",
+      "devices": {
+        "cpu": "unverified",
+        "cuda": "documented",
+        "apple_silicon": "unverified"
+      },
+      "reviewed": "2026-11-20"
+    },
+    {
+      "id": "FastAPI",
+      "version": "0.165.0",
+      "decision": "optional",
+      "repository": "https://github.com/fastapi/fastapi",
+      "documentation": "https://fastapi.tiangolo.com/",
+      "code_license": "MIT",
+      "weights_license": null,
+      "installation": "Future API installation only",
+      "functionality": "HTTP service layer",
+      "limitations": "Part 1 exports contracts locally",
+      "commercial_considerations": "Retain notices for service dependencies",
+      "devices": {
+        "cpu": "documented",
+        "cuda": "unverified",
+        "apple_silicon": "unverified"
+      },
+      "reviewed": "2026-11-20"
+    }
+  ],
+  "weight_hash_basis": "Publisher metadata. Local byte verification pending explicit acquisition approval.",
+  "weights": {
+    "table_transformer": {
+      "revision": "7587a7ef111d9dcbf8ac695f1376ab7014340a0c",
+      "files": {
+        "model.safetensors": "9df416575a3a36ebd0129342d4f597f14d6e5170268f3d52d28584ab4466a501"
+      }
+    },
+    "granite": {
+      "revision": "982fe3b40f2fa73c365bdb1bcacf6c81b7184bfe",
+      "files": {
+        "model.safetensors": "1cdad234deb1cde18ee6a586f849057f19851daf1fedce2e40aff791dbe46f61"
+      }
+    },
+    "qwen": {
+      "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+      "files": {
+        "model-00001-of-00005.safetensors": "e97b877e47fde53a6c6e77aafb36e58e91ee9d95c4a3eeac6f1b5c0e6a1c986e",
+        "model-00002-of-00005.safetensors": "a9a300a43b4724eee2abe7c18ceb26768d0ab011eb0cad19d9bfd2476a24d024",
+        "model-00003-of-00005.safetensors": "111223d173e00bbee81cba1216fad28668df3476706b7fd26f4d5b50f8b3a507",
+        "model-00004-of-00005.safetensors": "ef47f634fa57d46ee134edcc09f34085a47da1e16c12a2abe0d67118be6d72ed",
+        "model-00005-of-00005.safetensors": "0c859795ad3a627a9b95bcb762e059d5b768a4a36fdd4affeff269d93fdecc67"
+      }
+    }
+  },
+  "font": {
+    "name": "Bitstream Vera Sans",
+    "sha256": "c4c45690b345435b2cba52ecabe275f05e49b389b39fe68ad03afbb551288d3d",
+    "notice": "bitstream-vera-license.txt"
+  }
+}

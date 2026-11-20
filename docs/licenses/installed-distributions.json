@@ -1,0 +1,200 @@
+[
+  {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "declared_license": "MIT",
+    "notice_paths": [
+      "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "ast_serialize",
+    "version": "0.13.1",
+    "declared_license": "MIT",
+    "notice_paths": [
+      "ast_serialize-0.13.1.dist-info/licenses/LICENSE",
+      "ast_serialize-0.13.1.dist-info/licenses/crates/LICENSE"
+    ]
+  },
+  {
+    "name": "charset-normalizer",
+    "version": "3.5.2",
+    "declared_license": "MIT",
+    "notice_paths": [
+      "charset_normalizer-3.5.2.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "hypothesis",
+    "version": "6.170.16",
+    "declared_license": "MPL-2.0",
+    "notice_paths": [
+      "hypothesis-6.170.16.dist-info/licenses/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "iniconfig",
+    "version": "2.3.1",
+    "declared_license": "MIT",
+    "notice_paths": [
+      "iniconfig-2.3.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "librt",
+    "version": "0.17.0",
+    "declared_license": "MIT",
+    "notice_paths": [
+      "librt-0.17.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "mypy",
+    "version": "2.4.1",
+    "declared_license": "MIT",
+    "notice_paths": [
+      "mypy-2.4.1.dist-info/licenses/LICENSE",
+      "mypy-2.4.1.dist-info/licenses/mypy/typeshed/LICENSE",
+      "mypy/typeshed/LICENSE"
+    ]
+  },
+  {
+    "name": "mypy_extensions",
+    "version": "1.2.0",
+    "declared_license": "MIT",
+    "notice_paths": [
+      "mypy_extensions-1.2.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "packaging",
+    "version": "26.3",
+    "declared_license": "Apache-2.0 OR BSD-2-Clause",
+    "notice_paths": [
+      "packaging-26.3.dist-info/licenses/LICENSE",
+      "packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+      "packaging-26.3.dist-info/licenses/LICENSE.BSD"
+    ]
+  },
+  {
+    "name": "pathspec",
+    "version": "1.1.1",
+    "declared_license": "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
+    "notice_paths": [
+      "pathspec-1.1.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "pillow",
+    "version": "13.0.0",
+    "declared_license": "MIT-CMU",
+    "notice_paths": [
+      "pillow-13.0.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "pluggy",
+    "version": "1.7.0",
+    "declared_license": "MIT",
+    "notice_paths": [
+      "pluggy-1.7.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "pydantic",
+    "version": "2.14.4",
+    "declared_license": "MIT",
+    "notice_paths": [
+      "pydantic-2.14.4.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "pydantic_core",
+    "version": "2.50.5",
+    "declared_license": "MIT",
+    "notice_paths": [
+      "pydantic_core-2.50.5.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "Pygments",
+    "version": "2.21.0",
+    "declared_license": "BSD-2-Clause",
+    "notice_paths": [
+      "pygments-2.21.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "pypdf",
+    "version": "7.1.1",
+    "declared_license": "BSD-3-Clause",
+    "notice_paths": [
+      "pypdf-7.1.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "pypdfium2",
+    "version": "5.15.2",
+    "declared_license": "BSD-3-Clause, Apache-2.0, dependency licenses",
+    "notice_paths": []
+  },
+  {
+    "name": "pytest",
+    "version": "9.2.0",
+    "declared_license": "MIT",
+    "notice_paths": [
+      "pytest-9.2.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "reportlab",
+    "version": "5.1.0",
+    "declared_license": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc.",
+    "notice_paths": [
+      "reportlab-5.1.0.dist-info/licenses/LICENSE",
+      "reportlab/fonts/bitstream-vera-license.txt",
+      "reportlab/license.txt"
+    ]
+  },
+  {
+    "name": "ruff",
+    "version": "0.17.6",
+    "declared_license": "MIT",
+    "notice_paths": [
+      "ruff-0.17.6.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "sortedcontainers",
+    "version": "2.4.0",
+    "declared_license": "Apache 2.0",
+    "notice_paths": [
+      "sortedcontainers-2.4.0.dist-info/LICENSE"
+    ]
+  },
+  {
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "declared_license": "MIT",
+    "notice_paths": [
+      "typing_inspection-0.4.5.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "declared_license": "PSF-2.0",
+    "notice_paths": [
+      "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "uv-build",
+    "version": "0.12.10",
+    "declared_license": "MIT OR Apache-2.0",
+    "notice_paths": [
+      "uv_build-0.12.10.dist-info/licenses/LICENSE-APACHE",
+      "uv_build-0.12.10.dist-info/licenses/LICENSE-MIT"
+    ]
+  }
+]
