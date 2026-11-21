@@ -43,7 +43,7 @@ def active_transfers(c: Connection) -> int:
         run(
             c,
             """SELECT count(*) FROM fq.uploads WHERE
-        transfer_until>now() OR (transport='direct' AND state='OPEN' AND expires>now())""",
+        transfer_until>now() OR (transport='direct' AND state IN ('OPEN','CANCELLED') AND expires>now())""",
         ).scalar_one()
     )
 
@@ -75,7 +75,8 @@ class Uploads:
                     run(
                         c,
                         """SELECT count(*) FILTER(WHERE state IN ('OPEN','READY','VERIFYING')) AS active,
-                    coalesce(sum(reserved),0) AS used FROM fq.uploads""",
+                    coalesce(sum(reserved + CASE WHEN transport='direct' AND state='CANCELLED' AND NOT stage_clean
+                    THEN declared ELSE 0 END),0) AS used FROM fq.uploads""",
                     )
                     .mappings()
                     .one()

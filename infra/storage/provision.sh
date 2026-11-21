@@ -5,6 +5,10 @@ for b in fq-stage fq-original; do
  mc mb --ignore-existing "local/$b"
  mc version enable "local/$b"
 done
+# Startup probe objects contain a constant test string. Limit their lifetime in both version sets.
+if ! mc ilm rule export local/fq-stage 2>/dev/null | grep -q 'probe/'; then
+ mc ilm rule add --prefix probe/ --expire-days 1 --noncurrent-expire-days 1 local/fq-stage >/dev/null
+fi
 for role in api worker cleanup; do
  case "$role" in
  api) secret=$FQ_API_S3_SECRET ;;

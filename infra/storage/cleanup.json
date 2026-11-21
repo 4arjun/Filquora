@@ -7,13 +7,15 @@
         "s3:ListBucketVersions"
       ],
       "Resource": [
-        "arn:aws:s3:::fq-stage","arn:aws:s3:::fq-original"
+        "arn:aws:s3:::fq-stage",
+        "arn:aws:s3:::fq-original"
       ]
     },
     {
       "Effect": "Allow",
       "Action": [
-        "s3:DeleteObjectVersion"
+        "s3:DeleteObjectVersion",
+        "s3:DeleteObject"
       ],
       "Resource": [
         "arn:aws:s3:::fq-stage/*",

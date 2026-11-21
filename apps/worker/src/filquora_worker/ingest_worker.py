@@ -4,6 +4,7 @@ import socket
 import tempfile
 import threading
 import time
+from pathlib import Path
 from typing import Any, BinaryIO
 from uuid import uuid4
 
@@ -98,8 +99,8 @@ def parse(store: Storage, u: dict[str, Any], task: Task, pwd: str | None, out: B
             completed = 0
             summary = None
             used = 0
-            while line := reader.readline(16384):
-                if line == b"END\n":
+            while line := reader.readline(16390):
+                if line.startswith(b"END "):
                     if (
                         summary is None
                         or summary.completed_pages != completed
@@ -107,7 +108,20 @@ def parse(store: Storage, u: dict[str, Any], task: Task, pwd: str | None, out: B
                         or (summary.disposition == "VALID" and summary.page_count != completed)
                     ):
                         break
-                    return summary
+                    return Summary.model_validate(
+                        {**summary.model_dump(), "sandbox_image": line[4:].decode().strip()}
+                    )
+                if line.rstrip() in (
+                    b"PARSER_CRASH",
+                    b"SANDBOX_TIMEOUT",
+                    b"OUTPUT_LIMIT",
+                    b"CPU_LIMIT",
+                    b"SANDBOX_KILLED",
+                ):
+                    raise Failure(line.decode().strip(), 503)
+                if not line.startswith(b"DATA "):
+                    break
+                line = line[5:]
                 used += len(line)
                 if used > 16 << 20 or not line.endswith(b"\n") or summary:
                     break
@@ -134,6 +148,7 @@ def inspect(db: DB, store: Storage, j: Lease, u: dict[str, Any], job: dict[str, 
         document=u["document"],
         version=u["version"],
         attempt=j.token,
+        job_id=j.id,
         size=u["actual"],
         sha256=u["sha"],
     )
@@ -174,7 +189,7 @@ def inspect(db: DB, store: Storage, j: Lease, u: dict[str, Any], job: dict[str, 
                 days = 30 if state == "PASSWORD_REQUIRED" else 7
                 run(
                     c,
-                    "UPDATE fq.uploads SET retained_until=coalesce(retained_until,now()+:d*interval '1 day') WHERE id=:i",
+                    "UPDATE fq.uploads SET retained_until=least(retained_until,now()+:d*interval '1 day') WHERE id=:i",
                     d=days,
                     i=u["id"],
                 )
@@ -196,7 +211,10 @@ def process(db: DB, store: Storage, j: Lease) -> None:
 
     def renew() -> None:
         while not stop.wait(15):
-            if not heartbeat(db, j):
+            try:
+                if not heartbeat(db, j):
+                    return
+            except Exception:
                 return
 
     thread = threading.Thread(target=renew, daemon=True)
@@ -206,6 +224,9 @@ def process(db: DB, store: Storage, j: Lease) -> None:
             fence(c, j)
             row = dict(run(c, "SELECT * FROM fq.jobs WHERE id=:i", i=j.id).mappings().one())
             u = upload(c, row["upload"])
+            event(c, j.tenant, "ATTEMPT_STARTED", j.id, row["attempts"])
+            if row["kind"] == "INSPECT":
+                run(c, "UPDATE fq.versions SET status='RUNNING' WHERE id=:v", v=u["version"])
         if row["kind"] == "VERIFY":
             verify(db, store, j, u)
         else:
@@ -245,16 +266,20 @@ def main() -> None:
     store = Storage()
     probe()
     store.check()
-    from pathlib import Path
 
     Path("/tmp/profile-ready").touch()
     limit = Limits.configured()
     while True:
-        j = claim(dispatch, limit.active_jobs)
-        if j:
-            process(db, store, j)
-        else:
-            time.sleep(0.25)
+        try:
+            j = claim(dispatch, limit.active_jobs)
+            if j:
+                process(db, store, j)
+            else:
+                time.sleep(0.25)
+        except Exception:
+            # A DB outage leaves the durable lease to the reconciler.
+            print('{"stage":"dispatch","code":"DEPENDENCY_UNAVAILABLE"}', flush=True)
+            time.sleep(3)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,8 @@
 
 Part 1 provides an offline document workbench. It preserves original PDF identities, records reversible source coordinates, generates annotated synthetic filings and measures a native-text baseline. All financial numbers in the synthetic samples are fictional.
 
+Part 2 adds authenticated uploads, immutable originals and a page-by-page PDF inspection manifest. The [ingestion walkthrough](docs/ingestion.md) includes a local stack, the four-spread Jubilant example, API routes and recovery procedures.
+
 ## Install and run
 
 Use CPython 3.11.18 and uv 0.12.10. The first sync needs access to the package index. From the repository root:

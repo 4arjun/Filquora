@@ -9,7 +9,10 @@ def reconcile(db: DB, cleanup: DB, store: Storage) -> None:
     with cleanup.tx() as c:
         tenants = list(run(c, "SELECT * FROM fq.next_tenants()").scalars())
     for t in tenants:
-        sweep(db, t, store)
+        try:
+            sweep(db, t, store)
+        except Exception:
+            print('{"stage":"cleanup","code":"SWEEP_DEFERRED"}', flush=True)
 
 
 def remove_versions(store: Storage, bucket: str, key: UUID) -> None:
@@ -96,7 +99,10 @@ def main() -> None:
     cleanup = DB(os.environ["FQ_CLEANUP_DATABASE_URL"])
     store = Storage()
     while True:
-        reconcile(db, cleanup, store)
+        try:
+            reconcile(db, cleanup, store)
+        except Exception:
+            print('{"stage":"cleanup","code":"DEPENDENCY_UNAVAILABLE"}', flush=True)
         time.sleep(15)
 
 

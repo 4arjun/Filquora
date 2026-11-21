@@ -12,6 +12,10 @@ class DB:
     def __init__(self, url: str | None = None) -> None:
         self.engine = create_engine(
             url or os.environ["FILQUORA_DATABASE_URL"],
+            connect_args={
+                "connect_timeout": 5,
+                "options": "-c lock_timeout=10000 -c statement_timeout=30000",
+            },
             pool_size=5,
             max_overflow=0,
             pool_timeout=5,

@@ -115,3 +115,11 @@ def test_protocol_limits() -> None:
     args = command("sha256:" + "1" * 64, "test")
     assert {"--network=none", "--read-only", "--memory=768m", "--cap-drop=ALL"} <= set(args)
     assert not any(arg.startswith(("--mount", "--volume", "--privileged")) for arg in args)
+
+
+def test_part1_reference_bytes() -> None:
+    import json
+
+    reference = json.loads(Path("benchmarks/manifests/part1-compatibility.json").read_text())
+    for name, expected in reference.items():
+        assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == expected, name

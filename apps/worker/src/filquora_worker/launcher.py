@@ -4,6 +4,7 @@ import asyncio
 import json
 import os
 import re
+import subprocess
 from pathlib import Path
 from uuid import uuid4
 
@@ -40,7 +41,7 @@ def command(image: str, name: str) -> list[str]:
         "/tmp:rw,noexec,nosuid,nodev,size=272m,mode=1777",
         "--log-driver=none",
         "--entrypoint",
-        "/work/.venv/bin/python",
+        "/opt/sandbox/bin/python",
         image,
         "-I",
         "-m",
@@ -90,16 +91,26 @@ async def serve(path: Path, image: str) -> None:
                         remaining -= len(block)
                     proc.stdin.close()
                     total = 0
-                    while block := await proc.stdout.read(65536):
+                    while block := await proc.stdout.readline():
                         total += len(block)
-                        if total > 16 << 20:
+                        if total > 16 << 20 or len(block) > 16384 or not block.endswith(b"\n"):
+                            writer.write(b"OUTPUT_LIMIT\n")
+                            await writer.drain()
                             return
-                        writer.write(block)
+                        writer.write(b"DATA " + block)
                         await writer.drain()
-                    if await proc.wait() == 0:
-                        writer.write(b"END\n")
-                        await writer.drain()
-        except (TimeoutError, ConnectionError, ValueError, KeyError, OSError):
+                    rc = await proc.wait()
+                    end = {
+                        0: b"END " + image.encode(),
+                        142: b"SANDBOX_TIMEOUT",
+                        152: b"CPU_LIMIT",
+                        137: b"SANDBOX_KILLED",
+                    }.get(rc, b"PARSER_CRASH")
+                    writer.write(end + b"\n")
+                    await writer.drain()
+        except TimeoutError:
+            writer.write(b"SANDBOX_TIMEOUT\n")
+        except (ConnectionError, ValueError, KeyError, OSError):
             pass
         finally:
             if proc:
@@ -126,6 +137,12 @@ async def serve(path: Path, image: str) -> None:
 
 
 def main() -> None:
+    if os.getenv("FQ_ENV") != "development":
+        options = subprocess.check_output(
+            ["docker", "info", "--format", "{{json .SecurityOptions}}"], text=True, timeout=10
+        )
+        if not any("rootless" in v for v in json.loads(options)):
+            raise RuntimeError("rootless production engine required")
     asyncio.run(serve(Path(os.environ["FQ_LAUNCHER_SOCKET"]), os.environ["FQ_SANDBOX_IMAGE"]))
 
 

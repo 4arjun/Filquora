@@ -64,6 +64,7 @@ services:
     network_mode: none
     read_only: true
     environment:
+      FQ_ENV: development
       FQ_SANDBOX_IMAGE: ${FQ_SANDBOX_IMAGE}
       FQ_LAUNCHER_SOCKET: /launcher/inspection.sock
     volumes: [launcher:/launcher, "/var/run/docker.sock:/var/run/docker.sock"]

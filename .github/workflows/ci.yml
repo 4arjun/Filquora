@@ -40,5 +40,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: sh scripts/ingestion/dev.sh up
       - run: python3 scripts/ingestion/smoke.py tests/synthetic/raster-control.pdf
+      - run: sh scripts/ingestion/dev.sh exec -T launcher python infra/service_tests/confinement.py
+      - run: python3 -m scripts.ingestion.reliability
+      - run: python3 -m scripts.ingestion.limits
       - run: sh scripts/ingestion/dev.sh down
         if: always()

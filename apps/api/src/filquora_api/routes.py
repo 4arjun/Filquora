@@ -6,6 +6,7 @@ from typing import Annotated, Any
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Header, Query, Request
+from filquora_contracts.v1 import Document, DocumentVersion
 from filquora_ingestion.contracts import CreateUpload, Failure, Password
 from filquora_ingestion.db import event, run
 from filquora_ingestion.queue import control
@@ -33,7 +34,18 @@ def create(
     return service(request).create(principal.tenant, idempotency_key, spec)
 
 
-@router.put("/uploads/{uid}/content")
+@router.put(
+    "/uploads/{uid}/content",
+    openapi_extra={
+        "requestBody": {
+            "required": True,
+            "content": {
+                "application/pdf": {"schema": {"type": "string", "format": "binary"}},
+                "application/octet-stream": {"schema": {"type": "string", "format": "binary"}},
+            },
+        }
+    },
+)
 async def content(request: Request, uid: UUID, principal: Upload) -> dict[str, str]:
     svc = service(request)
     t = principal.tenant
@@ -101,7 +113,7 @@ def documents(
         rows = (
             run(
                 c,
-                """SELECT d.id,u.name FROM fq.documents d JOIN fq.uploads u ON u.id=d.upload
+                """SELECT d.id,u.name,u.version AS version_id,u.sha AS sha256,u.actual AS size FROM fq.documents d JOIN fq.uploads u ON u.id=d.upload
             WHERE CAST(:cur AS uuid) IS NULL OR d.id>:cur ORDER BY d.id LIMIT :n""",
                 cur=cursor,
                 n=limit + 1,
@@ -127,7 +139,19 @@ def document(request: Request, doc: UUID, principal: Read) -> dict[str, Any]:
         )
         if not rows:
             raise Failure("NOT_FOUND", 404)
-        return {"id": doc, "versions": [dict(r) for r in rows]}
+        d = Document(id=str(doc), tenant_id=str(principal.tenant))
+        versions = []
+        for r in rows:
+            version = DocumentVersion(
+                id=str(r["id"]),
+                document_id=d.id,
+                tenant_id=d.tenant_id,
+                original_sha256=r["sha"],
+                sha256=r["sha"],
+                derivation=None,
+            )
+            versions.append({**version.model_dump(), "size": r["size"], "status": r["status"]})
+        return {**d.model_dump(), "versions": versions}
 
 
 @router.get("/documents/{doc}/versions/{version}/status")

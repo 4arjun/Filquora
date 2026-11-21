@@ -29,7 +29,7 @@ class Vault:
             return "STORED"
         if m["op"] != "take":
             raise ValueError("operation")
-        return self.entries.pop(key, (0, None))[1] if key in self.entries else None
+        return self.entries.pop(key)[1] if key in self.entries else None
 
 
 def exchange(op: str, t: UUID, v: UUID, handle: UUID, password: str | None = None) -> str | None:

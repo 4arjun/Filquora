@@ -1,0 +1,466 @@
+{
+  "architecture": "x86_64",
+  "packages": [
+    {
+      "classifiers": [],
+      "distribution": "fastapi",
+      "license_metadata": "MIT",
+      "project_urls": [
+        "Homepage, https://github.com/fastapi/fastapi",
+        "Documentation, https://fastapi.tiangolo.com/",
+        "Repository, https://github.com/fastapi/fastapi",
+        "Issues, https://github.com/fastapi/fastapi/issues",
+        "Changelog, https://fastapi.tiangolo.com/release-notes/"
+      ],
+      "version": "0.165.0",
+      "wheel_record": {
+        "fastapi-0.165.0.dist-info/licenses/LICENSE": "sha256=Tsif_IFIW5f-xYSy1KlhAy7v_oNEU4lP2cEnSQbMdE4"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "uvicorn",
+      "license_metadata": "BSD-3-Clause",
+      "project_urls": [
+        "Changelog, https://uvicorn.dev/release-notes",
+        "Funding, https://github.com/sponsors/Kludex",
+        "Homepage, https://uvicorn.dev/",
+        "Source, https://github.com/Kludex/uvicorn"
+      ],
+      "version": "0.54.0",
+      "wheel_record": {
+        "uvicorn-0.54.0.dist-info/licenses/LICENSE.md": "sha256=7-Gs8-YvuZwoiw7HPlp3O3Jo70Mg_nV-qZQhTktjw3E"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "sqlalchemy",
+      "license_metadata": "MIT",
+      "project_urls": [
+        "Homepage, https://www.sqlalchemy.org",
+        "Documentation, https://docs.sqlalchemy.org",
+        "Changelog, https://docs.sqlalchemy.org/latest/changelog/index.html",
+        "Source Code, https://github.com/sqlalchemy/sqlalchemy",
+        "Issue Tracker, https://github.com/sqlalchemy/sqlalchemy/issues",
+        "Discussions, https://github.com/sqlalchemy/sqlalchemy/discussions"
+      ],
+      "version": "2.1.9",
+      "wheel_record": {
+        "sqlalchemy-2.1.9.dist-info/licenses/AUTHORS": "sha256=3B2wtdF0Va3De2k_-OQJyagPYD5EFpWCVRjDb3hslj4",
+        "sqlalchemy-2.1.9.dist-info/licenses/LICENSE": "sha256=6GK7W5BPtVE8PhQojXoloS6w7MeEegqWXTEOmpVefLk",
+        "sqlalchemy/engine/_processors_cy.cpython-311-x86_64-linux-gnu.so": "sha256=AEsPatqQmMnAHBtwdJeedpjFga3AhhgrwbF_sjeXQFE",
+        "sqlalchemy/engine/_result_cy.cpython-311-x86_64-linux-gnu.so": "sha256=KSptkwUEEUC2wtXAhBkemU_0SGeb1Ed5oYze6sGE64g",
+        "sqlalchemy/engine/_row_cy.cpython-311-x86_64-linux-gnu.so": "sha256=O90uNquMauL5TTvjHpeFJuZlhZEwJG3Hkkks1RLckAQ",
+        "sqlalchemy/engine/_util_cy.cpython-311-x86_64-linux-gnu.so": "sha256=9aOJIrxdsI5YqdWDc-oNFVUqZ_bnourcGcHsDDOhkjE",
+        "sqlalchemy/sql/_cache_key_cy.cpython-311-x86_64-linux-gnu.so": "sha256=-_mJTZXKrgZiqvZN7eWztBE2gEd-1mEQqx-bMZFI1jY",
+        "sqlalchemy/sql/_util_cy.cpython-311-x86_64-linux-gnu.so": "sha256=z1dgx6BwcvjtKeiMWXJJOcPOJIwBFNCJFZqI8HjX-XQ",
+        "sqlalchemy/util/_collections_cy.cpython-311-x86_64-linux-gnu.so": "sha256=JzdE7TmMtSAtFPBPKq1A3zOen_eXZNQ3bxeS3q913Tg",
+        "sqlalchemy/util/_immutabledict_cy.cpython-311-x86_64-linux-gnu.so": "sha256=hRHyQMFijR01cnlhpMbV2M0oMviRJFskjNUzh49Xt3c"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "alembic",
+      "license_metadata": "MIT",
+      "project_urls": [
+        "Homepage, https://alembic.sqlalchemy.org",
+        "Documentation, https://alembic.sqlalchemy.org/en/latest/",
+        "Changelog, https://alembic.sqlalchemy.org/en/latest/changelog.html",
+        "Source, https://github.com/sqlalchemy/alembic/",
+        "Issue Tracker, https://github.com/sqlalchemy/alembic/issues/"
+      ],
+      "version": "1.20.1",
+      "wheel_record": {
+        "alembic-1.20.1.dist-info/licenses/LICENSE": "sha256=bmjZSgOg4-Mn3fPobR6-3BTuzjkiAiYY_CRqNilv0Mw"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "psycopg",
+      "license_metadata": "LGPL-3.0-only",
+      "project_urls": [
+        "Homepage, https://psycopg.org/",
+        "Documentation, https://psycopg.org/psycopg3/docs/",
+        "Changes, https://psycopg.org/psycopg3/docs/news.html",
+        "Code, https://github.com/psycopg/psycopg",
+        "Issue Tracker, https://github.com/psycopg/psycopg/issues",
+        "Funding, https://github.com/sponsors/dvarrazzo"
+      ],
+      "version": "3.3.9",
+      "wheel_record": {
+        "psycopg-3.3.9.dist-info/licenses/LICENSE.txt": "sha256=46mU2C5kSwOnkqkw9XQAJlhBL2JAf1_uCD8lVcXyMRg"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "psycopg-binary",
+      "license_metadata": "LGPL-3.0-only",
+      "project_urls": [
+        "Homepage, https://psycopg.org/",
+        "Documentation, https://psycopg.org/psycopg3/docs/",
+        "Changes, https://psycopg.org/psycopg3/docs/news.html",
+        "Code, https://github.com/psycopg/psycopg",
+        "Issue Tracker, https://github.com/psycopg/psycopg/issues",
+        "Funding, https://github.com/sponsors/dvarrazzo"
+      ],
+      "version": "3.3.9",
+      "wheel_record": {
+        "psycopg_binary-3.3.9.dist-info/licenses/LICENSE.txt": "sha256=46mU2C5kSwOnkqkw9XQAJlhBL2JAf1_uCD8lVcXyMRg",
+        "psycopg_binary-3.3.9.dist-info/sboms/auditwheel.cdx.json": "sha256=Alfc7C4AAWWrivCamsjsde__gjiKhUunh-HvXSKauYg",
+        "psycopg_binary.libs/libcom_err-2abe824b.so.2.1": "sha256=VCbctU3QHJ7t2gXiF58ORxFOi0ilNP_p6UkW55Rxslc",
+        "psycopg_binary.libs/libcom_err-55c5739a.so.3.0": "sha256=xEVRlOyEMHQBrh3ABJ5TcD04PB8QlOYT5KVLGfkAlOM",
+        "psycopg_binary.libs/libcrypt-bc2db45e.so.1": "sha256=4qb2_zAOKHpg38DG_bdu4B4zMGjffGC06HRT2ULM2mU",
+        "psycopg_binary.libs/libcrypto-3a0647ea.so.3": "sha256=4aSDkfSMtfg5IUC0Pvny-lL1gyH46t2Kg9wg9_45i54",
+        "psycopg_binary.libs/libgssapi_krb5-923083ce.so.2.2": "sha256=c1XEQdAqvkHTSVnG9RyqX6wXAUeZk1ZzrTy5h7AyJuQ",
+        "psycopg_binary.libs/libk5crypto-459efceb.so.3.1": "sha256=9JAZh8mVBpafsVbEVdN3T61arXv_lQ_Vct-rilmpAaY",
+        "psycopg_binary.libs/libkeyutils-dfe70bd6.so.1.5": "sha256=wp5BsDz0st_7-0lglG4rQvgsDKXVPSMdPw_Fl7onRIg",
+        "psycopg_binary.libs/libkrb5-f18b4d11.so.3.3": "sha256=Bm5vjJSWf6P5HwxyODS95Cmhijh-jseR00rFbAW_l1s",
+        "psycopg_binary.libs/libkrb5support-93fbab13.so.0.1": "sha256=NATD25IW_7vhDxPltlsSLhrGdECCxjmJH2nw7yhxGi8",
+        "psycopg_binary.libs/liblber-7b3e3cc5.so.2.0.200": "sha256=QuGzI5gPMls_xFuIjQJqj9jLZpmXtUiF-GP1Dkj49u8",
+        "psycopg_binary.libs/libldap-fb847fea.so.2.0.200": "sha256=hB0bimZ6sWWDWwggP7EM8YkE4WHVw6ix5LLGI7BK1QU",
+        "psycopg_binary.libs/libpq-e9b5c9ac.so.5.18": "sha256=7orX5kl4FsaTrMGpaRUo42ANstwPX5djRlPsXAJaxWU",
+        "psycopg_binary.libs/libsasl2-84219a89.so.3.0.0": "sha256=oBgh1HFjFokvKHUWFq1Yb2eexmvBindSBeGg-rV58As",
+        "psycopg_binary.libs/libssl-6a9b88ec.so.3": "sha256=W52fGSOg_9T9JmaBmEbWHFutMfG_OhbGW_H8z1qjfRc",
+        "psycopg_binary/_psycopg.cpython-311-x86_64-linux-gnu.so": "sha256=JMdIs_6UBXQ3TcGxoeva0wVPGopO10J9zCjbry_B8AU",
+        "psycopg_binary/pq.cpython-311-x86_64-linux-gnu.so": "sha256=OXq1PWKUGYt4CmivHOat9Ky-G_6mk2H_qlBPJViCWqQ"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "boto3",
+      "license_metadata": "Apache-2.0",
+      "project_urls": [
+        "Documentation, https://docs.aws.amazon.com/boto3/latest/",
+        "Source, https://github.com/boto/boto3"
+      ],
+      "version": "1.44.7",
+      "wheel_record": {
+        "boto3-1.44.7.dist-info/LICENSE": "sha256=DVQuDIgE45qn836wDaWnYhSdxoLXgpRRKH4RuTjpRZQ",
+        "boto3-1.44.7.dist-info/NOTICE": "sha256=BPseYUhKeBDxugm7QrwByljJrzOSfXxaIVVuTE0cf6Q"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "botocore",
+      "license_metadata": "Apache-2.0",
+      "project_urls": [],
+      "version": "1.44.7",
+      "wheel_record": {
+        "botocore-1.44.7.dist-info/LICENSE.txt": "sha256=DVQuDIgE45qn836wDaWnYhSdxoLXgpRRKH4RuTjpRZQ",
+        "botocore-1.44.7.dist-info/NOTICE": "sha256=HRxabz1oyxH0-tGvqGp0UNAobxXBdu8OoEjyVbRtlbA",
+        "botocore/data/license-manager-linux-subscriptions/2018-05-10/endpoint-rule-set-1.json.gz": "sha256=A_l_WE6oq6dv9pF3ApsnaU9b8L9_I1zdCMfKhWZ7BhE",
+        "botocore/data/license-manager-linux-subscriptions/2018-05-10/paginators-1.json": "sha256=9hH87MXwn0OiJQlRwCyyof-Pe9Esid1WmRA32IvfLKU",
+        "botocore/data/license-manager-linux-subscriptions/2018-05-10/service-2.json.gz": "sha256=M_9VFG1FeCu3b_h0CGsB3QFI5k8KeR3Ql4YFqV2_-zA",
+        "botocore/data/license-manager-user-subscriptions/2018-05-10/endpoint-rule-set-1.json.gz": "sha256=BtUaIYBjvL5DMjE-GBOVC2nKbE4xdu6C3N8KzubBYzQ",
+        "botocore/data/license-manager-user-subscriptions/2018-05-10/paginators-1.json": "sha256=LNXlRPzi78dh0YocO4Tld8ErItNbVafz-InxaJIVd-s",
+        "botocore/data/license-manager-user-subscriptions/2018-05-10/service-2.json.gz": "sha256=iZALLSslpxDlcKCvzBYgDlF7Rx5JA3JppgbWgnF_lyk",
+        "botocore/data/license-manager-user-subscriptions/2018-05-10/waiters-2.json": "sha256=fsA0_mwCl57UFPiqxJUWLb9AE7gd9kpBT4x0_6Q7dww",
+        "botocore/data/license-manager/2018-08-01/endpoint-rule-set-1.json.gz": "sha256=pGupo_H33WZx5IDnrhKLWmuZzg2DoRO2r65oLmkMB50",
+        "botocore/data/license-manager/2018-08-01/examples-1.json": "sha256=K3b6mgYkitvcecSlJT-iV_EQATmvOySs66iKJI5qx0g",
+        "botocore/data/license-manager/2018-08-01/paginators-1.json": "sha256=u83kulrKizQ1RsV1wfSx_UjFbm72dCbztJd3m2qKZwc",
+        "botocore/data/license-manager/2018-08-01/service-2.json.gz": "sha256=D6-4v0sT5qSwx7TmlYmZ1WcE_b6UCedmYSFGx1DWXXw"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "cryptography",
+      "license_metadata": "Apache-2.0 OR BSD-3-Clause",
+      "project_urls": [
+        "changelog, https://cryptography.io/en/latest/changelog/",
+        "documentation, https://cryptography.io/",
+        "homepage, https://github.com/pyca/cryptography",
+        "issues, https://github.com/pyca/cryptography/issues",
+        "source, https://github.com/pyca/cryptography/"
+      ],
+      "version": "50.0.2",
+      "wheel_record": {
+        "cryptography-50.0.2.dist-info/licenses/LICENSE": "sha256=Pgx8CRqUi4JTO6mP18u0BDLW8amsv4X1ki0vmak65rs",
+        "cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE": "sha256=qsc7MUj20dcRHbyjIJn2jSbGRMaBOuHk8F9leaomY_4",
+        "cryptography-50.0.2.dist-info/licenses/LICENSE.BSD": "sha256=YCxMdILeZHndLpeTzaJ15eY9dz2s0eymiSMqtwCPtPs",
+        "cryptography-50.0.2.dist-info/sboms/cryptography-rust.cyclonedx.json": "sha256=j6KZBT89pv8sW4XOKzS_wocOLqF8WoYp3qW4KFzR1lQ",
+        "cryptography-50.0.2.dist-info/sboms/sbom.json": "sha256=kKnI0D2VZyQi9OfGEfttNdGnxf7ZjQMtncV9iWXiOeY",
+        "cryptography/hazmat/bindings/_rust.abi3.so": "sha256=Hl0j-maRUgS5tnICpGmThE2BzaVvatUs6tLe83YX7ik"
+      }
+    },
+    {
+      "classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "distribution": "httpx",
+      "license_metadata": "BSD-3-Clause",
+      "project_urls": [
+        "Changelog, https://github.com/encode/httpx/blob/master/CHANGELOG.md",
+        "Documentation, https://www.python-httpx.org",
+        "Homepage, https://github.com/encode/httpx",
+        "Source, https://github.com/encode/httpx"
+      ],
+      "version": "0.28.1",
+      "wheel_record": {
+        "httpx-0.28.1.dist-info/licenses/LICENSE.md": "sha256=TsWdVE8StfU5o6cW_TIaxYzNgDC0ZSIfLIgCAM3yjY0"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "anyio",
+      "license_metadata": "MIT",
+      "project_urls": [
+        "Documentation, https://anyio.readthedocs.io/en/latest/",
+        "Changelog, https://anyio.readthedocs.io/en/stable/versionhistory.html",
+        "Source code, https://github.com/agronholm/anyio",
+        "Issue tracker, https://github.com/agronholm/anyio/issues"
+      ],
+      "version": "4.16.0",
+      "wheel_record": {
+        "anyio-4.16.0.dist-info/licenses/LICENSE": "sha256=U2GsncWPLvX9LpsJxoKXwX8ElQkJu8gCO9uC6s8iwrA"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "annotated-doc",
+      "license_metadata": "MIT",
+      "project_urls": [
+        "Homepage, https://github.com/fastapi/annotated-doc",
+        "Documentation, https://github.com/fastapi/annotated-doc",
+        "Repository, https://github.com/fastapi/annotated-doc",
+        "Issues, https://github.com/fastapi/annotated-doc/issues",
+        "Changelog, https://github.com/fastapi/annotated-doc/release-notes.md"
+      ],
+      "version": "0.0.7",
+      "wheel_record": {
+        "annotated_doc-0.0.7.dist-info/licenses/LICENSE": "sha256=__Fwd5pqy_ZavbQFwIfxzuF4ZpHkqWpANFF-SlBKDN8"
+      }
+    },
+    {
+      "classifiers": [
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "distribution": "certifi",
+      "license_metadata": "MPL-2.0",
+      "project_urls": [
+        "Source, https://github.com/certifi/python-certifi"
+      ],
+      "version": "2026.10.23",
+      "wheel_record": {
+        "certifi-2026.10.23.dist-info/licenses/LICENSE": "sha256=6TcW2mucDVpKHfYP5pWzcPBpVgPSH2-D8FPkLPwQyvc"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "cffi",
+      "license_metadata": "MIT-0",
+      "project_urls": [
+        "Documentation, https://cffi.readthedocs.io/",
+        "Changelog, https://cffi.readthedocs.io/en/latest/whatsnew.html",
+        "Download, https://github.com/python-cffi/cffi/releases",
+        "Contact, https://groups.google.com/forum/#!forum/python-cffi",
+        "Source Code, https://github.com/python-cffi/cffi",
+        "Issue Tracker, https://github.com/python-cffi/cffi/issues"
+      ],
+      "version": "2.1.1",
+      "wheel_record": {
+        "_cffi_backend.cpython-311-x86_64-linux-gnu.so": "sha256=GSgor0QpyD1c2SxAJ1_9PHFFnD3HpY5Dz0tcNG143I4",
+        "cffi-2.1.1.dist-info/licenses/LICENSE": "sha256=W6JN3FcGf5JJrdZEw6_EGl1tw34jQz73Wdld83Cwr2M"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "click",
+      "license_metadata": "BSD-3-Clause",
+      "project_urls": [
+        "Changes, https://click.palletsprojects.com/page/changes/",
+        "Chat, https://discord.gg/pallets",
+        "Documentation, https://click.palletsprojects.com/",
+        "Donate, https://palletsprojects.com/donate",
+        "Source, https://github.com/pallets/click/"
+      ],
+      "version": "8.5.1",
+      "wheel_record": {
+        "click-8.5.1.dist-info/licenses/LICENSE.txt": "sha256=morRBqOU6FO_4h9C9OctWSgZoigF2ZG18ydQKSkrZY0"
+      }
+    },
+    {
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "distribution": "h11",
+      "license_metadata": "MIT",
+      "project_urls": [],
+      "version": "0.16.0",
+      "wheel_record": {
+        "h11-0.16.0.dist-info/licenses/LICENSE.txt": "sha256=N9tbuFkm2yikJ6JYZ_ELEjIAOuob5pzLhRE4rbjm82E"
+      }
+    },
+    {
+      "classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "distribution": "httpcore",
+      "license_metadata": "BSD-3-Clause",
+      "project_urls": [
+        "Documentation, https://www.encode.io/httpcore",
+        "Homepage, https://www.encode.io/httpcore/",
+        "Source, https://github.com/encode/httpcore"
+      ],
+      "version": "1.0.9",
+      "wheel_record": {
+        "httpcore-1.0.9.dist-info/licenses/LICENSE.md": "sha256=_ctZFUx0y6uhahEkL3dAvqnyPW_rVUeRfYxflKgDkqU"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "idna",
+      "license_metadata": "BSD-3-Clause",
+      "project_urls": [
+        "Changelog, https://github.com/kjd/idna/blob/master/HISTORY.md",
+        "Issue tracker, https://github.com/kjd/idna/issues",
+        "Source, https://github.com/kjd/idna"
+      ],
+      "version": "3.20",
+      "wheel_record": {
+        "idna-3.20.dist-info/licenses/LICENSE.md": "sha256=GppPDj1HmickDd1ZqRN6ZqtKD539yMphiMwL_YUYfwQ"
+      }
+    },
+    {
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "distribution": "jmespath",
+      "license_metadata": "MIT",
+      "project_urls": [],
+      "version": "1.1.0",
+      "wheel_record": {
+        "jmespath-1.1.0.dist-info/LICENSE": "sha256=bu-s-k1xuC0IQIx1FHCsjZhUU42iFCyye-Aof7E9Crk"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "mako",
+      "license_metadata": "MIT",
+      "project_urls": [
+        "Homepage, https://www.makotemplates.org/",
+        "Documentation, https://docs.makotemplates.org",
+        "Issue Tracker, https://github.com/sqlalchemy/mako"
+      ],
+      "version": "1.4.3",
+      "wheel_record": {
+        "mako-1.4.3.dist-info/licenses/LICENSE": "sha256=jB0XG8XTQa2c0z1eLDm5aoLHvUmzromkcMN-WCIjIFQ"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "markupsafe",
+      "license_metadata": "BSD-3-Clause",
+      "project_urls": [
+        "Donate, https://palletsprojects.com/donate",
+        "Documentation, https://markupsafe.palletsprojects.com/",
+        "Changes, https://markupsafe.palletsprojects.com/page/changes/",
+        "Source, https://github.com/pallets/markupsafe/",
+        "Chat, https://discord.gg/pallets"
+      ],
+      "version": "3.0.4",
+      "wheel_record": {
+        "markupsafe-3.0.4.dist-info/licenses/LICENSE.txt": "sha256=SJqOEQhQntmKN7uYPhHg9-HTHwvY-Zp5yESOf_N9B-o",
+        "markupsafe/_speedups.cpython-311-x86_64-linux-gnu.so": "sha256=6lhaSknd1Olnwbs7mAnqCeODO-4gu3kO3Fs2GzkZiFU"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "opentelemetry-api",
+      "license_metadata": "Apache-2.0",
+      "project_urls": [
+        "Homepage, https://github.com/open-telemetry/opentelemetry-python/tree/main/opentelemetry-api",
+        "Repository, https://github.com/open-telemetry/opentelemetry-python"
+      ],
+      "version": "1.45.2",
+      "wheel_record": {
+        "opentelemetry_api-1.45.2.dist-info/licenses/LICENSE": "sha256=xx0jnfkXJvxRnG63LTGOxlggYnIysveWIZ6H3PNdCrQ"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "pycparser",
+      "license_metadata": "BSD-3-Clause",
+      "project_urls": [
+        "Homepage, https://github.com/eliben/pycparser"
+      ],
+      "version": "3.12",
+      "wheel_record": {
+        "pycparser-3.12.dist-info/licenses/LICENSE": "sha256=Cp54FWrouWyvG08RrC30JLg94pc2-edXYwVIpicv35A"
+      }
+    },
+    {
+      "classifiers": [
+        "License :: OSI Approved :: BSD License",
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "distribution": "python-dateutil",
+      "license_metadata": "Dual License",
+      "project_urls": [
+        "Documentation, https://dateutil.readthedocs.io/en/stable/",
+        "Source, https://github.com/dateutil/dateutil"
+      ],
+      "version": "2.9.0.post0",
+      "wheel_record": {
+        "python_dateutil-2.9.0.post0.dist-info/LICENSE": "sha256=ugD1Gg2SgjtaHN4n2LW50jIeZ-2NqbwWPv-W1eF-V34"
+      }
+    },
+    {
+      "classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "distribution": "s3transfer",
+      "license_metadata": "Apache License 2.0",
+      "project_urls": [],
+      "version": "0.19.3",
+      "wheel_record": {
+        "s3transfer-0.19.3.dist-info/LICENSE.txt": "sha256=z8d0m5b2O9McPEK1xHG_dWgUBT6EfBDz6wA0F7xSPTA",
+        "s3transfer-0.19.3.dist-info/NOTICE.txt": "sha256=2DVOD6f7di2nvAVKimd0oLMQ37vHgAY5PuVzoOV2ErU"
+      }
+    },
+    {
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "distribution": "six",
+      "license_metadata": "MIT",
+      "project_urls": [],
+      "version": "1.17.0",
+      "wheel_record": {
+        "six-1.17.0.dist-info/LICENSE": "sha256=Q3W6IOK5xsTnytKUCmKP2Q6VzD1Q7pKq51VxXYuh-9A"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "starlette",
+      "license_metadata": "BSD-3-Clause",
+      "project_urls": [
+        "Homepage, https://github.com/Kludex/starlette",
+        "Documentation, https://starlette.dev/",
+        "Changelog, https://starlette.dev/release-notes/",
+        "Funding, https://github.com/sponsors/Kludex",
+        "Source, https://github.com/Kludex/starlette"
+      ],
+      "version": "1.10.0",
+      "wheel_record": {
+        "starlette-1.10.0.dist-info/licenses/LICENSE.md": "sha256=3LlWd6AiQCQxh-lk-UGEfRmxeCHPmeWvrmhPqzKMGb8"
+      }
+    },
+    {
+      "classifiers": [],
+      "distribution": "urllib3",
+      "license_metadata": "MIT",
+      "project_urls": [
+        "Changelog, https://github.com/urllib3/urllib3/blob/main/CHANGES.rst",
+        "Documentation, https://urllib3.readthedocs.io",
+        "Code, https://github.com/urllib3/urllib3",
+        "Issue tracker, https://github.com/urllib3/urllib3/issues",
+        "Security policy, https://urllib3.readthedocs.io/en/latest/security.html"
+      ],
+      "version": "2.8.0",
+      "wheel_record": {
+        "urllib3-2.8.0.dist-info/licenses/LICENSE.txt": "sha256=Ew46ZNX91dCWp1JpRjSn2d8oRGnehuVzIQAmgEHj1oY"
+      }
+    }
+  ],
+  "platform": "Linux"
+}

@@ -4,7 +4,7 @@ import hashlib
 import os
 import re
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import AbstractContextManager, contextmanager
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import BinaryIO, Protocol
@@ -15,6 +15,12 @@ class ArtifactStoreV1(Protocol):
         self, tenant: str, data: BinaryIO, *, limit: int, expected: str | None = None
     ) -> str: ...
     def read(self, tenant: str, digest: str, *, limit: int) -> bytes: ...
+
+
+class StreamingArtifactStoreV1(ArtifactStoreV1, Protocol):
+    def verified(
+        self, tenant: str, digest: str, *, limit: int
+    ) -> AbstractContextManager[BinaryIO]: ...
 
 
 class IntegrityError(ValueError):

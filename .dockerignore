@@ -9,3 +9,7 @@
 **/__pycache__
 dist
 .local
+.env
+.env.*
+*.key
+*.pem

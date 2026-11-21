@@ -16,6 +16,7 @@ class Task(Wire):
     tenant: UUID
     document: UUID
     version: UUID
+    job_id: UUID | None = None
     attempt: UUID
     size: Annotated[int, Field(ge=0, le=256 << 20)]
     sha256: Digest
@@ -33,6 +34,7 @@ class PageInspection(Wire):
     image_objects: int
     vector_objects: int
     annotations: int
+    annotation_scan_complete: bool
     object_scan_complete: bool
     candidate: Literal[
         "NATIVE_TEXT_CANDIDATE",
@@ -82,7 +84,12 @@ class Summary(Wire):
     task: Task
     disposition: Disposition
     findings: list[Finding]
+    features: dict[
+        Literal["attachments", "actions", "external_references", "annotations"],
+        Literal["OBSERVED", "UNKNOWN"],
+    ]
     page_count: int | None
+    sandbox_image: Annotated[str, Field(pattern=r"^sha256:[0-9a-f]{64}$")] | None = None
     completed_pages: int
     pypdf: str
     pdfium: str

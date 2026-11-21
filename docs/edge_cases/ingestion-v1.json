@@ -1,0 +1,132 @@
+[
+  {
+    "id": "ING-001",
+    "description": "Physical geometry, mixed page sizes, rotation and UserUnit",
+    "tests": [
+      "tests/unit/test_ingestion.py::test_resolved_geometry"
+    ]
+  },
+  {
+    "id": "ING-002",
+    "description": "Native, image-only, hybrid and unknown visible-text correctness",
+    "tests": [
+      "tests/unit/test_ingestion.py::test_content_observations"
+    ]
+  },
+  {
+    "id": "ING-003",
+    "description": "Encrypted original, wrong password, inert catalog action and attachment",
+    "tests": [
+      "tests/unit/test_ingestion.py::test_encryption_and_independent_findings",
+      "scripts/ingestion/reliability.py::encryption"
+    ]
+  },
+  {
+    "id": "ING-004",
+    "description": "Non-PDF, empty, truncated and malformed",
+    "tests": [
+      "tests/unit/test_ingestion.py::test_invalid_content",
+      "scripts/ingestion/limits.py::disconnected"
+    ]
+  },
+  {
+    "id": "ING-005",
+    "description": "Page count and metadata limits",
+    "tests": [
+      "tests/unit/test_ingestion.py::test_page_limit",
+      "tests/unit/test_ingestion.py::test_protocol_limits",
+      "scripts/ingestion/smoke.py::main"
+    ]
+  },
+  {
+    "id": "ING-006",
+    "description": "Single-use secret binding, expiry and memory-only retrieval",
+    "tests": [
+      "tests/unit/test_ingestion.py::test_credentials_expire_and_consume"
+    ]
+  },
+  {
+    "id": "ING-007",
+    "description": "Tenant access, stable session identity, concurrent finalize, original digest, signed replay, pagination",
+    "tests": [
+      "scripts/ingestion/smoke.py::send"
+    ]
+  },
+  {
+    "id": "ING-008",
+    "description": "Revocation, permissions, session quota race, repeat cancellation",
+    "tests": [
+      "scripts/ingestion/reliability.py::credentials"
+    ]
+  },
+  {
+    "id": "ING-009",
+    "description": "Abrupt verifier exit, exact original reuse, expired lease, atomic job insertion",
+    "tests": [
+      "scripts/ingestion/reliability.py::recovery"
+    ]
+  },
+  {
+    "id": "ING-010",
+    "description": "Rejected checksum, persisted retention, purge and released quota",
+    "tests": [
+      "scripts/ingestion/reliability.py::integrity"
+    ]
+  },
+  {
+    "id": "ING-011",
+    "description": "Process, filesystem, network, credential and resource isolation",
+    "tests": [
+      "infra/service_tests/confinement.py::main"
+    ]
+  },
+  {
+    "id": "ING-012",
+    "description": "Missing body suffix, client disconnect and restart",
+    "tests": [
+      "scripts/ingestion/limits.py::disconnected"
+    ]
+  },
+  {
+    "id": "ING-013",
+    "description": "Expired direct transfer",
+    "tests": [
+      "scripts/ingestion/limits.py::expired_capability"
+    ]
+  },
+  {
+    "id": "ING-014",
+    "description": "32 MiB transfer and process memory observation",
+    "tests": [
+      "scripts/ingestion/limits.py::large"
+    ]
+  },
+  {
+    "id": "ING-015",
+    "description": "Cancellation, retry exhaustion, missing manifest",
+    "tests": [
+      "scripts/ingestion/limits.py::job_controls"
+    ]
+  },
+  {
+    "id": "ING-016",
+    "description": "Idle time limit and restart",
+    "tests": [
+      "scripts/ingestion/limits.py::slow_transfer"
+    ]
+  },
+  {
+    "id": "ING-017",
+    "description": "Storage unavailable and database restart with persistent volumes",
+    "tests": [
+      "scripts/ingestion/limits.py::storage_restart"
+    ]
+  },
+  {
+    "id": "ING-018",
+    "description": "Byte-preserved Part 1 schemas, revision, fixtures and deterministic reports",
+    "tests": [
+      "tests/unit/test_ingestion.py::test_part1_reference_bytes"
+    ]
+  }
+]
