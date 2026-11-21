@@ -2,10 +2,10 @@
 
 import hashlib
 import json
+import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from http.client import HTTPConnection
 from pathlib import Path
 from typing import Any, BinaryIO
 from urllib.error import HTTPError, URLError
@@ -71,26 +71,40 @@ def send(key: str, foreign: str, path: Path, direct: bool) -> dict[str, Any]:
     call(foreign, "POST", route + "/cancel", expected=404)
     if direct:
         transfer = session["transfer"]
+        url = urlsplit(transfer["url"])
+        assert (url.scheme, url.hostname, url.port) == ("http", "127.0.0.1", 8910)
+        # A replay can receive its final 412 before any payload is read. Use a
+        # streaming client that processes that response during the PUT.
+        config = ["url = " + json.dumps(transfer["url"])]
+        config.extend("header = " + json.dumps(f"{k}: {v}") for k, v in transfer["headers"].items())
         for expected in (200, 412):
-            with path.open("rb") as stream:
-                url = urlsplit(transfer["url"])
-                assert url.hostname == "127.0.0.1"
-                conn = HTTPConnection(url.hostname, url.port, timeout=90)
-                try:
-                    try:
-                        conn.request(
-                            "PUT",
-                            url.path + "?" + url.query,
-                            body=stream,
-                            headers=transfer["headers"],
-                        )
-                    except BrokenPipeError:
-                        # The storage server may send 412 before consuming the replay body.
-                        pass
-                    code = conn.getresponse().status
-                finally:
-                    conn.close()
-                assert code == expected, (code, expected)
+            put = subprocess.run(
+                [
+                    "curl",
+                    "--disable",
+                    "--silent",
+                    "--noproxy",
+                    "*",
+                    "--max-time",
+                    "90",
+                    "--http1.1",
+                    "--header",
+                    "Expect: 100-continue",
+                    "--output",
+                    "/dev/null",
+                    "--write-out",
+                    "%{response_code}",
+                    "--upload-file",
+                    str(path),
+                    "--config",
+                    "-",
+                ],
+                input="\n".join(config) + "\n",
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            assert put.stdout == str(expected), (put.stdout, expected)
     else:
         with path.open("rb") as stream:
             call(key, "PUT", route + "/content", data=stream, headers={"Content-Length": str(size)})
