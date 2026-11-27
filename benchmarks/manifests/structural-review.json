@@ -1,7 +1,7 @@
 {
   "source_sha256": "c9c714e1a2ecbdc7d13bb4fc0a71b419b3351babdab46bf654d69981593cfae2",
   "page_index": 10,
-  "review_status": "draft_pending_independent_review",
+  "review_status": "transcripts_and_table_locations_confirmed",
   "reference_space": "normalized top-left displayed page",
   "annotation_scope": "Three visually transcribed items only. Boxes enclose the visible text approximately.",
   "items": [
@@ -32,5 +32,7 @@
         0.952
       ]
     }
-  ]
+  ],
+  "review_date": "2026-11-27",
+  "review_method": "User visually confirmed the heading and the two specified borrowings values on the rendered page. Exact box boundaries were not reviewed."
 }

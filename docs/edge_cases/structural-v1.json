@@ -22,14 +22,14 @@
     {
       "id": "P3-A04",
       "description": "Mixed 90\u00b0 and 270\u00b0 regions",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_adjacent_financial_layouts"
     },
     {
       "id": "P3-A05",
       "description": "Arbitrarily skewed text",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_adjacent_financial_layouts"
     },
     {
       "id": "P3-A06",
@@ -196,14 +196,14 @@
     {
       "id": "P3-D01",
       "description": "Multiple text columns",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_adjacent_financial_layouts"
     },
     {
       "id": "P3-D02",
       "description": "Sidebars",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_adjacent_financial_layouts"
     },
     {
       "id": "P3-D03",
@@ -214,8 +214,8 @@
     {
       "id": "P3-D04",
       "description": "Footnotes beneath wide tables",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_adjacent_financial_layouts"
     },
     {
       "id": "P3-D05",
@@ -226,20 +226,20 @@
     {
       "id": "P3-D06",
       "description": "Multiple adjacent tables",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_adjacent_financial_layouts"
     },
     {
       "id": "P3-D07",
       "description": "Broken or partial ruling lines",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_adjacent_financial_layouts"
     },
     {
       "id": "P3-D08",
       "description": "Borderless layouts",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_adjacent_financial_layouts"
     },
     {
       "id": "P3-D09",
@@ -250,8 +250,8 @@
     {
       "id": "P3-D10",
       "description": "Reading order interrupted by rotated material",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_adjacent_financial_layouts"
     },
     {
       "id": "P3-E01",

@@ -1,6 +1,30 @@
 {
   "image": "sha256:06a4f00f87571dd59a27f26607f3b9c16ce472b5517998007d8cf24791481940",
-  "annotation_status": "unreviewed",
+  "reviewed_windows": [
+    {
+      "reference": "Corporate Actions (2)",
+      "reference_characters": 19,
+      "observed_characters": 19,
+      "edit_distance": 0,
+      "exact": true
+    },
+    {
+      "reference": "99",
+      "reference_characters": 2,
+      "observed_characters": 0,
+      "edit_distance": 2,
+      "exact": false
+    },
+    {
+      "reference": "68",
+      "reference_characters": 2,
+      "observed_characters": 0,
+      "edit_distance": 2,
+      "exact": false
+    }
+  ],
+  "reviewed_source": "c9c714e1a2ecbdc7d13bb4fc0a71b419b3351babdab46bf654d69981593cfae2",
+  "reviewed_page_index": 10,
   "samples": [
     {
       "company": "Larsen & Toubro",
@@ -16,8 +40,8 @@
         "VISIBILITY_OBJECT_LIMIT",
         "VISIBILITY_UNVERIFIED"
       ],
-      "analysis_seconds": 0.22319633400002203,
-      "peak_rss_bytes": 107687936,
+      "analysis_seconds": 0.5420245840000462,
+      "peak_rss_bytes": 107511808,
       "png_bytes": 761159
     },
     {
@@ -34,8 +58,8 @@
         "POSSIBLE_OCCLUSION",
         "VISIBILITY_UNVERIFIED"
       ],
-      "analysis_seconds": 0.160904667000068,
-      "peak_rss_bytes": 103317504,
+      "analysis_seconds": 0.2652542920000087,
+      "peak_rss_bytes": 103292928,
       "png_bytes": 591656
     },
     {
@@ -49,8 +73,8 @@
       "issues": [
         "NATIVE_TEXT_ABSENT"
       ],
-      "analysis_seconds": 0.17852412499996717,
-      "peak_rss_bytes": 86560768,
+      "analysis_seconds": 0.192478458000096,
+      "peak_rss_bytes": 86548480,
       "png_bytes": 541394
     },
     {
@@ -67,8 +91,8 @@
         "POSSIBLE_OCCLUSION",
         "VISIBILITY_UNVERIFIED"
       ],
-      "analysis_seconds": 0.16816891600001327,
-      "peak_rss_bytes": 89726976,
+      "analysis_seconds": 0.24134166699968773,
+      "peak_rss_bytes": 89546752,
       "png_bytes": 521982
     },
     {
@@ -85,8 +109,8 @@
         "POSSIBLE_OCCLUSION",
         "VISIBILITY_UNVERIFIED"
       ],
-      "analysis_seconds": 0.1108523340001284,
-      "peak_rss_bytes": 86519808,
+      "analysis_seconds": 0.15726674999996249,
+      "peak_rss_bytes": 86564864,
       "png_bytes": 273012
     },
     {
@@ -103,8 +127,8 @@
         "POSSIBLE_OCCLUSION",
         "VISIBILITY_UNVERIFIED"
       ],
-      "analysis_seconds": 0.09795408300010422,
-      "peak_rss_bytes": 86454272,
+      "analysis_seconds": 0.10720137499993143,
+      "peak_rss_bytes": 86511616,
       "png_bytes": 197675
     }
   ]

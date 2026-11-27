@@ -12,6 +12,7 @@ from filquora_contracts.ingestion import Task
 from filquora_contracts.structural import StructuralPage
 from filquora_worker.launcher import command
 from filquora_worker.structural import frame
+from filquora_worker.structural_benchmark import window_errors
 
 
 def main() -> None:
@@ -19,6 +20,8 @@ def main() -> None:
     image = subprocess.check_output(
         ["docker", "image", "inspect", "filquora-sandbox:dev", "--format", "{{.Id}}"], text=True
     ).strip()
+    reference = json.loads(Path("benchmarks/manifests/structural-review.json").read_text())
+    scores = []
     results = []
     for i, (doc, indices) in enumerate(zip(docs, [(0, 1), (0, 300), (0, 10)], strict=True)):
         with Path(f".local/part3-india-{i}.pdf").open("rb") as source:
@@ -64,6 +67,25 @@ def main() -> None:
                         review = Path(".local/structural-review")
                         review.mkdir(exist_ok=True)
                         (review / f"india-{i}-page-{index}.png").write_bytes(png)
+                        if (
+                            reference["source_sha256"] == digest
+                            and reference["page_index"] == index
+                            and reference["review_status"]
+                            == "transcripts_and_table_locations_confirmed"
+                        ):
+                            for item in reference["items"]:
+                                errors, denom, observed = window_errors(
+                                    row, item["text"], item["box"]
+                                )
+                                scores.append(
+                                    {
+                                        "reference": item["text"],
+                                        "reference_characters": denom,
+                                        "observed_characters": observed,
+                                        "edit_distance": errors,
+                                        "exact": errors == 0,
+                                    }
+                                )
                         result.update(
                             routing=row.routing,
                             glyph_count=len(row.glyphs),
@@ -76,7 +98,14 @@ def main() -> None:
                     results.append(result)
     print(
         json.dumps(
-            {"image": image, "annotation_status": "unreviewed", "samples": results}, indent=2
+            {
+                "image": image,
+                "reviewed_windows": scores,
+                "reviewed_source": reference["source_sha256"],
+                "reviewed_page_index": reference["page_index"],
+                "samples": results,
+            },
+            indent=2,
         )
     )
 

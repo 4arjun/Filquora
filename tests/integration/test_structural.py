@@ -167,3 +167,73 @@ def test_visual_axis_hypotheses() -> None:
         draw.line((n + 60, 1, n + 60, 58), fill="black", width=2)
     tiles = visual_tiles(image, IDENTITY)
     assert [t.axis for t in tiles] == ["HORIZONTAL", "VERTICAL"]
+
+
+@pytest.mark.parametrize("rules", ["full", "broken", "none"])
+def test_adjacent_financial_layouts(tmp_path: Path, rules: str) -> None:
+    """Independent anchors for two tables, comparative columns, sidebar and footnote."""
+    from filquora_geometry.space import project
+    from reportlab.pdfgen.canvas import Canvas
+
+    path = tmp_path / "layout.pdf"
+    canvas = Canvas(str(path), pagesize=(520, 480), invariant=1)
+    columns = (24, 222)
+    for x in columns:
+        for y in (242, 270, 298):
+            if rules != "none":
+                canvas.line(x, y, x + 148, y)
+                if rules == "full":
+                    canvas.line(x, y, x, y + 28)
+    anchors = [
+        (24, 310, "Group"),
+        (222, 310, "Standalone"),
+        (24, 276, "Revenue 12.5"),
+        (222, 276, "Revenue 10.8"),
+        (24, 248, "Margin 4.2"),
+        (222, 248, "Margin 3.8"),
+        (400, 310, "Commentary"),
+        (24, 214, "Figures in millions"),
+    ]
+    for x, y, text in reversed(anchors):
+        canvas.drawString(x, y, text)
+    for x, y, text, angle in [
+        (52, 60, "Vertical", 90),
+        (160, 160, "Reverse", 270),
+        (200, 60, "Skew", 13),
+    ]:
+        canvas.saveState()
+        canvas.translate(x, y)
+        canvas.rotate(angle)
+        canvas.drawString(0, 0, text)
+        canvas.restoreState()
+    canvas.save()
+    uid = UUID(int=2)
+    task = Task(
+        tenant=uid,
+        version=uid,
+        document=uid,
+        attempt=uid,
+        size=path.stat().st_size,
+        sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+    )
+    page, png = analyze(path, task, 0, dpi=72)
+    with Image.open(BytesIO(png)).convert("L") as img:
+        for x, y, text in anchors:
+            eligible = [
+                g
+                for g in page.glyphs
+                if g.baseline_origin
+                and g.degrees == 0
+                and abs(g.baseline_origin[1] - (480 - y)) < 0.2
+                and x - 0.2 <= g.baseline_origin[0] < x + 145
+            ]
+            assert "".join(g.character or "" for g in eligible).replace(" ", "") == text.replace(
+                " ", ""
+            )
+            pix = project(page.canonical_to_pixel, (x, 480 - y))
+            left, base = map(round, pix)
+            assert min(img.crop((left, base - 12, left + 20, base)).tobytes()) < 128
+    directions = {round(g.degrees or 0) % 360 for g in page.glyphs}
+    assert {0, 90, 270} <= directions
+    assert 347 in directions or 13 in directions
+    assert "ORDER_DISAGREEMENT" in page.issues

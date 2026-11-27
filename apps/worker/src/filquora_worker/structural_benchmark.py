@@ -7,7 +7,9 @@ from pathlib import Path
 from uuid import UUID
 
 from filquora_contracts.ingestion import Task
+from filquora_contracts.structural import StructuralPage
 from filquora_evaluation.metrics import counted, edits
+from filquora_geometry.space import Box, project
 from filquora_pdf_core.structural import analyze
 
 
@@ -67,3 +69,21 @@ def benchmark(root: Path, output: Path) -> None:
         json.dumps({"samples": entries, "population": "synthetic", "dpi_repetitions": 1}, indent=2)
         + "\n"
     )
+
+
+def window_errors(page: StructuralPage, reference: str, window: Box) -> tuple[int, int, int]:
+    """Return nonspace edits, reference length and observed length in parser order."""
+    left, top, right, bottom = window
+    if not (0 <= left < right <= 1 and 0 <= top < bottom <= 1):
+        raise ValueError("invalid normalized review window")
+    width, height = page.raster_size
+    observed = []
+    for glyph in page.glyphs:
+        if not glyph.bounds or not glyph.character or glyph.character.isspace():
+            continue
+        x0, y0, x1, y1 = glyph.bounds
+        x, y = project(page.canonical_to_pixel, ((x0 + x1) / 2, (y0 + y1) / 2))
+        if left <= x / width < right and top <= y / height < bottom:
+            observed.append(glyph.character)
+    target = "".join(reference.split())
+    return edits(target, "".join(observed)), len(target), len(observed)
