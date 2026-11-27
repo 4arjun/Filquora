@@ -104,6 +104,7 @@ services:
     networks: [private]
     environment:
       <<: *env
+      FQ_SANDBOX_IMAGE: ${FQ_SANDBOX_IMAGE}
       AWS_ACCESS_KEY_ID: fq-worker
       AWS_SECRET_ACCESS_KEY: ${FQ_WORKER_S3_SECRET}
       FQ_DISPATCH_DATABASE_URL: postgresql+psycopg://fq_dispatch_login:${FQ_DISPATCH_DB_SECRET}@db/filquora

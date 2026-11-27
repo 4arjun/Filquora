@@ -119,7 +119,7 @@ def recovery(key: str, tenant: UUID) -> None:
     ver = f"/documents/{accepted['document_id']}/versions/{accepted['version_id']}"
     status = poll(key, ver + "/status", "status", {"QUEUED", "RUNNING"})
     assert status["status"] == "COMPLETE" and status["sha256"] == hashlib.sha256(data).hexdigest()
-    assert sql(f"SELECT count(*) FROM fq.jobs WHERE upload='{uid}'") == "2"
+    assert sql(f"SELECT count(*) FROM fq.jobs WHERE upload='{uid}' AND kind IN ('VERIFY','INSPECT')") == "2"
     assert sql(f"SELECT count(*) FROM fq.versions WHERE id='{UUID(accepted['version_id'])}'") == "1"
     print("Recovered immutable publication after abrupt exit and rejected expired fence.")
 

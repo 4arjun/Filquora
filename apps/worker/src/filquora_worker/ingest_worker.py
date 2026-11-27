@@ -17,6 +17,8 @@ from filquora_ingestion.secrets import exchange
 from filquora_ingestion.storage import Storage
 from filquora_ingestion.uploads import upload
 
+from .structural import enqueue, process_page
+
 
 def verify(db: DB, store: Storage, j: Lease, u: dict[str, Any]) -> None:
     with tempfile.TemporaryFile() as copy:
@@ -185,6 +187,8 @@ def inspect(db: DB, store: Storage, j: Lease, u: dict[str, Any], job: dict[str, 
                 m=result.model_dump_json(),
                 v=u["version"],
             )
+            if state == "COMPLETE":
+                enqueue(c, u, result.completed_pages, pwd is not None)
             if state in ("PASSWORD_REQUIRED", "QUARANTINED", "UNSUPPORTED"):
                 days = 30 if state == "PASSWORD_REQUIRED" else 7
                 run(
@@ -229,6 +233,8 @@ def process(db: DB, store: Storage, j: Lease) -> None:
                 run(c, "UPDATE fq.versions SET status='RUNNING' WHERE id=:v", v=u["version"])
         if row["kind"] == "VERIFY":
             verify(db, store, j, u)
+        elif row["kind"].startswith("STRUCTURAL/"):
+            process_page(db, store, j, u, row)
         else:
             inspect(db, store, j, u, row)
     except Exception as e:

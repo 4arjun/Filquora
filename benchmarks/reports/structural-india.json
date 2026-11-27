@@ -1,0 +1,136 @@
+{
+  "image": "sha256:872fbfacaecc8011f0d7861251ab5be4368f54d0986be5bc869dd20a916c603e",
+  "reviewed_windows": [
+    {
+      "reference": "Corporate Actions (2)",
+      "reference_characters": 19,
+      "observed_characters": 19,
+      "edit_distance": 0,
+      "exact": true
+    },
+    {
+      "reference": "99",
+      "reference_characters": 2,
+      "observed_characters": 0,
+      "edit_distance": 2,
+      "exact": false
+    },
+    {
+      "reference": "68",
+      "reference_characters": 2,
+      "observed_characters": 0,
+      "edit_distance": 2,
+      "exact": false
+    }
+  ],
+  "reviewed_source": "c9c714e1a2ecbdc7d13bb4fc0a71b419b3351babdab46bf654d69981593cfae2",
+  "reviewed_page_index": 10,
+  "samples": [
+    {
+      "company": "Larsen & Toubro",
+      "source_sha256": "a77115fa5d78c11ec657321771d8c70342fe40053f542aa193d51e31e5374fc0",
+      "page_index": 0,
+      "exit": 0,
+      "routing": "MIXED_PROCESSING",
+      "glyph_count": 5364,
+      "region_count": 315,
+      "issues": [
+        "NATIVE_TEXT_UNVERIFIED",
+        "ORDER_DISAGREEMENT",
+        "VISIBILITY_OBJECT_LIMIT",
+        "VISIBILITY_UNVERIFIED",
+        "VISUAL_AXIS_DISAGREEMENT"
+      ],
+      "analysis_seconds": 0.3447776250000061,
+      "peak_rss_bytes": 108072960,
+      "png_bytes": 761159
+    },
+    {
+      "company": "Larsen & Toubro",
+      "source_sha256": "a77115fa5d78c11ec657321771d8c70342fe40053f542aa193d51e31e5374fc0",
+      "page_index": 1,
+      "exit": 0,
+      "routing": "VISUAL_VERIFICATION",
+      "glyph_count": 3569,
+      "region_count": 189,
+      "issues": [
+        "NATIVE_TEXT_UNVERIFIED",
+        "ORDER_DISAGREEMENT",
+        "POSSIBLE_OCCLUSION",
+        "VISIBILITY_UNVERIFIED"
+      ],
+      "analysis_seconds": 0.20973008399960236,
+      "peak_rss_bytes": 103485440,
+      "png_bytes": 591656
+    },
+    {
+      "company": "HDFC Bank",
+      "source_sha256": "2a1879eee544526b7cecacb5380c2664f92e0d031361f5d54ffe55370c9487ea",
+      "page_index": 0,
+      "exit": 0,
+      "routing": "OCR_REQUIRED",
+      "glyph_count": 0,
+      "region_count": 1,
+      "issues": [
+        "NATIVE_TEXT_ABSENT"
+      ],
+      "analysis_seconds": 0.16942954199976157,
+      "peak_rss_bytes": 86392832,
+      "png_bytes": 541394
+    },
+    {
+      "company": "HDFC Bank",
+      "source_sha256": "2a1879eee544526b7cecacb5380c2664f92e0d031361f5d54ffe55370c9487ea",
+      "page_index": 300,
+      "exit": 0,
+      "routing": "VISUAL_VERIFICATION",
+      "glyph_count": 4814,
+      "region_count": 117,
+      "issues": [
+        "NATIVE_TEXT_UNVERIFIED",
+        "ORDER_DISAGREEMENT",
+        "POSSIBLE_OCCLUSION",
+        "VISIBILITY_UNVERIFIED"
+      ],
+      "analysis_seconds": 0.17723262499976045,
+      "peak_rss_bytes": 89677824,
+      "png_bytes": 521982
+    },
+    {
+      "company": "Tata Motors",
+      "source_sha256": "c9c714e1a2ecbdc7d13bb4fc0a71b419b3351babdab46bf654d69981593cfae2",
+      "page_index": 0,
+      "exit": 0,
+      "routing": "MIXED_PROCESSING",
+      "glyph_count": 1003,
+      "region_count": 85,
+      "issues": [
+        "NATIVE_TEXT_UNVERIFIED",
+        "ORDER_DISAGREEMENT",
+        "POSSIBLE_OCCLUSION",
+        "VISIBILITY_UNVERIFIED"
+      ],
+      "analysis_seconds": 0.13525195900001563,
+      "peak_rss_bytes": 86454272,
+      "png_bytes": 273012
+    },
+    {
+      "company": "Tata Motors",
+      "source_sha256": "c9c714e1a2ecbdc7d13bb4fc0a71b419b3351babdab46bf654d69981593cfae2",
+      "page_index": 10,
+      "exit": 0,
+      "routing": "MIXED_PROCESSING",
+      "glyph_count": 1156,
+      "region_count": 79,
+      "issues": [
+        "NATIVE_TEXT_UNVERIFIED",
+        "ORDER_DISAGREEMENT",
+        "POSSIBLE_OCCLUSION",
+        "VISIBILITY_UNVERIFIED"
+      ],
+      "analysis_seconds": 0.12231491700003971,
+      "peak_rss_bytes": 86454272,
+      "png_bytes": 197675
+    }
+  ]
+}

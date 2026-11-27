@@ -22,6 +22,8 @@ def main() -> None:
         if name == "benchmark":
             sub.add_argument("--pdf", type=Path)
             sub.add_argument("--manifests", type=Path)
+            structural = group.add_parser("structural")
+            structural.add_argument("--output", type=Path)
             score = group.add_parser("score")
             score.add_argument("--reference", type=Path, required=True)
             score.add_argument("--predictions", type=Path, required=True)
@@ -39,6 +41,12 @@ def main() -> None:
         )
     elif args.command == "schemas":
         export_schemas(args.output or root / "docs/architecture/schemas/v1")
+    elif args.command == "benchmark" and args.action == "structural":
+        from .structural_benchmark import benchmark as structural_benchmark
+
+        structural_benchmark(
+            root, args.output or root / "benchmarks/reports/structural-synthetic.json"
+        )
     elif args.command == "benchmark" and args.action == "score":
         score_predictions(args.reference, args.predictions, args.output)
     elif args.command == "benchmark":

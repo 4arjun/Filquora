@@ -1,0 +1,727 @@
+{
+  "$defs": {
+    "CandidateLine": {
+      "additionalProperties": false,
+      "properties": {
+        "degrees": {
+          "title": "Degrees",
+          "type": "number"
+        },
+        "glyphs": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Glyphs",
+          "type": "array"
+        },
+        "bounds": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Bounds",
+          "type": "array"
+        }
+      },
+      "required": [
+        "degrees",
+        "glyphs",
+        "bounds"
+      ],
+      "title": "CandidateLine",
+      "type": "object"
+    },
+    "Glyph": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "object_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Object Index"
+        },
+        "baseline_origin": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baseline Origin"
+        },
+        "render_mode": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Render Mode"
+        },
+        "character": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Character"
+        },
+        "bounds": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bounds"
+        },
+        "degrees": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Degrees"
+        },
+        "font_size": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Font Size"
+        },
+        "mapping_error": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mapping Error"
+        }
+      },
+      "required": [
+        "index",
+        "object_index",
+        "baseline_origin",
+        "render_mode",
+        "character",
+        "bounds",
+        "degrees",
+        "font_size",
+        "mapping_error"
+      ],
+      "title": "Glyph",
+      "type": "object"
+    },
+    "PageObject": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "TEXT",
+            "IMAGE",
+            "PATH",
+            "FORM",
+            "SHADING",
+            "UNKNOWN"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent"
+        },
+        "local_to_parent": {
+          "anyOf": [
+            {
+              "maxItems": 9,
+              "minItems": 9,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Local To Parent"
+        },
+        "canonical_outline": {
+          "anyOf": [
+            {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Canonical Outline"
+        },
+        "font_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font Name"
+        }
+      },
+      "required": [
+        "kind",
+        "parent",
+        "local_to_parent",
+        "canonical_outline"
+      ],
+      "title": "PageObject",
+      "type": "object"
+    },
+    "RegionProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "source_object": {
+          "title": "Source Object",
+          "type": "integer"
+        },
+        "parent_object": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Object"
+        },
+        "polygon": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Polygon",
+          "type": "array"
+        },
+        "canonical_to_local": {
+          "maxItems": 9,
+          "minItems": 9,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Canonical To Local",
+          "type": "array"
+        },
+        "width_points": {
+          "title": "Width Points",
+          "type": "number"
+        },
+        "height_points": {
+          "title": "Height Points",
+          "type": "number"
+        },
+        "routing": {
+          "enum": [
+            "OCR_REQUIRED",
+            "VISUAL_VERIFICATION"
+          ],
+          "title": "Routing",
+          "type": "string"
+        },
+        "status": {
+          "const": "PROPOSED",
+          "default": "PROPOSED",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_object",
+        "parent_object",
+        "polygon",
+        "canonical_to_local",
+        "width_points",
+        "height_points",
+        "routing"
+      ],
+      "title": "RegionProposal",
+      "type": "object"
+    },
+    "Task": {
+      "additionalProperties": false,
+      "properties": {
+        "tenant": {
+          "format": "uuid",
+          "title": "Tenant",
+          "type": "string"
+        },
+        "document": {
+          "format": "uuid",
+          "title": "Document",
+          "type": "string"
+        },
+        "version": {
+          "format": "uuid",
+          "title": "Version",
+          "type": "string"
+        },
+        "job_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Job Id"
+        },
+        "attempt": {
+          "format": "uuid",
+          "title": "Attempt",
+          "type": "string"
+        },
+        "size": {
+          "maximum": 268435456,
+          "minimum": 0,
+          "title": "Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tenant",
+        "document",
+        "version",
+        "attempt",
+        "size",
+        "sha256"
+      ],
+      "title": "Task",
+      "type": "object"
+    },
+    "VisualTile": {
+      "additionalProperties": false,
+      "properties": {
+        "polygon": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Polygon",
+          "type": "array"
+        },
+        "horizontal_energy": {
+          "title": "Horizontal Energy",
+          "type": "number"
+        },
+        "vertical_energy": {
+          "title": "Vertical Energy",
+          "type": "number"
+        },
+        "axis": {
+          "enum": [
+            "HORIZONTAL",
+            "VERTICAL",
+            "AMBIGUOUS"
+          ],
+          "title": "Axis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "polygon",
+        "horizontal_energy",
+        "vertical_energy",
+        "axis"
+      ],
+      "title": "VisualTile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "structural.v1",
+      "default": "structural.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "task": {
+      "$ref": "#/$defs/Task"
+    },
+    "index": {
+      "minimum": 0,
+      "title": "Index",
+      "type": "integer"
+    },
+    "space_id": {
+      "title": "Space Id",
+      "type": "string"
+    },
+    "engine": {
+      "title": "Engine",
+      "type": "string"
+    },
+    "glyphs": {
+      "items": {
+        "$ref": "#/$defs/Glyph"
+      },
+      "maxItems": 20000,
+      "title": "Glyphs",
+      "type": "array"
+    },
+    "visual_tiles": {
+      "items": {
+        "$ref": "#/$defs/VisualTile"
+      },
+      "title": "Visual Tiles",
+      "type": "array"
+    },
+    "candidate_lines": {
+      "items": {
+        "$ref": "#/$defs/CandidateLine"
+      },
+      "title": "Candidate Lines",
+      "type": "array"
+    },
+    "line_orders": {
+      "additionalProperties": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "title": "Line Orders",
+      "type": "object"
+    },
+    "spatial_groups": {
+      "additionalProperties": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "title": "Spatial Groups",
+      "type": "object"
+    },
+    "regions": {
+      "items": {
+        "$ref": "#/$defs/RegionProposal"
+      },
+      "maxItems": 10000,
+      "title": "Regions",
+      "type": "array"
+    },
+    "objects": {
+      "items": {
+        "$ref": "#/$defs/PageObject"
+      },
+      "maxItems": 10000,
+      "title": "Objects",
+      "type": "array"
+    },
+    "peak_rss_bytes": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Peak Rss Bytes"
+    },
+    "analysis_seconds": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Analysis Seconds"
+    },
+    "raster_region": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Raster Region"
+    },
+    "requested_dpi": {
+      "title": "Requested Dpi",
+      "type": "integer"
+    },
+    "image_count": {
+      "title": "Image Count",
+      "type": "integer"
+    },
+    "routing": {
+      "enum": [
+        "OCR_REQUIRED",
+        "VISUAL_VERIFICATION",
+        "MIXED_PROCESSING",
+        "UNKNOWN"
+      ],
+      "title": "Routing",
+      "type": "string"
+    },
+    "issues": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "dpi": {
+      "title": "Dpi",
+      "type": "number"
+    },
+    "raster_size": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "Raster Size",
+      "type": "array"
+    },
+    "canonical_to_pixel": {
+      "maxItems": 9,
+      "minItems": 9,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Canonical To Pixel",
+      "type": "array"
+    }
+  },
+  "required": [
+    "task",
+    "index",
+    "space_id",
+    "engine",
+    "glyphs",
+    "visual_tiles",
+    "candidate_lines",
+    "line_orders",
+    "spatial_groups",
+    "regions",
+    "objects",
+    "raster_region",
+    "requested_dpi",
+    "image_count",
+    "routing",
+    "issues",
+    "dpi",
+    "raster_size",
+    "canonical_to_pixel"
+  ],
+  "title": "StructuralPage",
+  "type": "object"
+}
