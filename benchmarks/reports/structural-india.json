@@ -1,5 +1,5 @@
 {
-  "image": "sha256:06a4f00f87571dd59a27f26607f3b9c16ce472b5517998007d8cf24791481940",
+  "image": "sha256:872fbfacaecc8011f0d7861251ab5be4368f54d0986be5bc869dd20a916c603e",
   "reviewed_windows": [
     {
       "reference": "Corporate Actions (2)",
@@ -38,10 +38,11 @@
         "NATIVE_TEXT_UNVERIFIED",
         "ORDER_DISAGREEMENT",
         "VISIBILITY_OBJECT_LIMIT",
-        "VISIBILITY_UNVERIFIED"
+        "VISIBILITY_UNVERIFIED",
+        "VISUAL_AXIS_DISAGREEMENT"
       ],
-      "analysis_seconds": 0.5420245840000462,
-      "peak_rss_bytes": 107511808,
+      "analysis_seconds": 0.3447776250000061,
+      "peak_rss_bytes": 108072960,
       "png_bytes": 761159
     },
     {
@@ -58,8 +59,8 @@
         "POSSIBLE_OCCLUSION",
         "VISIBILITY_UNVERIFIED"
       ],
-      "analysis_seconds": 0.2652542920000087,
-      "peak_rss_bytes": 103292928,
+      "analysis_seconds": 0.20973008399960236,
+      "peak_rss_bytes": 103485440,
       "png_bytes": 591656
     },
     {
@@ -73,8 +74,8 @@
       "issues": [
         "NATIVE_TEXT_ABSENT"
       ],
-      "analysis_seconds": 0.192478458000096,
-      "peak_rss_bytes": 86548480,
+      "analysis_seconds": 0.16942954199976157,
+      "peak_rss_bytes": 86392832,
       "png_bytes": 541394
     },
     {
@@ -91,8 +92,8 @@
         "POSSIBLE_OCCLUSION",
         "VISIBILITY_UNVERIFIED"
       ],
-      "analysis_seconds": 0.24134166699968773,
-      "peak_rss_bytes": 89546752,
+      "analysis_seconds": 0.17723262499976045,
+      "peak_rss_bytes": 89677824,
       "png_bytes": 521982
     },
     {
@@ -109,8 +110,8 @@
         "POSSIBLE_OCCLUSION",
         "VISIBILITY_UNVERIFIED"
       ],
-      "analysis_seconds": 0.15726674999996249,
-      "peak_rss_bytes": 86564864,
+      "analysis_seconds": 0.13525195900001563,
+      "peak_rss_bytes": 86454272,
       "png_bytes": 273012
     },
     {
@@ -127,8 +128,8 @@
         "POSSIBLE_OCCLUSION",
         "VISIBILITY_UNVERIFIED"
       ],
-      "analysis_seconds": 0.10720137499993143,
-      "peak_rss_bytes": 86511616,
+      "analysis_seconds": 0.12231491700003971,
+      "peak_rss_bytes": 86454272,
       "png_bytes": 197675
     }
   ]

@@ -16,8 +16,8 @@
     {
       "id": "P3-A03",
       "description": "Rotated table with vertical headers",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "apps/worker/src/filquora_worker/verify.py::verify_fixtures"
     },
     {
       "id": "P3-A04",
@@ -34,8 +34,8 @@
     {
       "id": "P3-A06",
       "description": "Rotated image embedded inside a normal page",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_mixed_budget_fixture"
     },
     {
       "id": "P3-A07",
@@ -46,14 +46,14 @@
     {
       "id": "P3-A08",
       "description": "Clipped rotated region",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_mixed_budget_fixture"
     },
     {
       "id": "P3-A09",
       "description": "Orientation disagreement between native and rendered content",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_mixed_budget_fixture"
     },
     {
       "id": "P3-B01",
@@ -70,8 +70,8 @@
     {
       "id": "P3-B03",
       "description": "Corrupted native text",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_numeric_unicode_control"
     },
     {
       "id": "P3-B04",
@@ -82,8 +82,8 @@
     {
       "id": "P3-B05",
       "description": "Duplicate native/OCR text",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_mixed_budget_fixture"
     },
     {
       "id": "P3-B06",
@@ -94,20 +94,20 @@
     {
       "id": "P3-B07",
       "description": "Incorrect Unicode glyph mapping",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_numeric_unicode_control"
     },
     {
       "id": "P3-B08",
       "description": "Numeric text whose source layer disagrees with rendered appearance",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_numeric_unicode_control"
     },
     {
       "id": "P3-B09",
       "description": "Text positioned outside the visible page",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_mixed_budget_fixture"
     },
     {
       "id": "P3-B10",
@@ -118,8 +118,8 @@
     {
       "id": "P3-B11",
       "description": "Vector text not represented as native text",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_mixed_budget_fixture"
     },
     {
       "id": "P3-C01",
@@ -154,8 +154,8 @@
     {
       "id": "P3-C06",
       "description": "Page labels differing from physical indices",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_mixed_budget_fixture"
     },
     {
       "id": "P3-C07",
@@ -184,8 +184,8 @@
     {
       "id": "P3-C11",
       "description": "Extremely small glyph regions",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_mixed_budget_fixture"
     },
     {
       "id": "P3-C12",
@@ -208,8 +208,8 @@
     {
       "id": "P3-D03",
       "description": "Tables beside paragraphs",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_adjacent_financial_layouts"
     },
     {
       "id": "P3-D04",
@@ -220,8 +220,8 @@
     {
       "id": "P3-D05",
       "description": "Floating images",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_mixed_budget_fixture"
     },
     {
       "id": "P3-D06",
@@ -244,8 +244,8 @@
     {
       "id": "P3-D09",
       "description": "Captions separated from content",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_mixed_budget_fixture"
     },
     {
       "id": "P3-D10",
@@ -256,56 +256,60 @@
     {
       "id": "P3-E01",
       "description": "Renderer crashes during an individual page",
-      "status": "unverified",
-      "oracle": null
+      "status": "failure_protocol_exercised",
+      "oracle": "tests/integration/test_structural.py::test_page_attempt_failure_frames",
+      "limitation": "Fault injection at the sandbox output boundary; this test does not induce the underlying native process failure."
     },
     {
       "id": "P3-E02",
       "description": "Process interruption",
-      "status": "unverified",
-      "oracle": null
+      "status": "failure_protocol_exercised",
+      "oracle": "tests/integration/test_structural.py::test_page_attempt_failure_frames",
+      "limitation": "Fault injection at the sandbox output boundary; this test does not induce the underlying native process failure."
     },
     {
       "id": "P3-E03",
       "description": "Memory limit exceeded",
-      "status": "unverified",
-      "oracle": null
+      "status": "failure_protocol_exercised",
+      "oracle": "tests/integration/test_structural.py::test_page_attempt_failure_frames",
+      "limitation": "Fault injection at the sandbox output boundary; this test does not induce the underlying native process failure."
     },
     {
       "id": "P3-E04",
       "description": "Rendering timeout",
-      "status": "unverified",
-      "oracle": null
+      "status": "failure_protocol_exercised",
+      "oracle": "tests/integration/test_structural.py::test_page_attempt_failure_frames",
+      "limitation": "Fault injection at the sandbox output boundary; this test does not induce the underlying native process failure."
     },
     {
       "id": "P3-E05",
       "description": "Missing derivative artifact",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "scripts/ingestion/structural_checks.py"
     },
     {
       "id": "P3-E06",
       "description": "Concurrent retries",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "scripts/ingestion/structural_checks.py"
     },
     {
       "id": "P3-E07",
       "description": "Corrupted caching metadata",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "scripts/ingestion/structural_checks.py"
     },
     {
       "id": "P3-E08",
       "description": "Partial document results",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "scripts/ingestion/structural_checks.py"
     },
     {
       "id": "P3-E09",
       "description": "Different results between supported platforms",
-      "status": "unverified",
-      "oracle": null
+      "status": "exercised",
+      "oracle": "tests/integration/test_structural.py::test_mixed_budget_fixture"
     },
     {
       "id": "P3-E10",

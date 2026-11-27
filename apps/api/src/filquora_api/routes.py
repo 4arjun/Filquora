@@ -287,7 +287,7 @@ def structural_page(
     with service(request).db.tx(principal.tenant) as c:
         row = run(
             c,
-            """SELECT observation FROM fq.structural_pages p JOIN fq.versions v ON p.version=v.id
+            """SELECT observation,j.state,metadata_digest IS DISTINCT FROM sha256(convert_to(observation::text,'UTF8')) AND metadata_digest IS NOT NULL AS damaged FROM fq.structural_pages p JOIN fq.jobs j ON j.tenant=p.tenant AND j.id=p.job JOIN fq.versions v ON p.version=v.id
             WHERE v.document=:d AND v.id=:v AND p.idx=:i""",
             d=doc,
             v=version,
@@ -295,8 +295,13 @@ def structural_page(
         ).first()
         if not row:
             raise Failure("NOT_FOUND", 404)
-        if row[0] is None:
-            raise Failure("ANALYSIS_PENDING", 409)
+        if row.state != "DONE":
+            raise Failure(
+                "ANALYSIS_UNAVAILABLE" if row.state in ("FAILED", "CANCELLED") else "ANALYSIS_PENDING",
+                409,
+            )
+        if row.observation is None or row.damaged:
+            raise Failure("DERIVATIVE_INTEGRITY", 503)
         return dict(row[0])
 
 
@@ -307,7 +312,7 @@ def structural_render(
     with service(request).db.tx(principal.tenant) as c:
         row = run(
             c,
-            """SELECT p.png,p.digest FROM fq.structural_pages p
+            """SELECT p.png,p.digest,j.state FROM fq.structural_pages p JOIN fq.jobs j ON j.id=p.job AND j.tenant=p.tenant
             JOIN fq.versions v ON v.tenant=p.tenant AND v.id=p.version
             WHERE v.document=:d AND v.id=:v AND p.idx=:i""",
             d=doc,
@@ -316,13 +321,7 @@ def structural_render(
         ).first()
         if not row:
             raise Failure("NOT_FOUND", 404)
-        if row.png is None:
-            raise Failure("ANALYSIS_PENDING", 409)
-        return Response(
-            bytes(row.png),
-            media_type="image/png",
-            headers={"Cache-Control": "private, no-store", "ETag": f'"{row.digest}"'},
-        )
+        return verified_png(row.png, row.digest, row.state)
 
 
 def limit_password(c: Connection, version: UUID) -> None:
@@ -473,7 +472,7 @@ def crop_render(
     with service(request).db.tx(principal.tenant) as c:
         row = run(
             c,
-            """SELECT p.png,p.digest FROM fq.structural_crops p JOIN fq.versions v ON v.id=p.version
+            """SELECT p.png,p.digest,j.state FROM fq.structural_crops p JOIN fq.jobs j ON j.id=p.job AND j.tenant=p.tenant JOIN fq.versions v ON v.id=p.version
           WHERE v.document=:d AND v.id=:v AND p.idx=:i AND p.region=:r""",
             d=doc,
             v=version,
@@ -482,10 +481,18 @@ def crop_render(
         ).first()
         if not row:
             raise Failure("NOT_FOUND", 404)
-        if row.png is None:
-            raise Failure("ANALYSIS_PENDING", 409)
-        return Response(
-            bytes(row.png),
-            media_type="image/png",
-            headers={"Cache-Control": "private, no-store", "ETag": f'"{row.digest}"'},
+        return verified_png(row.png, row.digest, row.state)
+
+
+def verified_png(blob: bytes | None, digest: str | None, state: str) -> Response:
+    if state != "DONE":
+        raise Failure(
+            "ANALYSIS_UNAVAILABLE" if state in ("FAILED", "CANCELLED") else "ANALYSIS_PENDING", 409
         )
+    if blob is None or hashlib.sha256(blob).hexdigest() != digest:
+        raise Failure("DERIVATIVE_INTEGRITY", 503)
+    return Response(
+        bytes(blob),
+        media_type="image/png",
+        headers={"Cache-Control": "private, no-store", "ETag": f'"{digest}"'},
+    )

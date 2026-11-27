@@ -43,6 +43,14 @@ def enqueue(c: Connection, u: dict[str, Any], count: int, encrypted: bool) -> No
 
 def frame(reader: BinaryIO, limit: int) -> bytes:
     header = reader.readline(64)
+    if header in {
+        b"MEMORY_LIMIT\n",
+        b"SANDBOX_TIMEOUT\n",
+        b"PARSER_CRASH\n",
+        b"SANDBOX_KILLED\n",
+        b"CPU_LIMIT\n",
+    }:
+        raise Failure(header.strip().decode("ascii"))
     if header == b"LIMIT\n":
         raise Failure("STRUCTURAL_LIMIT")
     if not header.startswith(b"BLOB ") or not header.endswith(b"\n"):
@@ -84,13 +92,20 @@ def process_page(db: DB, store: Storage, j: Lease, u: dict[str, Any], row: dict[
     with db.tx(j.tenant) as c:
         cached = run(
             c,
-            f"SELECT observation,png,digest FROM fq.{table} WHERE cache_key=:k LIMIT 1",
+            f"""SELECT job,observation,png,digest,
+            metadata_digest=sha256(convert_to(observation::text,'UTF8')) AS intact
+            FROM fq.{table} WHERE cache_key=:k LIMIT 1""",
             k=cache_key,
         ).first()
+        if cached and (
+            not cached.intact
+            or cached.png is None
+            or hashlib.sha256(cached.png).hexdigest() != cached.digest
+        ):
+            run(c, f"UPDATE fq.{table} SET cache_key=NULL WHERE job=:j", j=cached.job)
+            cached = None
     if cached:
         png = bytes(cached.png)
-        if hashlib.sha256(png).hexdigest() != cached.digest:
-            raise Failure("DERIVATIVE_INTEGRITY")
         payload = dict(cached.observation)
         cached_task = Task.model_validate(payload.get("task"))
         if (
@@ -130,7 +145,7 @@ def process_page(db: DB, store: Storage, j: Lease, u: dict[str, Any], row: dict[
         run(c, "UPDATE fq.uploads SET reserved=reserved+:s WHERE id=:u", s=size, u=u["id"])
         run(
             c,
-            f"UPDATE fq.{table} SET observation=CAST(:o AS jsonb),png=:p,digest=:d,cache_key=:k WHERE job=:j",
+            f"UPDATE fq.{table} SET observation=CAST(:o AS jsonb),metadata_digest=sha256(convert_to(CAST(:o AS jsonb)::text,'UTF8')),png=:p,digest=:d,cache_key=:k WHERE job=:j",
             k=cache_key,
             o=observation,
             p=png,

@@ -74,7 +74,10 @@ def main() -> None:
                     300 if header.get("region") is not None else 150,
                     header.get("region"),
                 )
-            except (MemoryError, StructuralLimit):
+            except MemoryError:
+                print("MEMORY_LIMIT", flush=True)
+                return
+            except StructuralLimit:
                 print("LIMIT", flush=True)
                 return
             page.analysis_seconds = time.monotonic() - start

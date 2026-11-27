@@ -93,7 +93,9 @@ async def serve(path: Path, image: str) -> None:
                     if "structural_page" in message:
                         for maximum in (8 << 20, 16 << 20):
                             size_header = await proc.stdout.readline()
-                            if size_header == b"LIMIT\n":
+                            if not size_header:
+                                break
+                            if size_header in (b"LIMIT\n", b"MEMORY_LIMIT\n"):
                                 writer.write(size_header)
                                 await writer.drain()
                                 return
@@ -128,7 +130,7 @@ async def serve(path: Path, image: str) -> None:
                     await writer.drain()
         except TimeoutError:
             writer.write(b"SANDBOX_TIMEOUT\n")
-        except (ConnectionError, ValueError, KeyError, OSError):
+        except (ConnectionError, asyncio.IncompleteReadError, ValueError, KeyError, OSError):
             pass
         finally:
             if proc:

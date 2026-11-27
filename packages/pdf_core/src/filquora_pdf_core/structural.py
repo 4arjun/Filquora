@@ -87,6 +87,7 @@ def analyze(
         )
         images = 0
         restricted = annotated or layers
+        text_outlines: set[tuple[tuple[tuple[float, float], ...], str | None]] = set()
         objects = []
         regions = []
         handles = {}
@@ -122,6 +123,11 @@ def analyze(
                     outline = tuple(project(parent_mapping, pt) for pt in points)
             except (ValueError, pdfium.PdfiumError):
                 pass
+            if obj.type == raw.FPDF_PAGEOBJ_TEXT and outline:
+                signature = (outline, font)
+                if signature in text_outlines:
+                    issues.add("POSSIBLE_DUPLICATE_TEXT")
+                text_outlines.add(signature)
             handle = ctypes.cast(obj.raw, ctypes.c_void_p).value
             handles[handle] = i
             active = ctypes.c_int()
@@ -235,6 +241,15 @@ def analyze(
                     bounds = None
                 error = raw.FPDFText_HasUnicodeMapError(text, i)
                 if bounds and ch and not ch.isspace():
+                    if max(bounds[2] - bounds[0], bounds[3] - bounds[1]) < 0.5:
+                        issues.add("SUBPOINT_GLYPH")
+                    if (
+                        left >= min(media[2], crop[2])
+                        or r <= max(media[0], crop[0])
+                        or b >= min(media[3], crop[3])
+                        or t <= max(media[1], crop[1])
+                    ):
+                        issues.add("OUTSIDE_VISIBLE_PAGE")
                     if (bounds, ch) in seen:
                         issues.add("DUPLICATE_GLYPH")
                     seen.add((bounds, ch))
@@ -250,7 +265,12 @@ def analyze(
                     or object_index in hidden
                     or mode not in (0, 1, 2)
                     or bounds is None
-                    or not (crop[0] <= left and r <= crop[2] and crop[1] <= b and t <= crop[3])
+                    or not (
+                        max(crop[0], media[0]) <= left
+                        and r <= min(crop[2], media[2])
+                        and max(crop[1], media[1]) <= b
+                        and t <= min(crop[3], media[3])
+                    )
                 ):
                     ch = None
                     issues.add("VISIBILITY_UNVERIFIED")
@@ -341,6 +361,8 @@ def analyze(
             out = BytesIO()
             with bmp.to_pil() as raster:
                 tiles = visual_tiles(raster, mapping)
+                if images and axis_disagreement(glyphs, tiles, rotation):
+                    issues.add("VISUAL_AXIS_DISAGREEMENT")
                 raster.save(out, format="PNG")
         return StructuralPage(
             task=task,
@@ -425,3 +447,27 @@ def visual_tiles(raster: Image.Image, mapping: Matrix) -> list[VisualTile]:
                 )
             )
     return result
+
+
+def axis_disagreement(glyphs: list[Glyph], tiles: list[VisualTile], rotation: int) -> bool:
+    """Flag a local disagreement only when at least three glyphs oppose a strong tile axis."""
+    for tile in tiles:
+        if tile.axis == "AMBIGUOUS":
+            continue
+        xs, ys = zip(*tile.polygon, strict=True)
+        left, right, top, bottom = min(xs), max(xs), min(ys), max(ys)
+        opposed = 0
+        for glyph in glyphs:
+            if glyph.degrees is None or not glyph.bounds:
+                continue
+            x, y, r, b = glyph.bounds
+            if not (left <= (x + r) / 2 < right and top <= (y + b) / 2 < bottom):
+                continue
+            angle = (glyph.degrees + rotation) % 180
+            if (tile.axis == "HORIZONTAL" and abs(angle - 90) < 15) or (
+                tile.axis == "VERTICAL" and min(angle, 180 - angle) < 15
+            ):
+                opposed += 1
+                if opposed >= 3:
+                    return True
+    return False

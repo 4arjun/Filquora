@@ -6,7 +6,7 @@
       "effective_dpi": 72.0,
       "png_bytes": 7662,
       "sha256": "2b78bfaf0eb7d6e73f275102bfd87bc22aacc1e260f5688802e705aaf5a7bb67",
-      "seconds": 0.08334608300356194,
+      "seconds": 0.2445382919977419,
       "metrics": {
         "routing": {
           "implementation": "implemented",
@@ -40,7 +40,7 @@
       "effective_dpi": 150.0,
       "png_bytes": 19809,
       "sha256": "720610c565255d0da6c967df09bc4ed82ad523e9f7c1c8fb4a2f6c36645ec557",
-      "seconds": 0.010449167020851746,
+      "seconds": 0.012150249996921048,
       "metrics": {
         "routing": {
           "implementation": "implemented",
@@ -74,7 +74,7 @@
       "effective_dpi": 257.80135465419585,
       "png_bytes": 40209,
       "sha256": "46f3892892d3847c96d4d29d64e591626613c8bc071da193b1ac92bc7e28ef66",
-      "seconds": 0.023907375027192757,
+      "seconds": 0.024947166995843872,
       "metrics": {
         "routing": {
           "implementation": "implemented",
@@ -108,7 +108,7 @@
       "effective_dpi": 72.0,
       "png_bytes": 25949,
       "sha256": "0e39b33065e6a2996919d7814e1dbf390e1a9bc8985a3317d4c28bf6e2306746",
-      "seconds": 0.015518708009039983,
+      "seconds": 0.016960625012870878,
       "metrics": {
         "routing": {
           "implementation": "implemented",
@@ -126,7 +126,7 @@
       "effective_dpi": 150.0,
       "png_bytes": 70103,
       "sha256": "838da10d36d6d55176e0ac32ee9e6df818f068b63c392f92061df604f5fbefe8",
-      "seconds": 0.016579542018007487,
+      "seconds": 0.017466624994995072,
       "metrics": {
         "routing": {
           "implementation": "implemented",
@@ -144,7 +144,7 @@
       "effective_dpi": 257.80135465419585,
       "png_bytes": 132878,
       "sha256": "8ef31bc29c2a88b846e6b29513882f0bae5288920ca872682470c2f11dfbb659",
-      "seconds": 0.032677499984856695,
+      "seconds": 0.035229000000981614,
       "metrics": {
         "routing": {
           "implementation": "implemented",
@@ -162,7 +162,7 @@
       "effective_dpi": 72.0,
       "png_bytes": 44595,
       "sha256": "b769910a0ac58724a6f1ac1225bb749fd0e2f517a29167803fbe7e98ce1cc316",
-      "seconds": 0.008037333027459681,
+      "seconds": 0.008511749998433515,
       "metrics": {
         "routing": {
           "implementation": "implemented",
@@ -180,7 +180,7 @@
       "effective_dpi": 150.0,
       "png_bytes": 32466,
       "sha256": "a86f94fcf3143772d8c291b875c675ef17f2c8df17ce9ec4093ac363c0a46bf3",
-      "seconds": 0.012233667017426342,
+      "seconds": 0.012850541999796405,
       "metrics": {
         "routing": {
           "implementation": "implemented",
@@ -198,7 +198,7 @@
       "effective_dpi": 257.80135465419585,
       "png_bytes": 47702,
       "sha256": "8957bf7e51ec53618e10a276b6efa3b5b0158b099832fa8b6f8a77ad658ee735",
-      "seconds": 0.02570541700697504,
+      "seconds": 0.026864957995712757,
       "metrics": {
         "routing": {
           "implementation": "implemented",
@@ -216,7 +216,7 @@
       "effective_dpi": 72.0,
       "png_bytes": 44595,
       "sha256": "b769910a0ac58724a6f1ac1225bb749fd0e2f517a29167803fbe7e98ce1cc316",
-      "seconds": 0.007059583003865555,
+      "seconds": 0.007486207992769778,
       "metrics": {
         "routing": {
           "implementation": "implemented",
@@ -234,7 +234,7 @@
       "effective_dpi": 150.0,
       "png_bytes": 32466,
       "sha256": "a86f94fcf3143772d8c291b875c675ef17f2c8df17ce9ec4093ac363c0a46bf3",
-      "seconds": 0.011307540989946574,
+      "seconds": 0.012317084008827806,
       "metrics": {
         "routing": {
           "implementation": "implemented",
@@ -252,7 +252,7 @@
       "effective_dpi": 257.80135465419585,
       "png_bytes": 47702,
       "sha256": "8957bf7e51ec53618e10a276b6efa3b5b0158b099832fa8b6f8a77ad658ee735",
-      "seconds": 0.024899457988794893,
+      "seconds": 0.025774790992727503,
       "metrics": {
         "routing": {
           "implementation": "implemented",

@@ -192,6 +192,8 @@ def test_adjacent_financial_layouts(tmp_path: Path, rules: str) -> None:
         (24, 248, "Margin 4.2"),
         (222, 248, "Margin 3.8"),
         (400, 310, "Commentary"),
+        (400, 286, "Sales rose in both"),
+        (400, 270, "reporting periods."),
         (24, 214, "Figures in millions"),
     ]
     for x, y, text in reversed(anchors):
@@ -237,3 +239,73 @@ def test_adjacent_financial_layouts(tmp_path: Path, rules: str) -> None:
     assert {0, 90, 270} <= directions
     assert 347 in directions or 13 in directions
     assert "ORDER_DISAGREEMENT" in page.issues
+
+
+def test_mixed_budget_fixture() -> None:
+    from filquora_geometry.space import project
+    from filquora_pdf_core.structural import StructuralLimit
+    from pypdf import PdfReader
+
+    path = Path("tests/structural_fixtures/mixed-budget.pdf")
+    uid = UUID(int=3)
+    task = Task(
+        tenant=uid,
+        document=uid,
+        version=uid,
+        attempt=uid,
+        size=path.stat().st_size,
+        sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+    )
+    assert PdfReader(path).page_labels == ["Appendix"] * 3
+    first, _ = analyze(path, task, 0, dpi=72)
+    visible = "".join(g.character or "" for g in first.glyphs)
+    assert "Standalone figures" in visible and "Figure one" in visible
+    assert "VISUAL_AXIS_DISAGREEMENT" in first.issues
+    assert "Clipped" not in visible and "outside" not in visible
+    assert set(first.issues) >= {
+        "POSSIBLE_DUPLICATE_TEXT",
+        "SUBPOINT_GLYPH",
+        "VISIBILITY_UNVERIFIED",
+    }
+    image = next(r for r in first.regions if first.objects[r.source_object].kind == "IMAGE")
+    # The 100 by 40 image is painted at (300,242), rotated 90 degrees.
+    assert project(image.canonical_to_local, (280, 188)) == pytest.approx((50, 20), abs=0.01)
+    with pytest.raises(StructuralLimit):
+        analyze(path, task, 1)
+    last, png = analyze(path, task, 2, dpi=72)
+    assert last.index == 2 and last.routing == "UNKNOWN" and not last.glyphs
+    assert any(item.kind == "PATH" for item in last.objects)
+    with Image.open(BytesIO(png)).convert("RGB") as rgb:
+        assert (
+            hashlib.sha256(rgb.tobytes()).hexdigest()
+            == "cb9ab41da2a1762d805f714387b73ba26f7d0b9e2ddabc7c3bd38a48f80ee7e9"
+        )
+    with Image.open(BytesIO(png)).convert("L") as rendered:
+        assert min(rendered.crop((24, 40, 27, 79)).tobytes()) < 180
+
+
+def test_numeric_unicode_control() -> None:
+    good, pixels = observation("rotated")
+    bad, mutated = observation("broken-unicode")
+    assert pixels == mutated
+    assert "125.00" in "".join(g.character or "" for g in good.glyphs)
+    assert "129.00" in "".join(g.character or "" for g in bad.glyphs)
+    assert bad.routing == "VISUAL_VERIFICATION"
+
+
+@pytest.mark.parametrize(
+    ("reply", "code"),
+    [
+        (b"PARSER_CRASH\n", "PARSER_CRASH"),
+        (b"BLOB 10\nshort", "STRUCTURAL_INCOMPLETE"),
+        (b"MEMORY_LIMIT\n", "MEMORY_LIMIT"),
+        (b"SANDBOX_TIMEOUT\n", "SANDBOX_TIMEOUT"),
+    ],
+)
+def test_page_attempt_failure_frames(reply: bytes, code: str) -> None:
+    from filquora_ingestion.contracts import Failure
+    from filquora_worker.structural import frame
+
+    with pytest.raises(Failure) as failure:
+        frame(BytesIO(reply), 16)
+    assert failure.value.code == code
