@@ -90,6 +90,24 @@ async def serve(path: Path, image: str) -> None:
                         await proc.stdin.drain()
                         remaining -= len(block)
                     proc.stdin.close()
+                    if "structural_page" in message:
+                        for maximum in (8 << 20, 16 << 20):
+                            size_header = await proc.stdout.readline()
+                            if size_header == b"LIMIT\n":
+                                writer.write(size_header)
+                                await writer.drain()
+                                return
+                            if not size_header.startswith(b"BLOB ") or len(size_header) > 64:
+                                return
+                            remaining = int(size_header[5:])
+                            if not 0 < remaining <= maximum:
+                                return
+                            writer.write(f"BLOB {remaining}\n".encode())
+                            while remaining:
+                                piece = await proc.stdout.readexactly(min(65536, remaining))
+                                remaining -= len(piece)
+                                writer.write(piece)
+                                await writer.drain()
                     total = 0
                     while block := await proc.stdout.readline():
                         total += len(block)

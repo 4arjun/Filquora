@@ -53,7 +53,8 @@ def heartbeat(db: DB, job: Lease) -> bool:
 def failed(c: Connection, tenant: UUID, job_id: UUID, reason: str) -> None:
     row = run(c, "SELECT * FROM fq.jobs WHERE id=:i FOR UPDATE", i=job_id).mappings().one()
     waiting = bool(row["secret"])
-    state = "WAITING" if waiting else "FAILED" if row["attempts"] >= 3 else "QUEUED"
+    terminal = row["attempts"] >= 3 or reason in {"STRUCTURAL_LIMIT", "DERIVATIVE_QUOTA"}
+    state = "WAITING" if waiting else "FAILED" if terminal else "QUEUED"
     delay = min(30, 2 ** row["attempts"]) + random.random()
     run(
         c,
@@ -73,7 +74,7 @@ def failed(c: Connection, tenant: UUID, job_id: UUID, reason: str) -> None:
             u=row["upload"],
             s="PASSWORD_REQUIRED" if waiting else state,
         )
-    elif state == "FAILED":
+    elif row["kind"] == "VERIFY" and state == "FAILED":
         run(
             c,
             """UPDATE fq.uploads SET state='REJECTED',error=:e,
@@ -88,7 +89,9 @@ def control(db: DB, t: UUID, j: UUID, action: str) -> dict[str, str]:
         row = run(c, "SELECT * FROM fq.jobs WHERE id=:i FOR UPDATE", i=j).mappings().first()
         if not row:
             raise Failure("NOT_FOUND", 404)
-        if row["kind"] != "INSPECT":
+        if row["kind"] != "INSPECT" and not row["kind"].startswith("STRUCTURAL/"):
+            raise Failure("INVALID_STATE")
+        if row["kind"].startswith("STRUCTURAL/") and row["secret"] and action == "cancel":
             raise Failure("INVALID_STATE")
         if action == "cancel" and row["state"] in ("QUEUED", "RUNNING", "CANCELLED"):
             state = "CANCELLED"
@@ -102,11 +105,12 @@ def control(db: DB, t: UUID, j: UUID, action: str) -> dict[str, str]:
             s=state,
             i=j,
         )
-        run(
-            c,
-            "UPDATE fq.versions SET status=:s WHERE id=(SELECT version FROM fq.uploads WHERE id=:u)",
-            s=state,
-            u=row["upload"],
-        )
+        if row["kind"] == "INSPECT":
+            run(
+                c,
+                "UPDATE fq.versions SET status=:s WHERE id=(SELECT version FROM fq.uploads WHERE id=:u)",
+                s=state,
+                u=row["upload"],
+            )
         event(c, t, state, j)
     return {"state": state}

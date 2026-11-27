@@ -1,0 +1,317 @@
+{
+  "schema_version": "1",
+  "entries": [
+    {
+      "id": "P3-A01",
+      "description": "Upright content plus 90\u00b0 rotated table",
+      "status": "exercised",
+      "oracle": "test_structural_page"
+    },
+    {
+      "id": "P3-A02",
+      "description": "Two tables with different orientations",
+      "status": "exercised",
+      "oracle": "test_structural_page"
+    },
+    {
+      "id": "P3-A03",
+      "description": "Rotated table with vertical headers",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-A04",
+      "description": "Mixed 90\u00b0 and 270\u00b0 regions",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-A05",
+      "description": "Arbitrarily skewed text",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-A06",
+      "description": "Rotated image embedded inside a normal page",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-A07",
+      "description": "Nested region transformations",
+      "status": "exercised",
+      "oracle": "test_nested_image_landmark_and_crop"
+    },
+    {
+      "id": "P3-A08",
+      "description": "Clipped rotated region",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-A09",
+      "description": "Orientation disagreement between native and rendered content",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-B01",
+      "description": "Accurate native text",
+      "status": "exercised",
+      "oracle": "test_structural_page"
+    },
+    {
+      "id": "P3-B02",
+      "description": "Missing native text",
+      "status": "exercised",
+      "oracle": "test_structural_page"
+    },
+    {
+      "id": "P3-B03",
+      "description": "Corrupted native text",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-B04",
+      "description": "Invisible OCR text",
+      "status": "exercised",
+      "oracle": "test_structural_page"
+    },
+    {
+      "id": "P3-B05",
+      "description": "Duplicate native/OCR text",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-B06",
+      "description": "Native text in the wrong order",
+      "status": "exercised",
+      "oracle": "test_paint_order_and_occlusion"
+    },
+    {
+      "id": "P3-B07",
+      "description": "Incorrect Unicode glyph mapping",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-B08",
+      "description": "Numeric text whose source layer disagrees with rendered appearance",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-B09",
+      "description": "Text positioned outside the visible page",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-B10",
+      "description": "Overlapping or covered text",
+      "status": "exercised",
+      "oracle": "test_paint_order_and_occlusion"
+    },
+    {
+      "id": "P3-B11",
+      "description": "Vector text not represented as native text",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-C01",
+      "description": "Nonzero page-box origins",
+      "status": "exercised",
+      "oracle": "test_nested_image_landmark_and_crop"
+    },
+    {
+      "id": "P3-C02",
+      "description": "Negative page-box origins",
+      "status": "exercised",
+      "oracle": "test_nested_image_landmark_and_crop"
+    },
+    {
+      "id": "P3-C03",
+      "description": "CropBox/MediaBox differences",
+      "status": "exercised",
+      "oracle": "test_nested_image_landmark_and_crop"
+    },
+    {
+      "id": "P3-C04",
+      "description": "Non-default UserUnit",
+      "status": "exercised",
+      "oracle": "test_nested_image_landmark_and_crop"
+    },
+    {
+      "id": "P3-C05",
+      "description": "Multiple rotations",
+      "status": "exercised",
+      "oracle": "test_nested_image_landmark_and_crop"
+    },
+    {
+      "id": "P3-C06",
+      "description": "Page labels differing from physical indices",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-C07",
+      "description": "Affine transform composition",
+      "status": "exercised",
+      "oracle": "tests/unit/test_geometry.py::test_homography_chain"
+    },
+    {
+      "id": "P3-C08",
+      "description": "Perspective transform composition",
+      "status": "exercised",
+      "oracle": "tests/unit/test_geometry.py::test_homography_chain"
+    },
+    {
+      "id": "P3-C09",
+      "description": "Invalid or singular transforms",
+      "status": "exercised",
+      "oracle": "tests/unit/test_geometry.py::test_invalid_transforms"
+    },
+    {
+      "id": "P3-C10",
+      "description": "Pixel-edge rounding",
+      "status": "exercised",
+      "oracle": "tests/integration/test_worker.py::test_fractional_raster_and_private_cleanup"
+    },
+    {
+      "id": "P3-C11",
+      "description": "Extremely small glyph regions",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-C12",
+      "description": "High-DPI crop transformations",
+      "status": "exercised",
+      "oracle": "test_nested_image_landmark_and_crop"
+    },
+    {
+      "id": "P3-D01",
+      "description": "Multiple text columns",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-D02",
+      "description": "Sidebars",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-D03",
+      "description": "Tables beside paragraphs",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-D04",
+      "description": "Footnotes beneath wide tables",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-D05",
+      "description": "Floating images",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-D06",
+      "description": "Multiple adjacent tables",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-D07",
+      "description": "Broken or partial ruling lines",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-D08",
+      "description": "Borderless layouts",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-D09",
+      "description": "Captions separated from content",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-D10",
+      "description": "Reading order interrupted by rotated material",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-E01",
+      "description": "Renderer crashes during an individual page",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-E02",
+      "description": "Process interruption",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-E03",
+      "description": "Memory limit exceeded",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-E04",
+      "description": "Rendering timeout",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-E05",
+      "description": "Missing derivative artifact",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-E06",
+      "description": "Concurrent retries",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-E07",
+      "description": "Corrupted caching metadata",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-E08",
+      "description": "Partial document results",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-E09",
+      "description": "Different results between supported platforms",
+      "status": "unverified",
+      "oracle": null
+    },
+    {
+      "id": "P3-E10",
+      "description": "Incorrect reuse of cached content across tenants",
+      "status": "exercised",
+      "oracle": "scripts/ingestion/structural_checks.py"
+    }
+  ]
+}

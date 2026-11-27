@@ -4,6 +4,8 @@ Part 1 provides an offline document workbench. It preserves original PDF identit
 
 Part 2 adds authenticated uploads, immutable originals and a page-by-page PDF inspection manifest. The [ingestion walkthrough](docs/ingestion.md) includes a local stack, the four-spread Jubilant example, API routes and recovery procedures.
 
+Part 3 adds native glyph observations, page renders and region crops to completed uploads. See the [structural analysis walkthrough](docs/structural-analysis.md) for a sample run, interpretation and coverage.
+
 ## Install and run
 
 Use CPython 3.11.18 and uv 0.12.10. The first sync needs access to the package index. From the repository root:

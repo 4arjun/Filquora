@@ -1,0 +1,36 @@
+{
+  "source_sha256": "c9c714e1a2ecbdc7d13bb4fc0a71b419b3351babdab46bf654d69981593cfae2",
+  "page_index": 10,
+  "review_status": "draft_pending_independent_review",
+  "reference_space": "normalized top-left displayed page",
+  "annotation_scope": "Three visually transcribed items only. Boxes enclose the visible text approximately.",
+  "items": [
+    {
+      "text": "Corporate Actions (2)",
+      "box": [
+        0.02,
+        0.025,
+        0.274,
+        0.085
+      ]
+    },
+    {
+      "text": "99",
+      "box": [
+        0.844,
+        0.862,
+        0.868,
+        0.902
+      ]
+    },
+    {
+      "text": "68",
+      "box": [
+        0.844,
+        0.912,
+        0.868,
+        0.952
+      ]
+    }
+  ]
+}

@@ -3,8 +3,10 @@ import hashlib
 import json
 import logging
 import os
+import resource
 import signal
 import sys
+import time
 from pathlib import Path
 
 from filquora_contracts.ingestion import Task
@@ -59,6 +61,28 @@ def main() -> None:
             fcntl.F_SEAL_WRITE | fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_SEAL,
         )
         original.seek(0)
+        if "structural_page" in header:
+            from .structural import StructuralLimit, analyze
+
+            start = time.monotonic()
+            try:
+                page, png = analyze(
+                    path,
+                    task,
+                    int(header["structural_page"]),
+                    header.get("password"),
+                    300 if header.get("region") is not None else 150,
+                    header.get("region"),
+                )
+            except (MemoryError, StructuralLimit):
+                print("LIMIT", flush=True)
+                return
+            page.analysis_seconds = time.monotonic() - start
+            page.peak_rss_bytes = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+            for blob in (page.model_dump_json().encode(), png):
+                sys.stdout.buffer.write(f"BLOB {len(blob)}\n".encode() + blob)
+            sys.stdout.buffer.flush()
+            return
         summary = inspect(
             path, task, header.get("password"), lambda p: print(p.model_dump_json(), flush=True)
         )

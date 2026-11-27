@@ -162,6 +162,29 @@ def main() -> None:
         status = result["status"]
         assert status["status"] == "COMPLETE", status
         assert all(p["candidate"] == "SCANNED_CANDIDATE" for p in result["pages"])
+        base = result["version_url"] + "/analysis"
+        call(foreign, "GET", base, expected=404)
+        deadline = time.monotonic() + 120
+        while True:
+            jobs = call(key, "GET", base)["pages"]
+            if jobs and all(j["state"] == "DONE" for j in jobs):
+                break
+            assert time.monotonic() < deadline and all(j["state"] != "FAILED" for j in jobs), jobs
+            time.sleep(0.5)
+        assert len(jobs) == len(result["pages"])
+        for job in jobs:
+            page_url = base + "/pages/" + str(job["idx"])
+            observation = call(key, "GET", page_url)
+            assert observation["routing"] == "OCR_REQUIRED" and not observation["glyphs"]
+            call(foreign, "GET", page_url + "/render.png", expected=404)
+            with urlopen(
+                Request(BASE + page_url + "/render.png", headers={"X-API-Key": key}), timeout=20
+            ) as r:
+                image = r.read()
+                assert (
+                    image.startswith(b"\x89PNG")
+                    and hashlib.sha256(image).hexdigest() == job["digest"]
+                )
         results.append(result["version_url"])
         print(
             json.dumps(
