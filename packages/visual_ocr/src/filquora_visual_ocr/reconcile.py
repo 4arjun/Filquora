@@ -46,3 +46,49 @@ def group(lines: list[VisualLine]) -> list[Group]:
         else:
             groups.append(Group([line], text, angle))
     return groups
+
+
+def label_lines(groups: list[Group]) -> list[Group]:
+    """Join adjacent horizontal label fragments as an explicit line hypothesis.
+
+    Digits and financial symbols prevent joining. Every original observation stays
+    in the hypothesis, and the adapter's raw line results remain unchanged.
+    """
+    from .policy import bounds
+
+    result: list[Group] = []
+    ordered = sorted(
+        groups,
+        key=lambda g: (round(bounds(g.members[0].polygon)[1] / 4), bounds(g.members[0].polygon)[0]),
+    )
+    for candidate in ordered:
+        x, y, r, b = bounds(candidate.members[0].polygon)
+        for previous in result:
+            if (
+                not previous.text
+                or not candidate.text
+                or previous.direction is None
+                or candidate.direction is None
+            ):
+                continue
+            if any(not (c.isalpha() or c.isspace()) for c in previous.text + candidate.text):
+                continue
+            if (
+                abs((previous.direction + 180) % 360 - 180) > 3
+                or abs((candidate.direction + 180) % 360 - 180) > 3
+            ):
+                continue
+            px, py, pr, pb = bounds(tuple(p for member in previous.members for p in member.polygon))
+            height = min(b - y, pb - py)
+            typical = (pr - px) / max(1, len(previous.text))
+            if (
+                abs(y - py) <= height * 0.2
+                and abs((b - y) - (pb - py)) <= height * 0.25
+                and 0 <= x - pr <= typical * 1.5
+            ):
+                previous.members.extend(candidate.members)
+                previous.text += " " + candidate.text
+                break
+        else:
+            result.append(Group(list(candidate.members), candidate.text, candidate.direction))
+    return result

@@ -19,12 +19,14 @@ from filquora_geometry.space import (
     corners,
     inverse,
     product,
+    project,
     translate,
 )
 from PIL import Image, ImageOps
 
 from .engines import Detector, Recognizer, encode, sha
 from .policy import bounds, iou
+from .reconcile import group, label_lines
 
 
 class Evidence:
@@ -76,6 +78,21 @@ def patch(image: Image.Image, quad: Polygon) -> tuple[Image.Image, Matrix]:
     return Image.fromarray(pixels), edge
 
 
+def ink_outline(image: Image.Image, rect_to_page: Matrix) -> Polygon:
+    """Measure the visible foreground extent independently of detector padding."""
+    gray = np.array(image.convert("L"))
+    _, mask = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV | cv2.THRESH_OTSU)
+    pixels = cv2.findNonZero(mask)
+    if pixels is None:
+        return Transform(source="rectified", target="page", matrix=rect_to_page).polygon(
+            corners((0, 0, *image.size))
+        )
+    x, y, width, height = cv2.boundingRect(pixels)
+    return Transform(source="rectified", target="page", matrix=rect_to_page).polygon(
+        corners((x, y, x + width, y + height))
+    )
+
+
 def turn(image: Image.Image, angle: int) -> tuple[Image.Image, Matrix]:
     w, h = image.size
     if angle == 90:
@@ -102,7 +119,6 @@ def reading(
     image: Image.Image,
     stages: list[Stage],
     source: VisualRequest,
-    angle: float,
     seconds: float,
 ) -> Reading:
     text, score, raw = engine.read(image, max(0.01, seconds))
@@ -111,12 +127,15 @@ def reading(
         matrix = product(stage.input_to_output, matrix)
     polygon = corners((0, 0, *image.size))
     mapping = Transform(source="engine-pixels", target=source.space, matrix=inverse(matrix))
+    origin = project(mapping.matrix, (0, 0))
+    baseline = project(mapping.matrix, (1, 0))
+    direction = math.degrees(math.atan2(baseline[1] - origin[1], baseline[0] - origin[0])) % 360
     return Reading(
         engine=engine.name,
         engine_identity=sha(json.dumps(engine.identity, sort_keys=True).encode()),
         image_hash=stages[-1].output_hash,
         stages=stages,
-        direction=angle % 360,
+        direction=direction,
         text=text,
         score=score,
         local_polygon=polygon,
@@ -225,7 +244,6 @@ def run(
                     oriented,
                     chain,
                     req,
-                    skew + angle,
                     req.max_seconds - time.monotonic() + started,
                 )
             )
@@ -243,7 +261,6 @@ def run(
                         alt,
                         [*chain, variant],
                         req,
-                        skew + angle,
                         req.max_seconds - time.monotonic() + started,
                     )
                 )
@@ -254,6 +271,9 @@ def run(
             target=req.space,
             matrix=inverse(product(crop.input_to_output, req.canonical_to_pixel)),
         ).polygon(quad)
+        poly = ink_outline(
+            rect, inverse(product(matrix, product(crop.input_to_output, req.canonical_to_pixel)))
+        )
         native = [i for i, line in enumerate(req.native) if iou(poly, line.polygon) >= 0.45]
         line = VisualLine(
             index=idx,
@@ -287,7 +307,6 @@ def run(
                         fallback_image,
                         chosen.stages,
                         req,
-                        chosen.direction,
                         req.max_seconds - time.monotonic() + started,
                     )
                 )
@@ -366,6 +385,11 @@ def run(
         stages=stages,
         raw_detection=raw,
         lines=lines,
+        label_hypotheses=[
+            [m.index for m in hypothesis.members]
+            for hypothesis in label_lines(group(lines))
+            if len(hypothesis.members) > 1
+        ],
         detected=len(quads),
         next_cursor=remaining,
         coverage="NATIVE_ONLY" if req.mode == "native" else ("PARTIAL" if issues else "UNVERIFIED"),

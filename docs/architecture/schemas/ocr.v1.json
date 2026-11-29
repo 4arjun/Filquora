@@ -646,6 +646,17 @@
       "title": "Lines",
       "type": "array"
     },
+    "label_hypotheses": {
+      "items": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "maxItems": 512,
+      "title": "Label Hypotheses",
+      "type": "array"
+    },
     "detected": {
       "title": "Detected",
       "type": "integer"

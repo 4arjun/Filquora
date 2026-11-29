@@ -5,17 +5,21 @@
       "id": "visual-001",
       "category": "Scan degradation",
       "description": "Low-DPI scans.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
+      "status": "measured_probe",
+      "test": "scripts/ocr/degradation.py",
+      "oracle": "Exact two-line transcript; successful inference retains UNVERIFIED or PARTIAL coverage",
+      "report": "benchmarks/reports/ocr-degradation.json",
+      "probe": "low-resolution"
     },
     {
       "id": "visual-002",
       "category": "Scan degradation",
       "description": "Blurry text.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
+      "status": "measured_probe",
+      "test": "scripts/ocr/degradation.py",
+      "oracle": "Exact two-line transcript; successful inference retains UNVERIFIED or PARTIAL coverage",
+      "report": "benchmarks/reports/ocr-degradation.json",
+      "probe": "blur"
     },
     {
       "id": "visual-003",
@@ -45,9 +49,11 @@
       "id": "visual-006",
       "category": "Scan degradation",
       "description": "Faint ink.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
+      "status": "measured_probe",
+      "test": "scripts/ocr/degradation.py",
+      "oracle": "Exact two-line transcript; successful inference retains UNVERIFIED or PARTIAL coverage",
+      "report": "benchmarks/reports/ocr-degradation.json",
+      "probe": "low-contrast"
     },
     {
       "id": "visual-007",
@@ -301,9 +307,11 @@
       "id": "visual-038",
       "category": "Visual obstruction",
       "description": "Thin grid lines crossing digits.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
+      "status": "measured_probe",
+      "test": "scripts/ocr/degradation.py",
+      "oracle": "Exact two-line transcript; successful inference retains UNVERIFIED or PARTIAL coverage",
+      "report": "benchmarks/reports/ocr-degradation.json",
+      "probe": "grid-crossing"
     },
     {
       "id": "visual-039",
@@ -317,9 +325,11 @@
       "id": "visual-040",
       "category": "Visual obstruction",
       "description": "Partial scan loss.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
+      "status": "measured_probe",
+      "test": "scripts/ocr/degradation.py",
+      "oracle": "Exact two-line transcript; successful inference retains UNVERIFIED or PARTIAL coverage",
+      "report": "benchmarks/reports/ocr-degradation.json",
+      "probe": "partial-scan-loss"
     },
     {
       "id": "visual-041",

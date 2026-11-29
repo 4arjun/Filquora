@@ -40,6 +40,8 @@ jobs:
           sh scripts/ocr/local.sh scripts/ocr/local_run.py .local/ocr-pilot/financial-4903.pdf .local/ocr-pilot/local_orientation
           uv run --offline python scripts/ocr/score.py .local/ocr-pilot/financial-4903.truth.json .local/ocr-pilot/local_orientation benchmarks/reports/ocr-local_orientation.json
           uv run --offline python scripts/ocr/routing.py
+          sh scripts/ocr/local.sh scripts/ocr/local_run.py tests/synthetic/rotated.pdf .local/ocr-pilot/part1-flagship --dpi 144
+          uv run --offline python -m scripts.ocr.flagship
           uv run --offline python scripts/ocr/acceptance.py
 
   ingestion:

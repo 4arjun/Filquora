@@ -85,9 +85,9 @@
       0
     ]
   },
-  "elapsed_seconds": 0.07388070708839223,
-  "load_seconds": 2.1813635419821367,
-  "peak_process_rss_bytes": 675807232,
+  "elapsed_seconds": 0.06545545702101663,
+  "load_seconds": 1.9984710830030963,
+  "peak_process_rss_bytes": 671203328,
   "ambiguous_or_disputed": 0,
   "extras": 0,
   "false_full": 0

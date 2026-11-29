@@ -96,6 +96,7 @@ class VisualResult(Wire):
     stages: list[Stage]
     raw_detection: dict[str, object]
     lines: list[VisualLine]
+    label_hypotheses: list[list[int]] = Field(default_factory=list, max_length=512)
     detected: int
     next_cursor: int | None
     coverage: Literal["PARTIAL", "UNVERIFIED", "NATIVE_ONLY"]

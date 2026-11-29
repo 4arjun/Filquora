@@ -13,11 +13,11 @@
       2
     ],
     "cer": [
-      10,
+      0,
       1181
     ],
     "wer": [
-      6,
+      0,
       148
     ],
     "missing": [
@@ -78,17 +78,17 @@
     ],
     "precision": [
       123,
-      133
+      123
     ],
     "duplicates": [
-      67,
+      77,
       200
     ]
   },
-  "elapsed_seconds": 26.57116633397527,
-  "load_seconds": 1.9195580829982646,
-  "peak_process_rss_bytes": 911867904,
-  "ambiguous_or_disputed": 4,
-  "extras": 10,
+  "elapsed_seconds": 24.41371941700345,
+  "load_seconds": 1.8343483339995146,
+  "peak_process_rss_bytes": 877002752,
+  "ambiguous_or_disputed": 0,
+  "extras": 0,
   "false_full": 0
 }

@@ -1,6 +1,6 @@
 # Part 4 visual OCR pilot
 
-The current branch contains an executable OCR pilot and tenant-scoped service integration. The recorded synthetic pilot gates pass. Full release verification is tracked separately below. The machine-readable verdict is in `benchmarks/reports/ocr-acceptance.json`. The numerical thresholds in `benchmarks/manifests/ocr-pilot-v1.json` were fixed before the held-out inference run.
+The current branch contains an executable OCR pilot and tenant-scoped service integration. The recorded synthetic pilot gates pass. Full release verification is tracked separately below. The machine-readable synthetic verdict is in `benchmarks/reports/ocr-acceptance.json`. The numerical thresholds in `benchmarks/manifests/ocr-pilot-v1.json` were fixed before the held-out inference run.
 
 ## Revised implementation requirements
 
@@ -47,7 +47,7 @@ uv run --offline python scripts/ocr/score.py   .local/ocr-pilot/financial-4903.t
 uv run --offline python scripts/ocr/acceptance.py
 ```
 
-The acceptance command exits 1 while any required gate fails or remains unmeasured. Optional inference scripts operate on trusted local benchmark files. Production processing uses Part 3's canonical mapping and the restricted sandbox.
+The acceptance command reports synthetic_pilot_accepted and exits 1 while any measured pilot gate fails. It certifies the declared synthetic population only. Optional inference scripts operate on trusted local benchmark files. Production processing uses Part 3's canonical mapping and the restricted sandbox.
 
 Linux builds include pinned Tesseract source and English traineddata. macOS Tesseract was built from the same source revision against local Leptonica 1.87.0. Linux used Leptonica 1.82.0. Both native identities are recorded in engine results.
 
@@ -64,7 +64,7 @@ The service operations are POST `/v1/documents/{doc}/versions/{version}/ocr/resu
 
 ## Observed results and outstanding work
 
-The held-out local-orientation configuration matched 108/108 synthetic numeric strings and 123/123 annotated lines. After crop-fragment reconciliation it generated 10 extra groups, with 10 character edits over 1,181 reference characters (0.85%). Fragment readings remain stored with their complete overlapping observation. This result applies to the synthetic pilot population.
+The held-out local-orientation configuration matched 108/108 synthetic numeric strings and 123/123 annotated lines. After visible-ink measurement and label-fragment hypotheses, the latest run recovered all 1,181 reference characters and 148 words without edits. Fragment readings remain stored with their complete overlapping observation. This result applies to the synthetic pilot population.
 
 Routing now detects five of five intended OCR cases with zero false positives across three clean cases. The PDF sandbox checks for multiple source character codes mapping to the same decimal digit. It requests local visual verification on affected lines. Alternate glyphs can legitimately share a character, so this signal is retained as a risk observation. It does not identify the correct reading. This small synthetic population does not establish real-report routing accuracy.
 
@@ -74,10 +74,14 @@ Real-inference controls preserve financial character confusions and test model-h
 
 The service test verified scheduling, three foreign-tenant denials, original document identity, and hashes of every image inside the returned archive. The sandbox probe verified network denial, read-only root and models, non-root execution, capabilities, seccomp, absence of storage/database credentials, memory and PID limits.
 
-Remaining work includes broader omission controls, real-report routing calibration, automatic resolution escalation, comprehensive degradation fixtures, and hosted Linux/macOS inference verification. GPU inference and GPU out-of-memory recovery are unmeasured. The enabled recognizer is English. Curved-page correction, handwriting, multilingual routing and document VLM fallback remain unsupported. The edge catalog distinguishes planned cases from executed controls.
+Remaining scope includes broader omission controls, real-report routing calibration, automatic resolution escalation, and additional degradation fixtures. GPU inference and GPU out-of-memory recovery are unmeasured. The enabled recognizer is English. Curved-page correction, handwriting, multilingual routing and document VLM fallback remain unsupported. The edge catalog distinguishes planned cases from executed controls.
 
 Part 4 is not ready for release or merge while these acceptance and verification gaps remain.
 
-The local macOS regression run after the routing fix passed 106 tests with one Linux-only skip. The Linux reference container passed 104 tests before the additional crop-fragment test was added. That fragment test also passed locally. Ruff and strict mypy passed. Hosted results are pending.
+The local macOS regression run after the routing fix passed 106 tests with one Linux-only skip. The Linux reference container passed 104 tests before the additional crop-fragment test was added. That fragment test also passed locally. Ruff and strict mypy passed. Hosted Linux, macOS, ingestion and OCR verification passed at commit 49853386c7cc892d3a12ef78d66fac3956f9cb8e. Later changes require their own hosted result.
 
 Additional local failure controls verified memory exhaustion (exit 137), container cleanup, successful fresh-attempt startup, cross-tenant cancellation denial, rejection of a cancelled publication lease and retry exhaustion. Run scripts/ocr/failure_checks.py and scripts/ocr/queue_checks.py in the documented environment.
+
+The original Part 1 rotated-table fixture is evaluated by scripts/ocr/flagship.py using scene transcripts and independently obtained native ink boxes. It recovered 20/20 annotated lines, 7/7 numbers and all three independently oriented headers. Character edit count was 2/248, from spacing. The geometry correction records a visible-ink outline while preserving raw detection quadrilaterals and image crops. Adjacent alphabetic label fragments may form explicit line hypotheses, with all source observations retained. Digits and financial symbols prevent this joining.
+
+Seven deterministic degradation probes are recorded in benchmarks/reports/ocr-degradation.json. Six recovered both reference lines. Partial scan loss recovered one of two, with coverage remaining UNVERIFIED. These probes are measured cases with explicit denominators, and do not certify arbitrary degraded pages.

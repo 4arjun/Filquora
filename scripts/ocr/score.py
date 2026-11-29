@@ -11,8 +11,8 @@ from zipfile import ZipFile
 from filquora_contracts.visual import VisualResult
 from filquora_evaluation.metrics import edits
 from filquora_geometry.space import corners
-from filquora_visual_ocr.policy import iou
-from filquora_visual_ocr.reconcile import group
+from filquora_visual_ocr.policy import bounds, iou
+from filquora_visual_ocr.reconcile import group, label_lines
 
 
 def score(truth: Path, folder: Path) -> dict[str, Any]:
@@ -24,12 +24,21 @@ def score(truth: Path, folder: Path) -> dict[str, Any]:
     for entry in meta["tiles"]:
         with ZipFile(folder / entry["bundle"]) as z:
             results.append(VisualResult.model_validate_json(z.read("observation.json")))
-    gs = group([line for result in results for line in result.lines])
+    gs = label_lines(group([line for result in results for line in result.lines]))
     pairs = []
     for i, r in enumerate(refs):
         polygon = corners(tuple(float(v) / scale for v in r["box"]))
         for j, g in enumerate(gs):
             ov = max(iou(polygon, m.polygon) for m in g.members)
+            if (
+                len({m.region for m in g.members}) < len(g.members)
+                and g.text
+                and not any(c.isdigit() for c in g.text)
+            ):
+                ov = max(
+                    ov,
+                    iou(polygon, corners(bounds(tuple(p for m in g.members for p in m.polygon)))),
+                )
             if ov >= 0.5:
                 pairs.append((ov, i, j))
     matches = {}

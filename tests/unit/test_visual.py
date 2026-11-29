@@ -173,3 +173,26 @@ def test_cmap_collision_has_no_assumption_about_the_wrong_digit() -> None:
     )
     resources = DictionaryObject({NameObject("/Font"): DictionaryObject({NameObject("/F"): font})})
     assert numeric_collisions(resources) == {"Example": {"8"}}
+
+
+def test_label_line_hypothesis_preserves_fragments_and_excludes_numbers() -> None:
+    from filquora_visual_ocr.reconcile import group, label_lines
+
+    left = line("same", "Operating")
+    left.polygon = corners((0, 0, 90, 20))
+    right = line("same", "statement")
+    right.polygon = corners((96, 0, 186, 20))
+    original = [left.model_dump(), right.model_dump()]
+    joined = label_lines(group([left, right]))
+    assert len(joined) == 1 and joined[0].text == "Operating statement"
+    assert [m.model_dump() for m in joined[0].members] == original
+    assert len(label_lines(group([line("a", "10"), line("b", "20", 12)]))) == 2
+
+
+def test_adjacent_labels_in_different_rows_remain_separate() -> None:
+    from filquora_visual_ocr.reconcile import group, label_lines
+
+    left = line("a", "Revenue")
+    right = line("a", "Expenses")
+    right.polygon = corners((12, 10, 22, 20))
+    assert len(label_lines(group([left, right]))) == 2

@@ -87,6 +87,27 @@ def evaluate() -> dict[str, object]:
         "threshold": thresholds["landmark_error_pixels_max"],
         "passed": max(errors) <= thresholds["landmark_error_pixels_max"],
     }
+    flagship = json.loads((reports / "ocr-original-flagship.json").read_bytes())
+    for metric, (n, d) in flagship["metrics"].items():
+        if (
+            metric.endswith("/recall")
+            or metric.endswith("/direction")
+            or metric.endswith("/numeric_exact")
+        ):
+            limit = (
+                thresholds["flagship_header_direction_accuracy_min"]
+                if metric == "independent_headers/direction"
+                else thresholds["component_line_recall_min"]
+            )
+            checks["original_" + metric] = {
+                "count": n,
+                "denominator": d,
+                "value": n / d if d else None,
+                "threshold": limit,
+                "passed": bool(d and n / d >= limit),
+            }
+    n, d = metrics["numeric_exact"]
+    checks["minimum_numeric_population"] = {"count": d, "required": 100, "passed": d >= 100}
     regressions = json.loads((reports / "ocr-regressions.json").read_bytes())
     checks["omission_control"] = {
         "passed": regressions["detector_omission"] == "pass" and report["false_full"] == 0,
@@ -94,10 +115,10 @@ def evaluate() -> dict[str, object]:
         "false_full_claims": report["false_full"],
         "scope": "One injected detector omission plus the typed absence of a fully-covered output state",
     }
-    return {"release_accepted": all(c["passed"] for c in checks.values()), "checks": checks}
+    return {"synthetic_pilot_accepted": all(c["passed"] for c in checks.values()), "checks": checks}
 
 
 if __name__ == "__main__":
     result = evaluate()
     Path("benchmarks/reports/ocr-acceptance.json").write_text(json.dumps(result, indent=2) + "\n")
-    raise SystemExit(0 if result["release_accepted"] else 1)
+    raise SystemExit(0 if result["synthetic_pilot_accepted"] else 1)

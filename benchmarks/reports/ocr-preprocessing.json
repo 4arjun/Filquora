@@ -13,27 +13,27 @@
       2
     ],
     "cer": [
-      550,
+      456,
       1181
     ],
     "wer": [
-      90,
+      57,
       148
     ],
     "missing": [
-      7,
+      0,
       123
     ],
     "independent_headers/recall": [
-      5,
+      6,
       6
     ],
     "independent_headers/direction": [
-      2,
+      3,
       6
     ],
     "rotated_table/recall": [
-      53,
+      54,
       54
     ],
     "rotated_table/direction": [
@@ -41,7 +41,7 @@
       54
     ],
     "numeric_exact": [
-      53,
+      54,
       108
     ],
     "rotated_table/numeric_exact": [
@@ -49,23 +49,23 @@
       54
     ],
     "sign": [
-      80,
+      82,
       108
     ],
     "decimal": [
-      53,
+      54,
       108
     ],
     "upright_table/recall": [
-      55,
+      60,
       60
     ],
     "upright_table/direction": [
-      55,
+      60,
       60
     ],
     "upright_table/numeric_exact": [
-      53,
+      54,
       54
     ],
     "footnote/recall": [
@@ -77,18 +77,18 @@
       1
     ],
     "precision": [
-      116,
-      137
+      123,
+      123
     ],
     "duplicates": [
-      63,
+      77,
       200
     ]
   },
-  "elapsed_seconds": 19.177174374985043,
-  "load_seconds": 2.043628083949443,
-  "peak_process_rss_bytes": 978747392,
-  "ambiguous_or_disputed": 7,
-  "extras": 21,
+  "elapsed_seconds": 18.815028166980483,
+  "load_seconds": 1.4019949160283431,
+  "peak_process_rss_bytes": 863404032,
+  "ambiguous_or_disputed": 5,
+  "extras": 0,
   "false_full": 0
 }

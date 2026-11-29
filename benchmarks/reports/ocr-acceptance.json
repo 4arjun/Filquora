@@ -1,5 +1,5 @@
 {
-  "release_accepted": true,
+  "synthetic_pilot_accepted": true,
   "checks": {
     "paragraph_recall": {
       "count": 2,
@@ -107,9 +107,9 @@
       "passed": true
     },
     "cer": {
-      "count": 10,
+      "count": 0,
       "denominator": 1181,
-      "value": 0.00846740050804403,
+      "value": 0.0,
       "threshold": 0.05,
       "passed": true
     },
@@ -130,6 +130,95 @@
     "landmark_error": {
       "value": 0.2172958233505372,
       "threshold": 1.0,
+      "passed": true
+    },
+    "original_independent_headers/recall": {
+      "count": 3,
+      "denominator": 3,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_independent_headers/direction": {
+      "count": 3,
+      "denominator": 3,
+      "value": 1.0,
+      "threshold": 1.0,
+      "passed": true
+    },
+    "original_rotated_table/recall": {
+      "count": 9,
+      "denominator": 9,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_rotated_table/direction": {
+      "count": 9,
+      "denominator": 9,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_rotated_table/numeric_exact": {
+      "count": 6,
+      "denominator": 6,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_upright_table/recall": {
+      "count": 4,
+      "denominator": 4,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_upright_table/direction": {
+      "count": 4,
+      "denominator": 4,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_upright_table/numeric_exact": {
+      "count": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_paragraph/recall": {
+      "count": 3,
+      "denominator": 3,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_paragraph/direction": {
+      "count": 3,
+      "denominator": 3,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_footnote/recall": {
+      "count": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_footnote/direction": {
+      "count": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "minimum_numeric_population": {
+      "count": 108,
+      "required": 100,
       "passed": true
     },
     "omission_control": {

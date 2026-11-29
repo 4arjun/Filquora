@@ -1,0 +1,96 @@
+{
+  "dataset": "synthetic",
+  "mode": "local_orientation",
+  "dpi": 144,
+  "seed": 2025,
+  "metrics": {
+    "independent_headers/recall": [
+      3,
+      3
+    ],
+    "independent_headers/direction": [
+      3,
+      3
+    ],
+    "cer": [
+      2,
+      248
+    ],
+    "wer": [
+      0,
+      36
+    ],
+    "missing": [
+      0,
+      20
+    ],
+    "rotated_table/recall": [
+      9,
+      9
+    ],
+    "rotated_table/direction": [
+      9,
+      9
+    ],
+    "numeric_exact": [
+      7,
+      7
+    ],
+    "rotated_table/numeric_exact": [
+      6,
+      6
+    ],
+    "sign": [
+      7,
+      7
+    ],
+    "decimal": [
+      7,
+      7
+    ],
+    "upright_table/recall": [
+      4,
+      4
+    ],
+    "upright_table/direction": [
+      4,
+      4
+    ],
+    "upright_table/numeric_exact": [
+      1,
+      1
+    ],
+    "paragraph/recall": [
+      3,
+      3
+    ],
+    "paragraph/direction": [
+      3,
+      3
+    ],
+    "footnote/recall": [
+      1,
+      1
+    ],
+    "footnote/direction": [
+      1,
+      1
+    ],
+    "precision": [
+      20,
+      20
+    ],
+    "duplicates": [
+      15,
+      35
+    ]
+  },
+  "elapsed_seconds": 4.778641416982282,
+  "load_seconds": 2.4693219999899156,
+  "peak_process_rss_bytes": 975110144,
+  "ambiguous_or_disputed": 0,
+  "extras": 0,
+  "false_full": 0,
+  "annotation_method": "Scene transcripts and direction, independently obtained PDFium ink boxes",
+  "source_sha256": "90f933e710fc0f9a355de6be0e2f7255dee9790b6046eb60e58e52b28250dac2"
+}

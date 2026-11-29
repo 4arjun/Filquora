@@ -243,7 +243,7 @@
       "observed": {},
       "visible_exact_in_readings": false,
       "disputed": false,
-      "missing_detection": true
+      "missing_detection": false
     },
     {
       "id": "blank-zero",
@@ -285,6 +285,7 @@
   "corrupt_raster": "pass",
   "changed_weights": "pass",
   "partial_resume_detected": 2,
+  "canonical_direction_rotation": "pass",
   "landmark_error_pixels": [
     0.2172958233505372,
     0.21729582335052508,

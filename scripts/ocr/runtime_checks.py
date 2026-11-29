@@ -9,7 +9,7 @@ from uuid import UUID
 import numpy as np
 from filquora_contracts.ingestion import Task
 from filquora_contracts.visual import NativeLine, VisualRequest
-from filquora_geometry.space import IDENTITY, corners, project
+from filquora_geometry.space import IDENTITY, corners, project, rotate
 from filquora_visual_ocr.engines import Paddle, Tesseract, encode, sha
 from filquora_visual_ocr.pipeline import patch, run, turn
 from filquora_visual_ocr.policy import iou
@@ -134,6 +134,14 @@ def main() -> None:
         x, y = project(matrix, project(warp, pos))
         distances.append(float(np.hypot(xx.mean() + 0.5 - x, yy.mean() + 0.5 - y)))
     assert max(distances) <= 1, distances
+    base_request = req.model_copy(update={"mode": "paddle", "native": []})
+    base, _ = run(base_request, data, paddle, paddle)
+    rotated_request = base_request.model_copy(update={"canonical_to_pixel": rotate(90)})
+    rotated, _ = run(rotated_request, data, paddle, paddle)
+    assert base.lines and len(base.lines) == len(rotated.lines)
+    for first, second in zip(base.lines, rotated.lines, strict=True):
+        for a, b in zip(first.readings, second.readings, strict=True):
+            assert abs((b.direction - a.direction + 90 + 180) % 360 - 180) < 1e-6
     Path("benchmarks/reports/ocr-regressions.json").write_text(
         json.dumps(
             {
@@ -142,6 +150,7 @@ def main() -> None:
                 "corrupt_raster": "pass",
                 "changed_weights": "pass",
                 "partial_resume_detected": len(seen),
+                "canonical_direction_rotation": "pass",
                 "landmark_error_pixels": distances,
             },
             indent=2,

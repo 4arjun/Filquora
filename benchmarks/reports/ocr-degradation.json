@@ -1,0 +1,88 @@
+{
+  "population": "synthetic development probes",
+  "reference": [
+    "Revenue 12,345.60",
+    "Expenses (4,583.25)"
+  ],
+  "cases": [
+    {
+      "case": "blur",
+      "source_sha256": "162d258b135b0707ae5d6db92dae3a7c5d58fbbacb6ef644f6313e74eb7628fe",
+      "reference_lines": 2,
+      "exact_lines": 2,
+      "observed_lines": 2,
+      "issues": [],
+      "coverage": "UNVERIFIED",
+      "seconds": 0.40843654196942225,
+      "peak_rss_bytes": 689160192
+    },
+    {
+      "case": "noise",
+      "source_sha256": "9cc6382da7b5548d7affc4fc12d3e5cb4b5ce5a7e34f60ecf93a13a1301f0ed3",
+      "reference_lines": 2,
+      "exact_lines": 2,
+      "observed_lines": 2,
+      "issues": [],
+      "coverage": "UNVERIFIED",
+      "seconds": 0.4267548330244608,
+      "peak_rss_bytes": 689356800
+    },
+    {
+      "case": "low-resolution",
+      "source_sha256": "e76ca3f9e3a3c4803ddc71adf220eafea2bbf1ea2771ee0614dbf54241b453d2",
+      "reference_lines": 2,
+      "exact_lines": 2,
+      "observed_lines": 2,
+      "issues": [],
+      "coverage": "UNVERIFIED",
+      "seconds": 0.3669772500288673,
+      "peak_rss_bytes": 691126272
+    },
+    {
+      "case": "low-contrast",
+      "source_sha256": "c64d5c880ea479eb3e66041c62b24add188d38b99da9992944d0e7bb3c2eac48",
+      "reference_lines": 2,
+      "exact_lines": 2,
+      "observed_lines": 2,
+      "issues": [],
+      "coverage": "UNVERIFIED",
+      "seconds": 0.36593966698274016,
+      "peak_rss_bytes": 691191808
+    },
+    {
+      "case": "grid-crossing",
+      "source_sha256": "92a7500dbb14d5a3d6ec910191e718b41d54a8c0774e6d6ca9f284b873703844",
+      "reference_lines": 2,
+      "exact_lines": 2,
+      "observed_lines": 2,
+      "issues": [
+        "UNEXPLAINED_INK"
+      ],
+      "coverage": "PARTIAL",
+      "seconds": 0.3651365829864517,
+      "peak_rss_bytes": 691224576
+    },
+    {
+      "case": "rotated-blurred-borderless",
+      "source_sha256": "eaf801ba78e19a3073a9124012866befcfa4b0f501221163479d5e251336afbe",
+      "reference_lines": 2,
+      "exact_lines": 2,
+      "observed_lines": 2,
+      "issues": [],
+      "coverage": "UNVERIFIED",
+      "seconds": 0.430927416018676,
+      "peak_rss_bytes": 691339264
+    },
+    {
+      "case": "partial-scan-loss",
+      "source_sha256": "e53861380c91b3dc0c9d3c2d517171344d073b73dbb0dd7d3dfd4713e114a8d2",
+      "reference_lines": 2,
+      "exact_lines": 1,
+      "observed_lines": 2,
+      "issues": [],
+      "coverage": "UNVERIFIED",
+      "seconds": 0.3640245000133291,
+      "peak_rss_bytes": 691437568
+    }
+  ]
+}
