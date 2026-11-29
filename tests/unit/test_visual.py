@@ -196,3 +196,25 @@ def test_adjacent_labels_in_different_rows_remain_separate() -> None:
     right = line("a", "Expenses")
     right.polygon = corners((12, 10, 22, 20))
     assert len(label_lines(group([left, right]))) == 2
+
+
+def test_incomplete_font_audit_preserves_page_analysis(monkeypatch: pytest.MonkeyPatch) -> None:
+    import hashlib
+    from pathlib import Path
+
+    from filquora_pdf_core import structural
+    from filquora_visual_ocr.policy import routes
+
+    def exhausted(resources: object) -> dict[str, set[str]]:
+        raise ValueError("font resource budget")
+
+    monkeypatch.setattr(structural, "numeric_collisions", exhausted)
+    path = Path("tests/synthetic/baseline.pdf")
+    data = path.read_bytes()
+    task = request().task.model_copy(
+        update={"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+    )
+    page, png = structural.analyze(path, task, 0)
+    assert page.glyphs and png.startswith(b"\x89PNG")
+    assert "FONT_AUDIT_INCOMPLETE" in page.issues
+    assert not routes(page)

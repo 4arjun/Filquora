@@ -32,6 +32,7 @@ from filquora_geometry.space import (
 )
 from PIL import Image, ImageStat
 from pypdf import PdfReader
+from pypdf.errors import PdfReadError
 from pypdf.generic import DictionaryObject
 from pypdfium2.version import PDFIUM_INFO
 
@@ -62,9 +63,13 @@ def analyze(
         rotation = int(p.rotation) % 360
         annotated = bool(p.get("/Annots"))
         layers = "/OCProperties" in reader.root_object
-        font_collisions = (
-            numeric_collisions(cast(DictionaryObject, p["/Resources"])) if "/Resources" in p else {}
-        )
+        font_audit_complete = True
+        font_collisions: dict[str, set[str]] = {}
+        try:
+            if "/Resources" in p:
+                font_collisions = numeric_collisions(cast(DictionaryObject, p["/Resources"]))
+        except (ValueError, TypeError, KeyError, AttributeError, PdfReadError):
+            font_audit_complete = False
     transform = pdf_to_canonical(media, unit)
     with (
         path.open("rb") as src,
@@ -98,7 +103,7 @@ def analyze(
         regions = []
         handles = {}
         hidden = set()
-        issues: set[str] = set()
+        issues: set[str] = set() if font_audit_complete else {"FONT_AUDIT_INCOMPLETE"}
         ancestors: list[tuple[int, Matrix | None]] = []
         kinds = {
             raw.FPDF_PAGEOBJ_IMAGE: "IMAGE",
