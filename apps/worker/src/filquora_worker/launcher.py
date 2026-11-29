@@ -11,10 +11,10 @@ from uuid import uuid4
 from filquora_contracts.ingestion import Task
 
 
-def command(image: str, name: str) -> list[str]:
+def command(image: str, name: str, *, visual: bool = False) -> list[str]:
     if not re.fullmatch(r"sha256:[a-f0-9]{64}", image):
         raise ValueError("fixed local sandbox image ID required")
-    return [
+    args = [
         "docker",
         "run",
         "--pull=never",
@@ -27,14 +27,14 @@ def command(image: str, name: str) -> list[str]:
         "--user=65534:65534",
         "--cap-drop=ALL",
         "--security-opt=no-new-privileges",
-        "--pids-limit=24",
-        "--memory=768m",
-        "--memory-swap=768m",
+        "--pids-limit=64" if visual else "--pids-limit=24",
+        "--memory=1536m" if visual else "--memory=768m",
+        "--memory-swap=1536m" if visual else "--memory-swap=768m",
         "--cpus=1",
         "--ulimit",
         "core=0:0",
         "--ulimit",
-        "cpu=80:85",
+        "cpu=165:175" if visual else "cpu=80:85",
         "--ulimit",
         "nofile=64:64",
         "--tmpfs",
@@ -48,6 +48,10 @@ def command(image: str, name: str) -> list[str]:
         "filquora_pdf_core.sandbox_entry",
     ]
 
+    if visual:
+        args = args[: args.index("--entrypoint")] + [image]
+    return args
+
 
 async def serve(path: Path, image: str) -> None:
     slots = asyncio.Semaphore(2)
@@ -56,7 +60,7 @@ async def serve(path: Path, image: str) -> None:
         proc = None
         name = "fq-inspect-" + uuid4().hex
         try:
-            async with asyncio.timeout(100):
+            async with asyncio.timeout(185) as deadline:
                 if slots.locked():
                     return
                 async with slots:
@@ -65,9 +69,28 @@ async def serve(path: Path, image: str) -> None:
                         return
                     message = json.loads(header)
                     probe = message == {"probe": True}
-                    task = None if probe else Task.model_validate(message["task"])
+                    visual = message.get("op") == "visual.v1"
+                    selected = os.getenv("FQ_OCR_IMAGE", "") if visual else image
+                    if not visual:
+                        deadline.reschedule(asyncio.get_running_loop().time() + 100)
+                    task = None if probe or visual else Task.model_validate(message["task"])
+                    remaining = 0
+                    if visual:
+                        if set(message) != {"op", "request_bytes", "raster_bytes"}:
+                            return
+                        n, size = message["request_bytes"], message["raster_bytes"]
+                        if (
+                            type(n) is not int
+                            or type(size) is not int
+                            or not 0 < n <= 1 << 20
+                            or not 0 < size <= 16 << 20
+                        ):
+                            return
+                        remaining = n + size
+                    elif task:
+                        remaining = task.size
                     proc = await asyncio.create_subprocess_exec(
-                        *command(image, name),
+                        *command(selected, name, visual=visual),
                         stdin=asyncio.subprocess.PIPE,
                         stdout=asyncio.subprocess.PIPE,
                         stderr=asyncio.subprocess.DEVNULL,
@@ -79,9 +102,7 @@ async def serve(path: Path, image: str) -> None:
                         writer.write(b"READY\n")
                         await writer.drain()
                         return
-                    assert task
                     proc.stdin.write(header)
-                    remaining = task.size
                     while remaining:
                         block = await reader.read(min(remaining, 131072))
                         if not block:
@@ -90,8 +111,8 @@ async def serve(path: Path, image: str) -> None:
                         await proc.stdin.drain()
                         remaining -= len(block)
                     proc.stdin.close()
-                    if "structural_page" in message:
-                        for maximum in (8 << 20, 16 << 20):
+                    if visual or "structural_page" in message:
+                        for maximum in (4096, 32 << 20) if visual else (8 << 20, 16 << 20):
                             size_header = await proc.stdout.readline()
                             if not size_header:
                                 break
@@ -121,7 +142,7 @@ async def serve(path: Path, image: str) -> None:
                         await writer.drain()
                     rc = await proc.wait()
                     end = {
-                        0: b"END " + image.encode(),
+                        0: b"END " + selected.encode(),
                         142: b"SANDBOX_TIMEOUT",
                         152: b"CPU_LIMIT",
                         137: b"SANDBOX_KILLED",

@@ -24,8 +24,8 @@ strict = true
 files = ["packages", "apps", "scripts", "tests"]
 explicit_package_bases = true
 plugins = ["pydantic.mypy"]
-mypy_path = ["packages/ingestion/src", "packages/contracts/src", "packages/geometry/src", "packages/financial_types/src", "packages/pdf_core/src", "packages/evaluation/src", "apps/worker/src", "apps/api/src"]
+mypy_path = ["packages/visual_ocr/src", "packages/ingestion/src", "packages/contracts/src", "packages/geometry/src", "packages/financial_types/src", "packages/pdf_core/src", "packages/evaluation/src", "apps/worker/src", "apps/api/src"]
 
 [[tool.mypy.overrides]]
-module = ["boto3.*","botocore.*","reportlab.*", "pypdfium2.*"]
+module = ["boto3.*","botocore.*","paddleocr.*","cv2.*","numpy.*","reportlab.*", "pypdfium2.*"]
 ignore_missing_imports = true

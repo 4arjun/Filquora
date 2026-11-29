@@ -1,0 +1,9 @@
+{
+  "version": "pilot.v1",
+  "datasets": {"development_seed": 4001, "holdout_seed": 4903, "minimum_clean_numeric_tokens": 100},
+  "component_types": ["paragraph", "rotated_table", "independent_headers", "upright_table", "footnote"],
+  "gates": {"component_line_recall_min": 0.95, "line_polygon_iou_min": 0.5, "each_table_numeric_exact_min": 0.95, "component_direction_accuracy_min": 0.95, "flagship_header_direction_accuracy_min": 1.0, "landmark_error_pixels_max": 1.0, "clean_numeric_exact_min": 0.95, "sign_accuracy_min": 0.95, "decimal_accuracy_min": 0.95, "clean_cer_max": 0.05, "routing_recall_min": 0.95, "clean_routing_fpr_max": 0.05, "false_full_coverage_max": 0, "broad_only_document_escalations_max": 0},
+  "configurations": ["native", "paddle", "preprocessing", "local_orientation", "independent_fallback"],
+  "scoring": "One-to-one same-page polygon matching with IoU >= 0.5. Count unmatched references as misses and unmatched observations as extras. Compare exact raw numeric strings, including signs, separators and currency. Score only explicitly annotated fields. Report missing or inapplicable metrics with denominators.",
+  "release": "All required gates must be measured and pass before automatic rollout. Keep independent real-report measurements separate."
+}

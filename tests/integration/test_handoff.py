@@ -55,9 +55,10 @@ def test_module_boundaries() -> None:
         "financial_types": set(),
         "geometry": set(),
         "contracts": {"geometry", "financial_types"},
+        "visual_ocr": {"contracts", "geometry"},
         "pdf_core": {"contracts", "geometry", "financial_types"},
         "evaluation": {"financial_types"},
-        "ingestion": {"contracts"},
+        "ingestion": {"contracts","visual_ocr"},
         "api": {"contracts", "ingestion"},
         "worker": {
             "ingestion",

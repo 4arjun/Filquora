@@ -32,6 +32,18 @@ jobs:
       - run: uv run --locked python -c 'import ssl, pypdf, pypdfium2, psycopg, cryptography, fastapi; print(ssl.OPENSSL_VERSION)'
       - run: uv build --all-packages
       - run: sh scripts/verify/gates.sh
+      - run: |
+          uv venv --python "$UV_PYTHON" .local/ocr-env
+          uv pip sync --python .local/ocr-env/bin/python --require-hashes infra/ocr/macos.lock
+          python3 scripts/ocr/provision.py .local/ocr-models
+          uv run --offline python scripts/ocr/fixtures.py .local/ocr-pilot
+          sh scripts/ocr/local.sh scripts/ocr/local_run.py .local/ocr-pilot/financial-4903.pdf .local/ocr-pilot/local_orientation
+          uv run --offline python scripts/ocr/score.py .local/ocr-pilot/financial-4903.truth.json .local/ocr-pilot/local_orientation benchmarks/reports/ocr-local_orientation.json
+          uv run --offline python scripts/ocr/routing.py
+          sh scripts/ocr/local.sh scripts/ocr/local_run.py tests/synthetic/rotated.pdf .local/ocr-pilot/part1-flagship --dpi 144
+          uv run --offline python -m scripts.ocr.flagship
+          sh scripts/ocr/local.sh scripts/ocr/omissions.py
+          uv run --offline python scripts/ocr/acceptance.py
 
   ingestion:
     runs-on: ubuntu-24.04
@@ -43,6 +55,19 @@ jobs:
       - run: sh scripts/ingestion/dev.sh exec -T launcher python infra/service_tests/confinement.py
       - run: python3 -m scripts.ingestion.structural_checks
       - run: python3 -m scripts.ingestion.reliability
+      - run: python3 -m scripts.ocr.queue_checks
       - run: python3 -m scripts.ingestion.limits
       - run: sh scripts/ingestion/dev.sh down
         if: always()
+
+  visual-ocr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 scripts/ocr/provision.py .local/ocr-models
+      - run: docker build --platform linux/amd64 --build-context ocrmodels=.local/ocr-models -f infra/docker/Ocr.Dockerfile -t filquora-ocr:part4 .
+      - run: docker build -f infra/docker/Dockerfile -t filquora-service:dev .
+      - run: docker build -f infra/docker/Launcher.Dockerfile -t filquora-launcher:dev .
+      - run: |
+          docker run --rm --network none --user 0 --entrypoint sh             -v /var/run/docker.sock:/var/run/docker.sock             filquora-launcher:dev -c 'python scripts/ocr/sandbox_check.py && python scripts/ocr/confinement.py && python scripts/ocr/failure_checks.py'

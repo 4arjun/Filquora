@@ -9,6 +9,7 @@ x-runtime: &runtime
   mem_limit: 512m
   tmpfs: ["/tmp:size=320m,mode=1777,noexec,nosuid,nodev"]
 x-env: &env
+  FQ_OCR_IMAGE: ${FQ_OCR_IMAGE:-}
   FILQUORA_DATABASE_URL: postgresql+psycopg://fq_runtime_login:${FQ_RUNTIME_DB_SECRET}@db/filquora
   FQ_S3_ENDPOINT: http://store:9000
   FQ_STAGING_BUCKET: fq-stage
@@ -65,6 +66,7 @@ services:
     read_only: true
     environment:
       FQ_ENV: development
+      FQ_OCR_IMAGE: ${FQ_OCR_IMAGE:-}
       FQ_SANDBOX_IMAGE: ${FQ_SANDBOX_IMAGE}
       FQ_LAUNCHER_SOCKET: /launcher/inspection.sock
     volumes: [launcher:/launcher, "/var/run/docker.sock:/var/run/docker.sock"]

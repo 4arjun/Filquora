@@ -89,7 +89,7 @@ def control(db: DB, t: UUID, j: UUID, action: str) -> dict[str, str]:
         row = run(c, "SELECT * FROM fq.jobs WHERE id=:i FOR UPDATE", i=j).mappings().first()
         if not row:
             raise Failure("NOT_FOUND", 404)
-        if row["kind"] != "INSPECT" and not row["kind"].startswith("STRUCTURAL/"):
+        if row["kind"] != "INSPECT" and not row["kind"].startswith(("STRUCTURAL/","OCR/")):
             raise Failure("INVALID_STATE")
         if row["kind"].startswith("STRUCTURAL/") and row["secret"] and action == "cancel":
             raise Failure("INVALID_STATE")

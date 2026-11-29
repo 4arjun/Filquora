@@ -1,0 +1,102 @@
+{
+  "jubilant": [
+    {
+      "page": 0,
+      "source_sha256": "a7903e5f0047c85993a3ef2e3c08de595ce36351cda3b9d45a3424efe3c5c05f",
+      "dpi": 72,
+      "observed_line_groups": 529,
+      "ambiguous_or_disputed_groups": 53,
+      "groups_with_digits": 426,
+      "elapsed_seconds": 108.68954416707857,
+      "peak_rss_bytes": 907427840,
+      "reviewed_items": [],
+      "page_coverage": "UNVERIFIED",
+      "issues": [
+        "AMBIGUOUS_DIRECTION",
+        "UNEXPLAINED_INK"
+      ]
+    },
+    {
+      "page": 1,
+      "source_sha256": "a7903e5f0047c85993a3ef2e3c08de595ce36351cda3b9d45a3424efe3c5c05f",
+      "dpi": 72,
+      "observed_line_groups": 333,
+      "ambiguous_or_disputed_groups": 28,
+      "groups_with_digits": 170,
+      "elapsed_seconds": 114.9184407510329,
+      "peak_rss_bytes": 907427840,
+      "reviewed_items": [],
+      "page_coverage": "UNVERIFIED",
+      "issues": [
+        "AMBIGUOUS_DIRECTION",
+        "UNEXPLAINED_INK"
+      ]
+    },
+    {
+      "page": 2,
+      "source_sha256": "a7903e5f0047c85993a3ef2e3c08de595ce36351cda3b9d45a3424efe3c5c05f",
+      "dpi": 72,
+      "observed_line_groups": 275,
+      "ambiguous_or_disputed_groups": 18,
+      "groups_with_digits": 146,
+      "elapsed_seconds": 121.17315033392515,
+      "peak_rss_bytes": 907427840,
+      "reviewed_items": [],
+      "page_coverage": "UNVERIFIED",
+      "issues": [
+        "AMBIGUOUS_DIRECTION",
+        "UNEXPLAINED_INK"
+      ]
+    },
+    {
+      "page": 3,
+      "source_sha256": "a7903e5f0047c85993a3ef2e3c08de595ce36351cda3b9d45a3424efe3c5c05f",
+      "dpi": 72,
+      "observed_line_groups": 321,
+      "ambiguous_or_disputed_groups": 22,
+      "groups_with_digits": 113,
+      "elapsed_seconds": 62.84984275104944,
+      "peak_rss_bytes": 907427840,
+      "reviewed_items": [],
+      "page_coverage": "UNVERIFIED",
+      "issues": [
+        "AMBIGUOUS_DIRECTION",
+        "UNEXPLAINED_INK"
+      ]
+    }
+  ],
+  "tata": [
+    {
+      "page": 10,
+      "source_sha256": "c9c714e1a2ecbdc7d13bb4fc0a71b419b3351babdab46bf654d69981593cfae2",
+      "dpi": 144,
+      "observed_line_groups": 78,
+      "ambiguous_or_disputed_groups": 2,
+      "groups_with_digits": 48,
+      "elapsed_seconds": 18.739747166982852,
+      "peak_rss_bytes": 656080896,
+      "reviewed_items": [
+        {
+          "reference": "Corporate Actions (2)",
+          "exact_one_spatial_match": true,
+          "observed_groups_in_window": 1
+        },
+        {
+          "reference": "99",
+          "exact_one_spatial_match": false,
+          "observed_groups_in_window": 1
+        },
+        {
+          "reference": "68",
+          "exact_one_spatial_match": false,
+          "observed_groups_in_window": 1
+        }
+      ],
+      "page_coverage": "UNVERIFIED",
+      "issues": [
+        "AMBIGUOUS_DIRECTION",
+        "UNEXPLAINED_INK"
+      ]
+    }
+  ]
+}

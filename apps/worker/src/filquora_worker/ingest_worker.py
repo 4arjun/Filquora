@@ -233,6 +233,10 @@ def process(db: DB, store: Storage, j: Lease) -> None:
                 run(c, "UPDATE fq.versions SET status='RUNNING' WHERE id=:v", v=u["version"])
         if row["kind"] == "VERIFY":
             verify(db, store, j, u)
+        elif row["kind"].startswith("OCR/"):
+            from .visual import process_visual
+
+            process_visual(db, j, u)
         elif row["kind"].startswith("STRUCTURAL/"):
             process_page(db, store, j, u, row)
         else:

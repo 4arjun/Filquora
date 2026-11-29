@@ -1,0 +1,236 @@
+{
+  "synthetic_pilot_accepted": true,
+  "checks": {
+    "paragraph_recall": {
+      "count": 2,
+      "denominator": 2,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "paragraph_direction": {
+      "count": 2,
+      "denominator": 2,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "rotated_table_recall": {
+      "count": 54,
+      "denominator": 54,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "rotated_table_direction": {
+      "count": 52,
+      "denominator": 54,
+      "value": 0.9629629629629629,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "independent_headers_recall": {
+      "count": 6,
+      "denominator": 6,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "independent_headers_direction": {
+      "count": 6,
+      "denominator": 6,
+      "value": 1.0,
+      "threshold": 1.0,
+      "passed": true
+    },
+    "upright_table_recall": {
+      "count": 60,
+      "denominator": 60,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "upright_table_direction": {
+      "count": 60,
+      "denominator": 60,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "footnote_recall": {
+      "count": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "footnote_direction": {
+      "count": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "rotated_table_numbers": {
+      "count": 52,
+      "denominator": 54,
+      "value": 0.9629629629629629,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "upright_table_numbers": {
+      "count": 54,
+      "denominator": 54,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "numeric_exact": {
+      "count": 106,
+      "denominator": 108,
+      "value": 0.9814814814814815,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "sign": {
+      "count": 106,
+      "denominator": 108,
+      "value": 0.9814814814814815,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "decimal": {
+      "count": 106,
+      "denominator": 108,
+      "value": 0.9814814814814815,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "cer": {
+      "count": 16,
+      "denominator": 1181,
+      "value": 0.013547840812870448,
+      "threshold": 0.05,
+      "passed": true
+    },
+    "routing_recall": {
+      "count": 5,
+      "denominator": 5,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "routing_false_positive": {
+      "count": 0,
+      "denominator": 3,
+      "value": 0.0,
+      "threshold": 0.05,
+      "passed": true
+    },
+    "landmark_error": {
+      "value": 0.2172958233505372,
+      "threshold": 1.0,
+      "passed": true
+    },
+    "original_independent_headers/recall": {
+      "count": 3,
+      "denominator": 3,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_independent_headers/direction": {
+      "count": 3,
+      "denominator": 3,
+      "value": 1.0,
+      "threshold": 1.0,
+      "passed": true
+    },
+    "original_rotated_table/recall": {
+      "count": 9,
+      "denominator": 9,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_rotated_table/direction": {
+      "count": 9,
+      "denominator": 9,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_rotated_table/numeric_exact": {
+      "count": 6,
+      "denominator": 6,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_upright_table/recall": {
+      "count": 4,
+      "denominator": 4,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_upright_table/direction": {
+      "count": 4,
+      "denominator": 4,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_upright_table/numeric_exact": {
+      "count": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_paragraph/recall": {
+      "count": 3,
+      "denominator": 3,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_paragraph/direction": {
+      "count": 3,
+      "denominator": 3,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_footnote/recall": {
+      "count": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "original_footnote/direction": {
+      "count": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "minimum_numeric_population": {
+      "count": 108,
+      "required": 100,
+      "passed": true
+    },
+    "omission_control": {
+      "passed": true,
+      "controlled_detector_omissions": 1,
+      "false_full_claims": 0,
+      "scope": "One injected detector omission plus the typed absence of a fully-covered output state"
+    },
+    "partial_omission_controls": {
+      "passed": true,
+      "controlled_detector_omissions": 4,
+      "scope": "Real recognition with injected empty, missing-row, missing-column and overbroad detections; no full-coverage claims"
+    }
+  }
+}

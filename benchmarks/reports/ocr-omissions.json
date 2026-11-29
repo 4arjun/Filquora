@@ -1,0 +1,74 @@
+{
+  "population": "synthetic development controls; injected detections with real Paddle recognition",
+  "source_sha256": "4123362e4a3866b1c2375aac0a9f8e26e45ff4b46baa5681a1d7f22825853b0f",
+  "cases": [
+    {
+      "case": "real-detector-control",
+      "injected_detection": false,
+      "expected_cells": 4,
+      "exact_spatial_matches": 4,
+      "missing_or_inexact_cells": 0,
+      "coverage": "UNVERIFIED",
+      "issues": [],
+      "unexplained_ink_components": 0,
+      "seconds": 0.3937029169755988,
+      "peak_rss_bytes": 625917952
+    },
+    {
+      "case": "empty-detector",
+      "injected_detection": true,
+      "expected_cells": 4,
+      "exact_spatial_matches": 0,
+      "missing_or_inexact_cells": 4,
+      "coverage": "PARTIAL",
+      "issues": [
+        "UNEXPLAINED_INK"
+      ],
+      "unexplained_ink_components": 25,
+      "seconds": 0.00219783402280882,
+      "peak_rss_bytes": 625917952
+    },
+    {
+      "case": "missing-numeric-column",
+      "injected_detection": true,
+      "expected_cells": 4,
+      "exact_spatial_matches": 2,
+      "missing_or_inexact_cells": 2,
+      "coverage": "PARTIAL",
+      "issues": [
+        "UNEXPLAINED_INK"
+      ],
+      "unexplained_ink_components": 10,
+      "seconds": 0.10876745800487697,
+      "peak_rss_bytes": 625917952
+    },
+    {
+      "case": "missing-second-row",
+      "injected_detection": true,
+      "expected_cells": 4,
+      "exact_spatial_matches": 2,
+      "missing_or_inexact_cells": 2,
+      "coverage": "PARTIAL",
+      "issues": [
+        "UNEXPLAINED_INK"
+      ],
+      "unexplained_ink_components": 13,
+      "seconds": 0.1118550410028547,
+      "peak_rss_bytes": 625917952
+    },
+    {
+      "case": "overbroad-single-line",
+      "injected_detection": true,
+      "expected_cells": 4,
+      "exact_spatial_matches": 0,
+      "missing_or_inexact_cells": 4,
+      "coverage": "UNVERIFIED",
+      "issues": [],
+      "unexplained_ink_components": 0,
+      "seconds": 0.06137929100077599,
+      "peak_rss_bytes": 625917952
+    }
+  ],
+  "sampling_conflict_control": "pass; injected recognition, original and resized disagreement retained",
+  "limitation": "Residual ink cannot prove completeness inside an overbroad detection polygon."
+}
