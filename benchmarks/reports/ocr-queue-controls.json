@@ -1,0 +1,5 @@
+{
+  "cross_tenant_cancel": "denied",
+  "cancelled_publication_fence": "rejected",
+  "retry_exhaustion": "rejected"
+}
