@@ -2,9 +2,9 @@
   "dataset": "synthetic",
   "unit": "physical page 0 per fixture",
   "counts": {
-    "tp": 4,
+    "tp": 5,
     "fp": 0,
-    "fn": 1,
+    "fn": 0,
     "tn": 3
   },
   "samples": [
@@ -121,7 +121,53 @@
       "name": "broken-unicode",
       "sha256": "9a37a20befdb4e24fedccfd897386448ed117101c802f30a37e7df70602f1ac6",
       "expected": true,
-      "regions": []
+      "regions": [
+        [
+          "NATIVE_RISK",
+          [
+            91,
+            194,
+            345,
+            209
+          ]
+        ],
+        [
+          "NATIVE_RISK",
+          [
+            483,
+            1024,
+            527,
+            1039
+          ]
+        ],
+        [
+          "NATIVE_RISK",
+          [
+            542,
+            560,
+            560,
+            626
+          ]
+        ],
+        [
+          "NATIVE_RISK",
+          [
+            484,
+            563,
+            499,
+            626
+          ]
+        ],
+        [
+          "NATIVE_RISK",
+          [
+            405,
+            564,
+            449,
+            579
+          ]
+        ]
+      ]
     }
   ]
 }

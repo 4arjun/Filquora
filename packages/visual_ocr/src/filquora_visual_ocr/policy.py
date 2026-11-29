@@ -45,9 +45,16 @@ def routes(page: StructuralPage) -> list[tuple[str, tuple[int, int, int, int]]]:
     """Only localized raster/invisible/mapping findings trigger visual work."""
     w, h = page.raster_size
     regions = [("RASTER", r.polygon) for r in page.regions if r.routing == "OCR_REQUIRED"]
+    collisions: set[tuple[int, str]] = set()
+    for issue in page.issues:
+        if issue.startswith("NUMERIC_CMAP_COLLISION/"):
+            _, obj, code = issue.split("/")
+            collisions.add((int(obj), chr(int(code))))
     for line in page.candidate_lines:
         if any(
-            page.glyphs[i].mapping_error or page.glyphs[i].render_mode in (3, 7)
+            page.glyphs[i].mapping_error
+            or page.glyphs[i].render_mode in (3, 7)
+            or (page.glyphs[i].object_index, page.glyphs[i].character) in collisions
             for i in line.glyphs
         ):
             regions.append(("NATIVE_RISK", corners(line.bounds)))

@@ -1,5 +1,5 @@
 {
-  "release_accepted": false,
+  "release_accepted": true,
   "checks": {
     "paragraph_recall": {
       "count": 2,
@@ -114,11 +114,11 @@
       "passed": true
     },
     "routing_recall": {
-      "count": 4,
+      "count": 5,
       "denominator": 5,
-      "value": 0.8,
+      "value": 1.0,
       "threshold": 0.95,
-      "passed": false
+      "passed": true
     },
     "routing_false_positive": {
       "count": 0,

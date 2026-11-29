@@ -32,7 +32,10 @@ from filquora_geometry.space import (
 )
 from PIL import Image, ImageStat
 from pypdf import PdfReader
+from pypdf.generic import DictionaryObject
 from pypdfium2.version import PDFIUM_INFO
+
+from .font_risks import numeric_collisions
 
 
 class StructuralLimit(ValueError):
@@ -59,6 +62,9 @@ def analyze(
         rotation = int(p.rotation) % 360
         annotated = bool(p.get("/Annots"))
         layers = "/OCProperties" in reader.root_object
+        font_collisions = (
+            numeric_collisions(cast(DictionaryObject, p["/Resources"])) if "/Resources" in p else {}
+        )
     transform = pdf_to_canonical(media, unit)
     with (
         path.open("rb") as src,
@@ -114,6 +120,8 @@ def analyze(
                 matrix = (a, c, e, b, d, f, 0, 0, 1)
                 if obj.type == raw.FPDF_PAGEOBJ_TEXT:
                     font = obj.get_font().get_base_name()[:128]
+                    for digit in sorted(font_collisions.get(font, set())):
+                        issues.add(f"NUMERIC_CMAP_COLLISION/{i}/{ord(digit)}")
                 points = (
                     obj.get_quad_points()
                     if obj.type in (raw.FPDF_PAGEOBJ_IMAGE, raw.FPDF_PAGEOBJ_TEXT)

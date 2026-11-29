@@ -129,3 +129,47 @@ def test_crop_fragment_retains_raw_reading_and_full_observation() -> None:
     result = group([fragment, complete])
     assert len(result) == 1 and result[0].text == "3900"
     assert [member.readings[0].text for member in result[0].members] == ["3900", "900"]
+
+
+def test_cmap_routing_is_local_and_never_changes_native_text() -> None:
+    import hashlib
+    from pathlib import Path
+
+    from filquora_pdf_core.structural import analyze
+    from filquora_visual_ocr.policy import routes
+
+    req = request()
+    samples = {}
+    for name in ("rotated", "broken-unicode"):
+        path = Path("tests/synthetic") / (name + ".pdf")
+        data = path.read_bytes()
+        task = req.task.model_copy(
+            update={"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        )
+        page, _ = analyze(path, task, 0)
+        before = [g.model_dump() for g in page.glyphs]
+        decisions = routes(page)
+        assert before == [g.model_dump() for g in page.glyphs]
+        samples[name] = decisions
+        if name == "broken-unicode":
+            assert any(code.startswith("NUMERIC_CMAP_COLLISION/") for code in page.issues)
+            assert decisions
+            w, h = page.raster_size
+            assert all(
+                (right - left) * (bottom - top) < w * h / 4
+                for _, (left, top, right, bottom) in decisions
+            )
+    assert not samples["rotated"]
+
+
+def test_cmap_collision_has_no_assumption_about_the_wrong_digit() -> None:
+    from filquora_pdf_core.font_risks import numeric_collisions
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
+    stream = DecodedStreamObject()
+    stream.set_data(b"2 beginbfchar\n<31> <0038>\n<32> <0038>\nendbfchar")
+    font = DictionaryObject(
+        {NameObject("/BaseFont"): NameObject("/ABCDEF+Example"), NameObject("/ToUnicode"): stream}
+    )
+    resources = DictionaryObject({NameObject("/Font"): DictionaryObject({NameObject("/F"): font})})
+    assert numeric_collisions(resources) == {"Example": {"8"}}

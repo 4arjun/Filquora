@@ -32,6 +32,15 @@ jobs:
       - run: uv run --locked python -c 'import ssl, pypdf, pypdfium2, psycopg, cryptography, fastapi; print(ssl.OPENSSL_VERSION)'
       - run: uv build --all-packages
       - run: sh scripts/verify/gates.sh
+      - run: |
+          uv venv --python "$UV_PYTHON" .local/ocr-env
+          uv pip sync --python .local/ocr-env/bin/python --require-hashes infra/ocr/macos.lock
+          python3 scripts/ocr/provision.py .local/ocr-models
+          uv run --offline python scripts/ocr/fixtures.py .local/ocr-pilot
+          sh scripts/ocr/local.sh scripts/ocr/local_run.py .local/ocr-pilot/financial-4903.pdf .local/ocr-pilot/local_orientation
+          uv run --offline python scripts/ocr/score.py .local/ocr-pilot/financial-4903.truth.json .local/ocr-pilot/local_orientation benchmarks/reports/ocr-local_orientation.json
+          uv run --offline python scripts/ocr/routing.py
+          uv run --offline python scripts/ocr/acceptance.py
 
   ingestion:
     runs-on: ubuntu-24.04
