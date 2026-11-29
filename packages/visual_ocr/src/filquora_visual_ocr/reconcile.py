@@ -31,6 +31,8 @@ def group(lines: list[VisualLine]) -> list[Group]:
                 )
                 if fragment_area > 0 and intersection / fragment_area >= 0.9:
                     g.members.append(line)
+                    if text and g.text and text.strip() not in g.text:
+                        g.text = g.direction = None
                     break
             if all(
                 m.region != line.region and iou(m.polygon, line.polygon) >= 0.65 for m in g.members

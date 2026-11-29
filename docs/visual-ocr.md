@@ -64,7 +64,7 @@ The service operations are POST `/v1/documents/{doc}/versions/{version}/ocr/resu
 
 ## Observed results and outstanding work
 
-The held-out local-orientation configuration matched 108/108 synthetic numeric strings and 123/123 annotated lines. After visible-ink measurement and label-fragment hypotheses, the latest run recovered all 1,181 reference characters and 148 words without edits. Fragment readings remain stored with their complete overlapping observation. This result applies to the synthetic pilot population.
+The held-out local-orientation configuration matched 106/108 synthetic numeric strings and 123/123 annotated lines. After visible-ink measurement and label-fragment hypotheses, the latest run recorded 16 edits over 1,181 reference characters (1.35%). Two numeric readings remain disputed after retaining conflicting clipped fragments. Fragment readings remain stored with their complete overlapping observation. This result applies to the synthetic pilot population.
 
 Routing now detects five of five intended OCR cases with zero false positives across three clean cases. The PDF sandbox checks for multiple source character codes mapping to the same decimal digit. It requests local visual verification on affected lines. Alternate glyphs can legitimately share a character, so this signal is retained as a risk observation. It does not identify the correct reading. This small synthetic population does not establish real-report routing accuracy.
 
@@ -78,7 +78,7 @@ Remaining scope includes broader omission controls, real-report routing calibrat
 
 Part 4 is not ready for release or merge while these acceptance and verification gaps remain.
 
-The local macOS regression run after the routing fix passed 106 tests with one Linux-only skip. The Linux reference container passed 104 tests before the additional crop-fragment test was added. That fragment test also passed locally. Ruff and strict mypy passed. Hosted Linux, macOS, ingestion and OCR verification passed at commit 49853386c7cc892d3a12ef78d66fac3956f9cb8e. Later changes require their own hosted result.
+The local macOS regression run after the routing fix passed 110 tests with one Linux-only skip. The Linux reference container passed 104 tests before the additional crop-fragment test was added. That fragment test also passed locally. Ruff and strict mypy passed. Hosted Linux, macOS, ingestion and OCR verification passed at commit 49853386c7cc892d3a12ef78d66fac3956f9cb8e. Later changes require their own hosted result.
 
 Additional local failure controls verified memory exhaustion (exit 137), container cleanup, successful fresh-attempt startup, cross-tenant cancellation denial, rejection of a cancelled publication lease and retry exhaustion. Run scripts/ocr/failure_checks.py and scripts/ocr/queue_checks.py in the documented environment.
 

@@ -218,3 +218,13 @@ def test_incomplete_font_audit_preserves_page_analysis(monkeypatch: pytest.Monke
     assert page.glyphs and png.startswith(b"\x89PNG")
     assert "FONT_AUDIT_INCOMPLETE" in page.issues
     assert not routes(page)
+
+
+def test_clipped_numeric_conflict_remains_disputed() -> None:
+    complete = line("a", "3900")
+    fragment = line("b", "800")
+    fragment.polygon = corners((3, 0, 10, 10))
+    fragment.clipped = True
+    result = group([complete, fragment])
+    assert len(result) == 1 and result[0].text is None
+    assert [m.readings[0].text for m in result[0].members] == ["3900", "800"]

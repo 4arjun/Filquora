@@ -13,11 +13,11 @@
       2
     ],
     "cer": [
-      0,
+      16,
       1181
     ],
     "wer": [
-      0,
+      2,
       148
     ],
     "missing": [
@@ -37,23 +37,23 @@
       54
     ],
     "rotated_table/direction": [
-      54,
+      52,
       54
     ],
     "numeric_exact": [
-      108,
+      106,
       108
     ],
     "rotated_table/numeric_exact": [
-      54,
+      52,
       54
     ],
     "sign": [
-      108,
+      106,
       108
     ],
     "decimal": [
-      108,
+      106,
       108
     ],
     "upright_table/recall": [
@@ -88,7 +88,7 @@
   "elapsed_seconds": 24.41371941700345,
   "load_seconds": 1.8343483339995146,
   "peak_process_rss_bytes": 877002752,
-  "ambiguous_or_disputed": 0,
+  "ambiguous_or_disputed": 2,
   "extras": 0,
   "false_full": 0
 }
