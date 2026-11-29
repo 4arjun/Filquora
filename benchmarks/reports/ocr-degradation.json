@@ -13,8 +13,10 @@
       "observed_lines": 2,
       "issues": [],
       "coverage": "UNVERIFIED",
-      "seconds": 0.40843654196942225,
-      "peak_rss_bytes": 689160192
+      "seconds": 0.4370744579937309,
+      "peak_rss_bytes": 634224640,
+      "resolution_alternatives": 0,
+      "disputed_lines": 0
     },
     {
       "case": "noise",
@@ -24,8 +26,10 @@
       "observed_lines": 2,
       "issues": [],
       "coverage": "UNVERIFIED",
-      "seconds": 0.4267548330244608,
-      "peak_rss_bytes": 689356800
+      "seconds": 0.42473566700937226,
+      "peak_rss_bytes": 634224640,
+      "resolution_alternatives": 0,
+      "disputed_lines": 0
     },
     {
       "case": "low-resolution",
@@ -35,8 +39,10 @@
       "observed_lines": 2,
       "issues": [],
       "coverage": "UNVERIFIED",
-      "seconds": 0.3669772500288673,
-      "peak_rss_bytes": 691126272
+      "seconds": 0.3646864999900572,
+      "peak_rss_bytes": 634224640,
+      "resolution_alternatives": 0,
+      "disputed_lines": 0
     },
     {
       "case": "low-contrast",
@@ -46,8 +52,10 @@
       "observed_lines": 2,
       "issues": [],
       "coverage": "UNVERIFIED",
-      "seconds": 0.36593966698274016,
-      "peak_rss_bytes": 691191808
+      "seconds": 0.3644304999615997,
+      "peak_rss_bytes": 634224640,
+      "resolution_alternatives": 0,
+      "disputed_lines": 0
     },
     {
       "case": "grid-crossing",
@@ -59,8 +67,10 @@
         "UNEXPLAINED_INK"
       ],
       "coverage": "PARTIAL",
-      "seconds": 0.3651365829864517,
-      "peak_rss_bytes": 691224576
+      "seconds": 0.3646109169931151,
+      "peak_rss_bytes": 634224640,
+      "resolution_alternatives": 0,
+      "disputed_lines": 0
     },
     {
       "case": "rotated-blurred-borderless",
@@ -70,8 +80,10 @@
       "observed_lines": 2,
       "issues": [],
       "coverage": "UNVERIFIED",
-      "seconds": 0.430927416018676,
-      "peak_rss_bytes": 691339264
+      "seconds": 0.42819491698173806,
+      "peak_rss_bytes": 634224640,
+      "resolution_alternatives": 0,
+      "disputed_lines": 0
     },
     {
       "case": "partial-scan-loss",
@@ -81,8 +93,119 @@
       "observed_lines": 2,
       "issues": [],
       "coverage": "UNVERIFIED",
-      "seconds": 0.3640245000133291,
-      "peak_rss_bytes": 691437568
+      "seconds": 0.36484508303692564,
+      "peak_rss_bytes": 634224640,
+      "resolution_alternatives": 0,
+      "disputed_lines": 0
+    },
+    {
+      "case": "jpeg-artifacts",
+      "source_sha256": "a52779009353496d3f194968b07f161e914977ee156776b95fe7d6448240d173",
+      "reference_lines": 2,
+      "exact_lines": 2,
+      "observed_lines": 2,
+      "issues": [],
+      "coverage": "UNVERIFIED",
+      "seconds": 0.37339699995936826,
+      "peak_rss_bytes": 634224640,
+      "resolution_alternatives": 0,
+      "disputed_lines": 0
+    },
+    {
+      "case": "scanning-shadow",
+      "source_sha256": "071be61dd968924468b7314ca7b83364a508f47210edba28fdf018e0b5469592",
+      "reference_lines": 2,
+      "exact_lines": 2,
+      "observed_lines": 2,
+      "issues": [
+        "UNEXPLAINED_INK"
+      ],
+      "coverage": "PARTIAL",
+      "seconds": 0.3706634169793688,
+      "peak_rss_bytes": 634224640,
+      "resolution_alternatives": 0,
+      "disputed_lines": 0
+    },
+    {
+      "case": "reverse-side-ghosting",
+      "source_sha256": "39a72cf7f532b5a9a9160a41f6b998b6d1157671e9cbe7b4b4010301400ba33c",
+      "reference_lines": 2,
+      "exact_lines": 0,
+      "observed_lines": 0,
+      "issues": [
+        "DISPUTED",
+        "UNEXPLAINED_INK"
+      ],
+      "coverage": "PARTIAL",
+      "seconds": 0.9799805419752374,
+      "peak_rss_bytes": 634224640,
+      "resolution_alternatives": 0,
+      "disputed_lines": 2
+    },
+    {
+      "case": "motion-blur",
+      "source_sha256": "8ce894499997f16c10487b9a78a6814d7186c0351405c14d15f0bcae1e9ff4ee",
+      "reference_lines": 2,
+      "exact_lines": 2,
+      "observed_lines": 2,
+      "issues": [],
+      "coverage": "UNVERIFIED",
+      "seconds": 0.3662561250384897,
+      "peak_rss_bytes": 634224640,
+      "resolution_alternatives": 0,
+      "disputed_lines": 0
+    },
+    {
+      "case": "arbitrary-skew",
+      "source_sha256": "c4934736b147e639abe6b523836ad9a53c56dd4050398c5b67289b1b4e69c613",
+      "reference_lines": 2,
+      "exact_lines": 2,
+      "observed_lines": 2,
+      "issues": [],
+      "coverage": "UNVERIFIED",
+      "seconds": 0.388519375002943,
+      "peak_rss_bytes": 634224640,
+      "resolution_alternatives": 0,
+      "disputed_lines": 0
+    },
+    {
+      "case": "upside-down",
+      "source_sha256": "1cf687782a4afd15af877a375f7a1896181517aaabdf85011c73f365b281ec2a",
+      "reference_lines": 2,
+      "exact_lines": 2,
+      "observed_lines": 2,
+      "issues": [],
+      "coverage": "UNVERIFIED",
+      "seconds": 0.3663364590029232,
+      "peak_rss_bytes": 634224640,
+      "resolution_alternatives": 0,
+      "disputed_lines": 0
+    },
+    {
+      "case": "tiny-digits",
+      "source_sha256": "0feac9fe5e705a10d342c8946ef8a02e8b46e57dcc35be6ed4d515f909e810ba",
+      "reference_lines": 2,
+      "exact_lines": 2,
+      "observed_lines": 2,
+      "issues": [],
+      "coverage": "UNVERIFIED",
+      "seconds": 0.5501339999609627,
+      "peak_rss_bytes": 634224640,
+      "resolution_alternatives": 2,
+      "disputed_lines": 0
+    },
+    {
+      "case": "tiny-blurred",
+      "source_sha256": "f9cafab417b11bf74fca4b4d6bc5afb2f354c90217cf65364db64737386cf3ba",
+      "reference_lines": 2,
+      "exact_lines": 2,
+      "observed_lines": 2,
+      "issues": [],
+      "coverage": "UNVERIFIED",
+      "seconds": 0.6157680829637684,
+      "peak_rss_bytes": 634224640,
+      "resolution_alternatives": 2,
+      "disputed_lines": 0
     }
   ]
 }

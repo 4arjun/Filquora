@@ -226,6 +226,11 @@
       "controlled_detector_omissions": 1,
       "false_full_claims": 0,
       "scope": "One injected detector omission plus the typed absence of a fully-covered output state"
+    },
+    "partial_omission_controls": {
+      "passed": true,
+      "controlled_detector_omissions": 4,
+      "scope": "Real recognition with injected empty, missing-row, missing-column and overbroad detections; no full-coverage claims"
     }
   }
 }

@@ -9,7 +9,14 @@
       "test": "scripts/ocr/degradation.py",
       "oracle": "Exact two-line transcript; successful inference retains UNVERIFIED or PARTIAL coverage",
       "report": "benchmarks/reports/ocr-degradation.json",
-      "probe": "low-resolution"
+      "probe": "low-resolution",
+      "detection_signal": "Seeded image transformation selected by the benchmark, not an automatic degradation classifier",
+      "failure_risk": "Missing or changed label, sign, digit or punctuation",
+      "primary_path": "Paddle local detection and orientation hypotheses",
+      "fallback": "Bounded contrast and resolution alternatives; independent Tesseract on uncertain observations",
+      "expected_output": "Versioned raw readings, source and transformed PNGs, canonical polygons and explicit coverage status",
+      "metric": "Exact transcript matches / 2 reference lines; observed lines; disputed lines; elapsed seconds and process peak RSS",
+      "unresolved_state": "PARTIAL or UNVERIFIED; unresolved readings never become facts"
     },
     {
       "id": "visual-002",
@@ -19,23 +26,48 @@
       "test": "scripts/ocr/degradation.py",
       "oracle": "Exact two-line transcript; successful inference retains UNVERIFIED or PARTIAL coverage",
       "report": "benchmarks/reports/ocr-degradation.json",
-      "probe": "blur"
+      "probe": "blur",
+      "detection_signal": "Seeded image transformation selected by the benchmark, not an automatic degradation classifier",
+      "failure_risk": "Missing or changed label, sign, digit or punctuation",
+      "primary_path": "Paddle local detection and orientation hypotheses",
+      "fallback": "Bounded contrast and resolution alternatives; independent Tesseract on uncertain observations",
+      "expected_output": "Versioned raw readings, source and transformed PNGs, canonical polygons and explicit coverage status",
+      "metric": "Exact transcript matches / 2 reference lines; observed lines; disputed lines; elapsed seconds and process peak RSS",
+      "unresolved_state": "PARTIAL or UNVERIFIED; unresolved readings never become facts"
     },
     {
       "id": "visual-003",
       "category": "Scan degradation",
       "description": "Motion blur.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
+      "status": "measured_probe",
+      "test": "scripts/ocr/degradation.py",
+      "oracle": "Exact two-line transcript; all raw readings retained; no claim of complete coverage",
+      "report": "benchmarks/reports/ocr-degradation.json",
+      "probe": "motion-blur",
+      "detection_signal": "Seeded image transformation selected by the benchmark, not an automatic degradation classifier",
+      "failure_risk": "Missing or changed label, sign, digit or punctuation",
+      "primary_path": "Paddle local detection and orientation hypotheses",
+      "fallback": "Bounded contrast and resolution alternatives; independent Tesseract on uncertain observations",
+      "expected_output": "Versioned raw readings, source and transformed PNGs, canonical polygons and explicit coverage status",
+      "metric": "Exact transcript matches / 2 reference lines; observed lines; disputed lines; elapsed seconds and process peak RSS",
+      "unresolved_state": "PARTIAL or UNVERIFIED; unresolved readings never become facts"
     },
     {
       "id": "visual-004",
       "category": "Scan degradation",
       "description": "JPEG artifacts.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
+      "status": "measured_probe",
+      "test": "scripts/ocr/degradation.py",
+      "oracle": "Exact two-line transcript; all raw readings retained; no claim of complete coverage",
+      "report": "benchmarks/reports/ocr-degradation.json",
+      "probe": "jpeg-artifacts",
+      "detection_signal": "Seeded image transformation selected by the benchmark, not an automatic degradation classifier",
+      "failure_risk": "Missing or changed label, sign, digit or punctuation",
+      "primary_path": "Paddle local detection and orientation hypotheses",
+      "fallback": "Bounded contrast and resolution alternatives; independent Tesseract on uncertain observations",
+      "expected_output": "Versioned raw readings, source and transformed PNGs, canonical polygons and explicit coverage status",
+      "metric": "Exact transcript matches / 2 reference lines; observed lines; disputed lines; elapsed seconds and process peak RSS",
+      "unresolved_state": "PARTIAL or UNVERIFIED; unresolved readings never become facts"
     },
     {
       "id": "visual-005",
@@ -43,7 +75,14 @@
       "description": "Heavy noise.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-006",
@@ -53,7 +92,14 @@
       "test": "scripts/ocr/degradation.py",
       "oracle": "Exact two-line transcript; successful inference retains UNVERIFIED or PARTIAL coverage",
       "report": "benchmarks/reports/ocr-degradation.json",
-      "probe": "low-contrast"
+      "probe": "low-contrast",
+      "detection_signal": "Seeded image transformation selected by the benchmark, not an automatic degradation classifier",
+      "failure_risk": "Missing or changed label, sign, digit or punctuation",
+      "primary_path": "Paddle local detection and orientation hypotheses",
+      "fallback": "Bounded contrast and resolution alternatives; independent Tesseract on uncertain observations",
+      "expected_output": "Versioned raw readings, source and transformed PNGs, canonical polygons and explicit coverage status",
+      "metric": "Exact transcript matches / 2 reference lines; observed lines; disputed lines; elapsed seconds and process peak RSS",
+      "unresolved_state": "PARTIAL or UNVERIFIED; unresolved readings never become facts"
     },
     {
       "id": "visual-007",
@@ -61,15 +107,31 @@
       "description": "Uneven illumination.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-008",
       "category": "Scan degradation",
       "description": "Scanning shadows.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
+      "status": "measured_probe",
+      "test": "scripts/ocr/degradation.py",
+      "oracle": "Exact two-line transcript; all raw readings retained; no claim of complete coverage",
+      "report": "benchmarks/reports/ocr-degradation.json",
+      "probe": "scanning-shadow",
+      "detection_signal": "Seeded image transformation selected by the benchmark, not an automatic degradation classifier",
+      "failure_risk": "Missing or changed label, sign, digit or punctuation",
+      "primary_path": "Paddle local detection and orientation hypotheses",
+      "fallback": "Bounded contrast and resolution alternatives; independent Tesseract on uncertain observations",
+      "expected_output": "Versioned raw readings, source and transformed PNGs, canonical polygons and explicit coverage status",
+      "metric": "Exact transcript matches / 2 reference lines; observed lines; disputed lines; elapsed seconds and process peak RSS",
+      "unresolved_state": "PARTIAL or UNVERIFIED; unresolved readings never become facts"
     },
     {
       "id": "visual-009",
@@ -77,7 +139,14 @@
       "description": "Folded pages.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-010",
@@ -85,7 +154,14 @@
       "description": "Curved pages.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-011",
@@ -93,7 +169,14 @@
       "description": "Perspective distortion.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-012",
@@ -101,7 +184,14 @@
       "description": "Moir\u00e9 patterns.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-013",
@@ -109,7 +199,14 @@
       "description": "Halftone images.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-014",
@@ -117,15 +214,31 @@
       "description": "Color bleed.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-015",
       "category": "Scan degradation",
       "description": "Ghosting from reverse-side printing.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
+      "status": "measured_probe",
+      "test": "scripts/ocr/degradation.py",
+      "oracle": "Exact two-line transcript; all raw readings retained; no claim of complete coverage",
+      "report": "benchmarks/reports/ocr-degradation.json",
+      "probe": "reverse-side-ghosting",
+      "detection_signal": "Seeded image transformation selected by the benchmark, not an automatic degradation classifier",
+      "failure_risk": "Missing or changed label, sign, digit or punctuation",
+      "primary_path": "Paddle local detection and orientation hypotheses",
+      "fallback": "Bounded contrast and resolution alternatives; independent Tesseract on uncertain observations",
+      "expected_output": "Versioned raw readings, source and transformed PNGs, canonical polygons and explicit coverage status",
+      "metric": "Exact transcript matches / 2 reference lines; observed lines; disputed lines; elapsed seconds and process peak RSS",
+      "unresolved_state": "PARTIAL or UNVERIFIED; unresolved readings never become facts"
     },
     {
       "id": "visual-016",
@@ -133,7 +246,14 @@
       "description": "Photocopy artifacts.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-017",
@@ -141,7 +261,14 @@
       "description": "Screenshots of financial reports.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-018",
@@ -149,15 +276,31 @@
       "description": "Mixed page and region rotations.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-019",
       "category": "Geometric complexity",
       "description": "Arbitrary-angle skew.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
+      "status": "measured_probe",
+      "test": "scripts/ocr/degradation.py",
+      "oracle": "Exact two-line transcript; all raw readings retained; no claim of complete coverage",
+      "report": "benchmarks/reports/ocr-degradation.json",
+      "probe": "arbitrary-skew",
+      "detection_signal": "Seeded image transformation selected by the benchmark, not an automatic degradation classifier",
+      "failure_risk": "Missing or changed label, sign, digit or punctuation",
+      "primary_path": "Paddle local detection and orientation hypotheses",
+      "fallback": "Bounded contrast and resolution alternatives; independent Tesseract on uncertain observations",
+      "expected_output": "Versioned raw readings, source and transformed PNGs, canonical polygons and explicit coverage status",
+      "metric": "Exact transcript matches / 2 reference lines; observed lines; disputed lines; elapsed seconds and process peak RSS",
+      "unresolved_state": "PARTIAL or UNVERIFIED; unresolved readings never become facts"
     },
     {
       "id": "visual-020",
@@ -165,7 +308,14 @@
       "description": "Curved table rows.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-021",
@@ -173,7 +323,14 @@
       "description": "Partial perspective distortion.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-022",
@@ -181,7 +338,14 @@
       "description": "Text lines with inconsistent baseline.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-023",
@@ -189,7 +353,14 @@
       "description": "Clipped regions.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-024",
@@ -197,7 +368,14 @@
       "description": "Overlapping regions.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-025",
@@ -205,7 +383,14 @@
       "description": "Rotated table nested within a rotated page.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-026",
@@ -213,15 +398,31 @@
       "description": "Mixed horizontal and vertical headers.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-027",
       "category": "Geometric complexity",
       "description": "Upside-down labels.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
+      "status": "measured_probe",
+      "test": "scripts/ocr/degradation.py",
+      "oracle": "Exact two-line transcript; all raw readings retained; no claim of complete coverage",
+      "report": "benchmarks/reports/ocr-degradation.json",
+      "probe": "upside-down",
+      "detection_signal": "Seeded image transformation selected by the benchmark, not an automatic degradation classifier",
+      "failure_risk": "Missing or changed label, sign, digit or punctuation",
+      "primary_path": "Paddle local detection and orientation hypotheses",
+      "fallback": "Bounded contrast and resolution alternatives; independent Tesseract on uncertain observations",
+      "expected_output": "Versioned raw readings, source and transformed PNGs, canonical polygons and explicit coverage status",
+      "metric": "Exact transcript matches / 2 reference lines; observed lines; disputed lines; elapsed seconds and process peak RSS",
+      "unresolved_state": "PARTIAL or UNVERIFIED; unresolved readings never become facts"
     },
     {
       "id": "visual-028",
@@ -229,7 +430,14 @@
       "description": "Landscape tables on portrait pages.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-029",
@@ -237,7 +445,14 @@
       "description": "Watermarks.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-030",
@@ -245,7 +460,14 @@
       "description": "Stamps.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-031",
@@ -253,7 +475,14 @@
       "description": "Signatures.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-032",
@@ -261,7 +490,14 @@
       "description": "Handwritten annotations.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-033",
@@ -269,7 +505,14 @@
       "description": "Logos.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-034",
@@ -277,7 +520,14 @@
       "description": "Background graphics.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-035",
@@ -285,7 +535,14 @@
       "description": "Embedded charts.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-036",
@@ -293,7 +550,14 @@
       "description": "Overlapping text.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-037",
@@ -301,7 +565,14 @@
       "description": "Transparent overlays.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-038",
@@ -311,7 +582,14 @@
       "test": "scripts/ocr/degradation.py",
       "oracle": "Exact two-line transcript; successful inference retains UNVERIFIED or PARTIAL coverage",
       "report": "benchmarks/reports/ocr-degradation.json",
-      "probe": "grid-crossing"
+      "probe": "grid-crossing",
+      "detection_signal": "Seeded image transformation selected by the benchmark, not an automatic degradation classifier",
+      "failure_risk": "Missing or changed label, sign, digit or punctuation",
+      "primary_path": "Paddle local detection and orientation hypotheses",
+      "fallback": "Bounded contrast and resolution alternatives; independent Tesseract on uncertain observations",
+      "expected_output": "Versioned raw readings, source and transformed PNGs, canonical polygons and explicit coverage status",
+      "metric": "Exact transcript matches / 2 reference lines; observed lines; disputed lines; elapsed seconds and process peak RSS",
+      "unresolved_state": "PARTIAL or UNVERIFIED; unresolved readings never become facts"
     },
     {
       "id": "visual-039",
@@ -319,7 +597,14 @@
       "description": "Redaction or occlusion.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-040",
@@ -329,7 +614,14 @@
       "test": "scripts/ocr/degradation.py",
       "oracle": "Exact two-line transcript; successful inference retains UNVERIFIED or PARTIAL coverage",
       "report": "benchmarks/reports/ocr-degradation.json",
-      "probe": "partial-scan-loss"
+      "probe": "partial-scan-loss",
+      "detection_signal": "Seeded image transformation selected by the benchmark, not an automatic degradation classifier",
+      "failure_risk": "Missing or changed label, sign, digit or punctuation",
+      "primary_path": "Paddle local detection and orientation hypotheses",
+      "fallback": "Bounded contrast and resolution alternatives; independent Tesseract on uncertain observations",
+      "expected_output": "Versioned raw readings, source and transformed PNGs, canonical polygons and explicit coverage status",
+      "metric": "Exact transcript matches / 2 reference lines; observed lines; disputed lines; elapsed seconds and process peak RSS",
+      "unresolved_state": "PARTIAL or UNVERIFIED; unresolved readings never become facts"
     },
     {
       "id": "visual-041",
@@ -337,7 +629,14 @@
       "description": "Native text over images.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-042",
@@ -345,7 +644,14 @@
       "description": "Invisible OCR layers.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-043",
@@ -353,7 +659,14 @@
       "description": "Rasterized numeric columns.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-044",
@@ -361,7 +674,14 @@
       "description": "Vector glyphs.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-045",
@@ -369,7 +689,14 @@
       "description": "Multi-language financial statements.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-046",
@@ -377,7 +704,14 @@
       "description": "Region-specific language changes.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-047",
@@ -385,7 +719,14 @@
       "description": "Distorted Unicode glyphs.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-048",
@@ -393,7 +734,14 @@
       "description": "Duplicate visual text layers.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-049",
@@ -401,7 +749,14 @@
       "description": "Contradictory selectable and rendered text.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-050",
@@ -409,7 +764,14 @@
       "description": "Rotated + blurred + borderless table.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-051",
@@ -417,7 +779,14 @@
       "description": "Rotated + misleading native text.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-052",
@@ -425,7 +794,14 @@
       "description": "Tiny digits + grid-line overlap + low contrast.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-053",
@@ -433,7 +809,14 @@
       "description": "Multi-column layout + rotated table + footnotes.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-054",
@@ -441,7 +824,14 @@
       "description": "Screenshot + perspective skew + mixed currency symbols.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-055",
@@ -449,7 +839,14 @@
       "description": "Damaged scan + missing minus signs + repeated labels.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-056",
@@ -457,7 +854,14 @@
       "description": "Clipped table + duplicate OCR layer.",
       "status": "planned",
       "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     },
     {
       "id": "visual-057",
@@ -465,71 +869,14 @@
       "description": "Image-only page + unusual dimensions + severe noise.",
       "status": "planned",
       "test": null,
-      "oracle": null
-    },
-    {
-      "id": "visual-058",
-      "category": "Composite failures",
-      "description": "Detection signal.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
-    },
-    {
-      "id": "visual-059",
-      "category": "Composite failures",
-      "description": "Expected failure risk.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
-    },
-    {
-      "id": "visual-060",
-      "category": "Composite failures",
-      "description": "Primary processing path.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
-    },
-    {
-      "id": "visual-061",
-      "category": "Composite failures",
-      "description": "Fallback.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
-    },
-    {
-      "id": "visual-062",
-      "category": "Composite failures",
-      "description": "Expected output.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
-    },
-    {
-      "id": "visual-063",
-      "category": "Composite failures",
-      "description": "Ground-truth oracle.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
-    },
-    {
-      "id": "visual-064",
-      "category": "Composite failures",
-      "description": "Metric.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
-    },
-    {
-      "id": "visual-065",
-      "category": "Composite failures",
-      "description": "Explicit unresolved state where necessary.",
-      "status": "planned",
-      "test": null,
-      "oracle": null
+      "oracle": null,
+      "detection_signal": null,
+      "failure_risk": null,
+      "primary_path": null,
+      "fallback": null,
+      "expected_output": null,
+      "metric": null,
+      "unresolved_state": null
     }
   ],
   "executable_controls": [
@@ -564,6 +911,33 @@
       "test": "scripts/ocr/local_run.py + scripts/ocr/score.py",
       "oracle": "scripts/ocr/fixtures.py with frozen seed 4903",
       "report": "benchmarks/reports/ocr-local_orientation.json"
+    },
+    {
+      "id": "partial-detector-omissions",
+      "test": "scripts/ocr/omissions.py",
+      "oracle": "Missing row or numeric column produces PARTIAL with residual ink; overbroad box remains UNVERIFIED",
+      "report": "benchmarks/reports/ocr-omissions.json"
+    },
+    {
+      "id": "resolution-conflict",
+      "test": "scripts/ocr/omissions.py",
+      "oracle": "Injected 3900/8900 resize disagreement retains both images and readings with identical original-space polygons and no preferred value",
+      "report": "benchmarks/reports/ocr-omissions.json"
+    },
+    {
+      "id": "numeric-label-misassociation",
+      "test": "tests/unit/test_visual.py::test_numeric_row_swap_is_wrong_even_when_both_values_exist",
+      "oracle": "Correct numeric strings beside swapped row labels score 0/2 numeric exact matches, with 4/4 detected cells"
     }
+  ],
+  "required_case_fields": [
+    "detection_signal",
+    "failure_risk",
+    "primary_path",
+    "fallback",
+    "expected_output",
+    "oracle",
+    "metric",
+    "unresolved_state"
   ]
 }

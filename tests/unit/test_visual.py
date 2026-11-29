@@ -1,3 +1,4 @@
+from pathlib import Path
 from uuid import UUID
 
 import pytest
@@ -228,3 +229,90 @@ def test_clipped_numeric_conflict_remains_disputed() -> None:
     result = group([complete, fragment])
     assert len(result) == 1 and result[0].text is None
     assert [m.readings[0].text for m in result[0].members] == ["3900", "800"]
+
+
+def test_resolution_retry_is_local_bounded_and_not_a_recursive_policy() -> None:
+    from filquora_visual_ocr.policy import resolution_retry
+
+    assert resolution_retry((200, 24), 0.8, 20_000, 2) == (400, 48)
+    assert resolution_retry((400, 48), 0.8, 20_000, 2) is None
+    assert resolution_retry((200, 24), 0.95, 20_000, 2) is None
+    assert resolution_retry((200, 24), 0.8, 19_199, 2) is None
+    assert resolution_retry((200, 24), 0.8, 20_000, 0.9) is None
+    assert resolution_retry((5000, 24), 0.8, 1_000_000, 2) is None
+
+
+def test_visual_coverage_registry_links_measured_cases_to_actual_reports() -> None:
+    import json
+    from pathlib import Path
+
+    registry = json.loads(Path("docs/edge_cases/visual.json").read_text())
+    assert len({case["id"] for case in registry["cases"]}) == 57
+    for case in registry["cases"]:
+        if case["status"] == "planned":
+            assert case["test"] is None
+            continue
+        assert case["status"] == "measured_probe"
+        assert all(case[field] for field in registry["required_case_fields"])
+        assert Path(case["test"]).is_file()
+        report = json.loads(Path(case["report"]).read_text())
+        rows = [row for row in report["cases"] if row["case"] == case["probe"]]
+        assert len(rows) == 1
+        assert rows[0]["reference_lines"] > 0
+        assert 0 <= rows[0]["exact_lines"] <= rows[0]["reference_lines"]
+
+
+def test_numeric_row_swap_is_wrong_even_when_both_values_exist(tmp_path: Path) -> None:
+    """Independent evaluator control: numbers are correct strings beside wrong labels."""
+    import json
+    import runpy
+    from zipfile import ZipFile
+
+    score = runpy.run_path("scripts/ocr/score.py")["score"]
+
+    refs = []
+    predictions: list[VisualLine] = []
+    for i, (label, amount, wrong) in enumerate(
+        [("Revenue", "8900", "3900"), ("Expenses", "3900", "8900")]
+    ):
+        for x, expected, actual, numeric in [(0, label, label, False), (100, amount, wrong, True)]:
+            box = (x, i * 30, x + 50, i * 30 + 10)
+            refs.append(
+                dict(text=expected, box=box, component="table", direction=0, numeric=numeric)
+            )
+            prediction = line("same", actual)
+            prediction.index = len(predictions)
+            prediction.polygon = corners(box)
+            predictions.append(prediction)
+    truth = tmp_path / "truth.json"
+    truth.write_text(json.dumps(dict(lines=refs, pixels_per_point=1, seed="row-swap-control")))
+    result = VisualResult(
+        request=request(),
+        engines={},
+        stages=[],
+        raw_detection={"injection": "row-swap"},
+        lines=predictions,
+        detected=4,
+        next_cursor=None,
+        coverage="UNVERIFIED",
+        issues=[],
+        unexplained_ink_components=0,
+        elapsed_seconds=0,
+        peak_rss_bytes=0,
+    )
+    with ZipFile(tmp_path / "control.zip", "w") as archive:
+        archive.writestr("observation.json", result.model_dump_json())
+    (tmp_path / "page-0.json").write_text(
+        json.dumps(
+            dict(
+                tiles=[dict(bundle="control.zip")],
+                mode="control",
+                dpi=72,
+                engine_load_seconds=0,
+            )
+        )
+    )
+    measured = score(truth, tmp_path)
+    assert measured["metrics"]["numeric_exact"] == [0, 2]
+    assert measured["metrics"]["table/recall"] == [4, 4]
+    assert measured["metrics"]["missing"] == [0, 4]

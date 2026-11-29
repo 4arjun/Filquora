@@ -6,6 +6,28 @@ from filquora_contracts.structural import StructuralPage
 from filquora_geometry.space import Box, Point, Polygon, corners, project
 
 
+def resolution_retry(
+    size: tuple[int, int], score: float | None, remaining_pixels: int, remaining_seconds: float
+) -> tuple[int, int] | None:
+    """One 2x sampling alternative for a small uncertain line, never recursive.
+
+    This is interpolation of the retained raster, not acquisition of new detail.
+    The score threshold applies only to the primary recognizer's own output.
+    """
+    width, height = size
+    target = (width * 2, height * 2)
+    if (
+        0 < height <= 32
+        and width > 0
+        and (score is None or score < 0.9)
+        and remaining_seconds >= 1
+        and max(target) <= 8192
+        and target[0] * target[1] <= min(4_000_000, remaining_pixels)
+    ):
+        return target
+    return None
+
+
 def area(poly: Polygon) -> float:
     return sum(x * v - u * y for (x, y), (u, v) in zip(poly, poly[1:] + poly[:1], strict=True)) / 2
 

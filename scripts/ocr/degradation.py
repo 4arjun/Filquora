@@ -1,5 +1,6 @@
 """Deterministic degraded-image probes with preserved originals and measured errors."""
 
+import io
 import json
 from pathlib import Path
 from uuid import UUID
@@ -30,6 +31,20 @@ def main() -> None:
     )
     overlay = image.copy()
     ImageDraw.Draw(overlay).line((20, 43, 600, 43), fill="gray", width=2)
+    jpeg = io.BytesIO()
+    image.save(jpeg, format="JPEG", quality=12)
+    jpeg_image = Image.open(io.BytesIO(jpeg.getvalue())).convert("RGB")
+    shadow = np.asarray(image).astype(float)
+    shadow *= np.linspace(0.18, 1, image.width)[None, :, None]
+    ghost = Image.blend(image, image.transpose(Image.Transpose.FLIP_LEFT_RIGHT), 0.22)
+    motion = Image.blend(
+        image,
+        image.transform(image.size, Image.Transform.AFFINE, (1, 0, 3, 0, 1, 0), fillcolor="white"),
+        0.5,
+    )
+    tiny = Image.new("RGB", image.size, "white")
+    for i, text in enumerate(reference):
+        ImageDraw.Draw(tiny).text((24, 18 + i * 70), text, fill="black", font_size=14)
     cases = {
         "blur": image.filter(ImageFilter.GaussianBlur(1.2)),
         "noise": noisy,
@@ -40,6 +55,14 @@ def main() -> None:
             ImageFilter.GaussianBlur(0.8)
         ),
         "partial-scan-loss": image.copy(),
+        "jpeg-artifacts": jpeg_image,
+        "scanning-shadow": Image.fromarray(shadow.astype("uint8")),
+        "reverse-side-ghosting": ghost,
+        "motion-blur": motion,
+        "arbitrary-skew": image.rotate(7, expand=True, fillcolor="white"),
+        "upside-down": image.rotate(180),
+        "tiny-digits": tiny,
+        "tiny-blurred": tiny.filter(ImageFilter.GaussianBlur(0.6)),
     }
     ImageDraw.Draw(cases["partial-scan-loss"]).rectangle((0, 0, 230, 80), fill="white")
     primary = Paddle(Path(".local/ocr-models"), Path("infra/ocr/models.json"))
@@ -82,6 +105,12 @@ def main() -> None:
                 "coverage": result.coverage,
                 "seconds": result.elapsed_seconds,
                 "peak_rss_bytes": result.peak_rss_bytes,
+                "resolution_alternatives": sum(
+                    reading.stages[-1].operation == "resolution-alternative"
+                    for line in result.lines
+                    for reading in line.readings
+                ),
+                "disputed_lines": sum(line.status == "DISPUTED" for line in result.lines),
             }
         )
         assert result.coverage != "NATIVE_ONLY"

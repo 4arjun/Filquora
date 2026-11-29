@@ -115,6 +115,23 @@ def evaluate() -> dict[str, object]:
         "false_full_claims": report["false_full"],
         "scope": "One injected detector omission plus the typed absence of a fully-covered output state",
     }
+    omission_cases = json.loads((reports / "ocr-omissions.json").read_bytes())["cases"]
+    expected = {
+        "empty-detector",
+        "missing-numeric-column",
+        "missing-second-row",
+        "overbroad-single-line",
+    }
+    injected = {case["case"]: case for case in omission_cases if case["injected_detection"]}
+    checks["partial_omission_controls"] = {
+        "passed": set(injected) == expected
+        and all(
+            case["missing_or_inexact_cells"] > 0 and case["coverage"] in ("PARTIAL", "UNVERIFIED")
+            for case in injected.values()
+        ),
+        "controlled_detector_omissions": len(injected),
+        "scope": "Real recognition with injected empty, missing-row, missing-column and overbroad detections; no full-coverage claims",
+    }
     return {"synthetic_pilot_accepted": all(c["passed"] for c in checks.values()), "checks": checks}
 
 

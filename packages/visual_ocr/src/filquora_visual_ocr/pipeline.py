@@ -25,7 +25,7 @@ from filquora_geometry.space import (
 from PIL import Image, ImageOps
 
 from .engines import Detector, Recognizer, encode, sha
-from .policy import bounds, iou
+from .policy import bounds, iou, resolution_retry
 from .reconcile import group, label_lines
 
 
@@ -188,6 +188,7 @@ def run(
     lines: list[VisualLine] = []
     covered: list[Polygon] = []
     issues: set[str] = set()
+    retry_pixels = req.max_pixels
     if req.mode == "independent_fallback" and secondary is None:
         issues.add("SECONDARY_UNAVAILABLE")
     for idx in range(req.cursor, min(len(quads), req.cursor + req.max_lines)):
@@ -247,6 +248,7 @@ def run(
                     req.max_seconds - time.monotonic() + started,
                 )
             )
+            original_reading = readings[-1]
             if (
                 req.mode in ("preprocessing", "independent_fallback")
                 and (readings[-1].score or 0) < 0.85
@@ -264,6 +266,34 @@ def run(
                         req.max_seconds - time.monotonic() + started,
                     )
                 )
+            if req.mode == "independent_fallback":
+                target = resolution_retry(
+                    oriented.size,
+                    original_reading.score,
+                    retry_pixels,
+                    req.max_seconds - time.monotonic() + started,
+                )
+                if target is not None:
+                    resized = oriented.resize(target, Image.Resampling.LANCZOS)
+                    variant = evidence.stage(
+                        "resolution-alternative",
+                        step.output_hash,
+                        resized,
+                        (2, 0, 0, 0, 2, 0, 0, 0, 1),
+                        "interpolation may alter punctuation; no new source detail; original retained",
+                        scale=2,
+                        trigger="small uncertain primary reading",
+                    )
+                    retry_pixels -= target[0] * target[1]
+                    readings.append(
+                        reading(
+                            primary,
+                            resized,
+                            [*chain, variant],
+                            req,
+                            req.max_seconds - time.monotonic() + started,
+                        )
+                    )
         ranked = sorted(range(len(readings)), key=lambda i: readings[i].score or 0, reverse=True)
         best = ranked[0] if ranked else None
         poly = Transform(
