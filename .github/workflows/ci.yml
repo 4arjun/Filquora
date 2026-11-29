@@ -52,6 +52,7 @@ jobs:
       - run: sh scripts/ingestion/dev.sh exec -T launcher python infra/service_tests/confinement.py
       - run: python3 -m scripts.ingestion.structural_checks
       - run: python3 -m scripts.ingestion.reliability
+      - run: python3 -m scripts.ocr.queue_checks
       - run: python3 -m scripts.ingestion.limits
       - run: sh scripts/ingestion/dev.sh down
         if: always()
@@ -66,4 +67,4 @@ jobs:
       - run: docker build -f infra/docker/Dockerfile -t filquora-service:dev .
       - run: docker build -f infra/docker/Launcher.Dockerfile -t filquora-launcher:dev .
       - run: |
-          docker run --rm --network none --user 0 --entrypoint sh             -v /var/run/docker.sock:/var/run/docker.sock             filquora-launcher:dev -c 'python scripts/ocr/sandbox_check.py && python scripts/ocr/confinement.py'
+          docker run --rm --network none --user 0 --entrypoint sh             -v /var/run/docker.sock:/var/run/docker.sock             filquora-launcher:dev -c 'python scripts/ocr/sandbox_check.py && python scripts/ocr/confinement.py && python scripts/ocr/failure_checks.py'
