@@ -1,0 +1,94 @@
+{
+  "dataset": "synthetic",
+  "mode": "preprocessing",
+  "dpi": 144,
+  "seed": 4903,
+  "metrics": {
+    "paragraph/recall": [
+      2,
+      2
+    ],
+    "paragraph/direction": [
+      2,
+      2
+    ],
+    "cer": [
+      550,
+      1181
+    ],
+    "wer": [
+      90,
+      148
+    ],
+    "missing": [
+      7,
+      123
+    ],
+    "independent_headers/recall": [
+      5,
+      6
+    ],
+    "independent_headers/direction": [
+      2,
+      6
+    ],
+    "rotated_table/recall": [
+      53,
+      54
+    ],
+    "rotated_table/direction": [
+      0,
+      54
+    ],
+    "numeric_exact": [
+      53,
+      108
+    ],
+    "rotated_table/numeric_exact": [
+      0,
+      54
+    ],
+    "sign": [
+      80,
+      108
+    ],
+    "decimal": [
+      53,
+      108
+    ],
+    "upright_table/recall": [
+      55,
+      60
+    ],
+    "upright_table/direction": [
+      55,
+      60
+    ],
+    "upright_table/numeric_exact": [
+      53,
+      54
+    ],
+    "footnote/recall": [
+      1,
+      1
+    ],
+    "footnote/direction": [
+      1,
+      1
+    ],
+    "precision": [
+      116,
+      137
+    ],
+    "duplicates": [
+      63,
+      200
+    ]
+  },
+  "elapsed_seconds": 19.177174374985043,
+  "load_seconds": 2.043628083949443,
+  "peak_process_rss_bytes": 978747392,
+  "ambiguous_or_disputed": 7,
+  "extras": 21,
+  "false_full": 0
+}

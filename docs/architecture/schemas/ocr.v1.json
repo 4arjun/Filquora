@@ -1,0 +1,716 @@
+{
+  "$defs": {
+    "NativeLine": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 8192,
+          "title": "Text",
+          "type": "string"
+        },
+        "polygon": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 3,
+          "title": "Polygon",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text",
+        "polygon"
+      ],
+      "title": "NativeLine",
+      "type": "object"
+    },
+    "Reading": {
+      "additionalProperties": false,
+      "properties": {
+        "engine": {
+          "title": "Engine",
+          "type": "string"
+        },
+        "engine_identity": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Engine Identity",
+          "type": "string"
+        },
+        "image_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Image Hash",
+          "type": "string"
+        },
+        "stages": {
+          "items": {
+            "$ref": "#/$defs/Stage"
+          },
+          "title": "Stages",
+          "type": "array"
+        },
+        "direction": {
+          "title": "Direction",
+          "type": "number"
+        },
+        "text": {
+          "maxLength": 8192,
+          "title": "Text",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Score"
+        },
+        "local_polygon": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 3,
+          "title": "Local Polygon",
+          "type": "array"
+        },
+        "page_polygon": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 3,
+          "title": "Page Polygon",
+          "type": "array"
+        },
+        "raw": {
+          "additionalProperties": true,
+          "title": "Raw",
+          "type": "object"
+        }
+      },
+      "required": [
+        "engine",
+        "engine_identity",
+        "image_hash",
+        "stages",
+        "direction",
+        "text",
+        "score",
+        "local_polygon",
+        "page_polygon",
+        "raw"
+      ],
+      "title": "Reading",
+      "type": "object"
+    },
+    "Stage": {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "version": {
+          "const": "1",
+          "default": "1",
+          "title": "Version",
+          "type": "string"
+        },
+        "input_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "output_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Output Hash",
+          "type": "string"
+        },
+        "size": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 16384,
+              "type": "integer"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 16384,
+              "type": "integer"
+            }
+          ],
+          "title": "Size",
+          "type": "array"
+        },
+        "input_to_output": {
+          "maxItems": 9,
+          "minItems": 9,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Input To Output",
+          "type": "array"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Parameters",
+          "type": "object"
+        },
+        "loss": {
+          "title": "Loss",
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation",
+        "input_hash",
+        "output_hash",
+        "size",
+        "input_to_output",
+        "parameters",
+        "loss"
+      ],
+      "title": "Stage",
+      "type": "object"
+    },
+    "Task": {
+      "additionalProperties": false,
+      "properties": {
+        "tenant": {
+          "format": "uuid",
+          "title": "Tenant",
+          "type": "string"
+        },
+        "document": {
+          "format": "uuid",
+          "title": "Document",
+          "type": "string"
+        },
+        "version": {
+          "format": "uuid",
+          "title": "Version",
+          "type": "string"
+        },
+        "job_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Job Id"
+        },
+        "attempt": {
+          "format": "uuid",
+          "title": "Attempt",
+          "type": "string"
+        },
+        "size": {
+          "maximum": 268435456,
+          "minimum": 0,
+          "title": "Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tenant",
+        "document",
+        "version",
+        "attempt",
+        "size",
+        "sha256"
+      ],
+      "title": "Task",
+      "type": "object"
+    },
+    "VisualLine": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "region": {
+          "title": "Region",
+          "type": "string"
+        },
+        "polygon": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 3,
+          "title": "Polygon",
+          "type": "array"
+        },
+        "readings": {
+          "items": {
+            "$ref": "#/$defs/Reading"
+          },
+          "title": "Readings",
+          "type": "array"
+        },
+        "preferred": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Preferred"
+        },
+        "status": {
+          "enum": [
+            "OBSERVED",
+            "DISPUTED",
+            "UNREADABLE",
+            "AMBIGUOUS_DIRECTION"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "clipped": {
+          "default": false,
+          "title": "Clipped",
+          "type": "boolean"
+        },
+        "direction_support": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Direction Support",
+          "type": "array"
+        },
+        "native_candidates": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Native Candidates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "index",
+        "region",
+        "polygon",
+        "readings",
+        "preferred",
+        "status"
+      ],
+      "title": "VisualLine",
+      "type": "object"
+    },
+    "VisualRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "ocr.request.v1",
+          "default": "ocr.request.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "task": {
+          "$ref": "#/$defs/Task"
+        },
+        "trace": {
+          "format": "uuid",
+          "title": "Trace",
+          "type": "string"
+        },
+        "page": {
+          "minimum": 0,
+          "title": "Page",
+          "type": "integer"
+        },
+        "space": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Space",
+          "type": "string"
+        },
+        "image_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Image Sha256",
+          "type": "string"
+        },
+        "image_size": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 16384,
+              "type": "integer"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 16384,
+              "type": "integer"
+            }
+          ],
+          "title": "Image Size",
+          "type": "array"
+        },
+        "canonical_to_pixel": {
+          "maxItems": 9,
+          "minItems": 9,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Canonical To Pixel",
+          "type": "array"
+        },
+        "crop": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Crop",
+          "type": "array"
+        },
+        "region": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Region",
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent"
+        },
+        "mode": {
+          "default": "local_orientation",
+          "enum": [
+            "native",
+            "paddle",
+            "preprocessing",
+            "local_orientation",
+            "independent_fallback"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "languages": {
+          "default": [
+            "en"
+          ],
+          "items": {
+            "const": "en",
+            "type": "string"
+          },
+          "title": "Languages",
+          "type": "array"
+        },
+        "orientations": {
+          "default": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "items": {
+            "enum": [
+              0,
+              90,
+              180,
+              270
+            ],
+            "type": "integer"
+          },
+          "title": "Orientations",
+          "type": "array"
+        },
+        "native": {
+          "items": {
+            "$ref": "#/$defs/NativeLine"
+          },
+          "maxItems": 2048,
+          "title": "Native",
+          "type": "array"
+        },
+        "cursor": {
+          "default": 0,
+          "maximum": 4096,
+          "minimum": 0,
+          "title": "Cursor",
+          "type": "integer"
+        },
+        "max_lines": {
+          "default": 256,
+          "maximum": 512,
+          "minimum": 1,
+          "title": "Max Lines",
+          "type": "integer"
+        },
+        "max_seconds": {
+          "default": 60,
+          "exclusiveMinimum": 0,
+          "maximum": 180,
+          "title": "Max Seconds",
+          "type": "number"
+        },
+        "max_pixels": {
+          "default": 12000000,
+          "exclusiveMinimum": 0,
+          "maximum": 24000000,
+          "title": "Max Pixels",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "task",
+        "trace",
+        "page",
+        "space",
+        "image_sha256",
+        "image_size",
+        "canonical_to_pixel",
+        "crop",
+        "region"
+      ],
+      "title": "VisualRequest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "ocr.v1",
+      "default": "ocr.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "request": {
+      "$ref": "#/$defs/VisualRequest"
+    },
+    "engines": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Engines",
+      "type": "object"
+    },
+    "stages": {
+      "items": {
+        "$ref": "#/$defs/Stage"
+      },
+      "title": "Stages",
+      "type": "array"
+    },
+    "raw_detection": {
+      "additionalProperties": true,
+      "title": "Raw Detection",
+      "type": "object"
+    },
+    "lines": {
+      "items": {
+        "$ref": "#/$defs/VisualLine"
+      },
+      "title": "Lines",
+      "type": "array"
+    },
+    "detected": {
+      "title": "Detected",
+      "type": "integer"
+    },
+    "next_cursor": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Cursor"
+    },
+    "coverage": {
+      "enum": [
+        "PARTIAL",
+        "UNVERIFIED",
+        "NATIVE_ONLY"
+      ],
+      "title": "Coverage",
+      "type": "string"
+    },
+    "issues": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "unexplained_ink_components": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Unexplained Ink Components"
+    },
+    "elapsed_seconds": {
+      "title": "Elapsed Seconds",
+      "type": "number"
+    },
+    "peak_rss_bytes": {
+      "title": "Peak Rss Bytes",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "request",
+    "engines",
+    "stages",
+    "raw_detection",
+    "lines",
+    "detected",
+    "next_cursor",
+    "coverage",
+    "issues",
+    "unexplained_ink_components",
+    "elapsed_seconds",
+    "peak_rss_bytes"
+  ],
+  "title": "VisualResult",
+  "type": "object"
+}

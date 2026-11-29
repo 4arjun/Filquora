@@ -1,0 +1,127 @@
+{
+  "dataset": "synthetic",
+  "unit": "physical page 0 per fixture",
+  "counts": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "tn": 3
+  },
+  "samples": [
+    {
+      "name": "baseline",
+      "sha256": "7006ab4b5093097bec2a1275ec20e56762460985a014cd95e34f8cdd5b49cd6e",
+      "expected": false,
+      "regions": []
+    },
+    {
+      "name": "rotated",
+      "sha256": "90f933e710fc0f9a355de6be0e2f7255dee9790b6046eb60e58e52b28250dac2",
+      "expected": false,
+      "regions": []
+    },
+    {
+      "name": "formats",
+      "sha256": "7fc4d75fcd4c623ae909037918d09e87c40fffb9cdcafa496da396117ab1cd2a",
+      "expected": false,
+      "regions": []
+    },
+    {
+      "name": "raster-control",
+      "sha256": "e988d9c465682a3dcdc80ea09440316ae866edef8541b8d6aa1eaa31fddc39a9",
+      "expected": true,
+      "regions": [
+        [
+          "RASTER",
+          [
+            0,
+            0,
+            1001,
+            1355
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "hybrid-control",
+      "sha256": "85c6225cdd6c628cfb341cb1b570e5eb5612a6fcef00ec40df398acefb3b6fc6",
+      "expected": true,
+      "regions": [
+        [
+          "RASTER",
+          [
+            0,
+            0,
+            1001,
+            1355
+          ]
+        ],
+        [
+          "NATIVE_RISK",
+          [
+            116,
+            766,
+            302,
+            785
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "compound-stale",
+      "sha256": "a0c157668a3e79d35146b791d7ee7dcd997f8faef94726b195edde8f22546ec9",
+      "expected": true,
+      "regions": [
+        [
+          "RASTER",
+          [
+            0,
+            0,
+            1001,
+            1355
+          ]
+        ],
+        [
+          "NATIVE_RISK",
+          [
+            116,
+            766,
+            512,
+            785
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "compound-unicode",
+      "sha256": "3ac56d367a239d248596672ad4814744b1295c8e9784f1fe612178ccfa5177cd",
+      "expected": true,
+      "regions": [
+        [
+          "RASTER",
+          [
+            0,
+            0,
+            1001,
+            1355
+          ]
+        ],
+        [
+          "NATIVE_RISK",
+          [
+            116,
+            766,
+            302,
+            785
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "broken-unicode",
+      "sha256": "9a37a20befdb4e24fedccfd897386448ed117101c802f30a37e7df70602f1ac6",
+      "expected": true,
+      "regions": []
+    }
+  ]
+}

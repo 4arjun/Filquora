@@ -1,0 +1,142 @@
+{
+  "release_accepted": false,
+  "checks": {
+    "paragraph_recall": {
+      "count": 2,
+      "denominator": 2,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "paragraph_direction": {
+      "count": 2,
+      "denominator": 2,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "rotated_table_recall": {
+      "count": 54,
+      "denominator": 54,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "rotated_table_direction": {
+      "count": 54,
+      "denominator": 54,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "independent_headers_recall": {
+      "count": 6,
+      "denominator": 6,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "independent_headers_direction": {
+      "count": 6,
+      "denominator": 6,
+      "value": 1.0,
+      "threshold": 1.0,
+      "passed": true
+    },
+    "upright_table_recall": {
+      "count": 60,
+      "denominator": 60,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "upright_table_direction": {
+      "count": 60,
+      "denominator": 60,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "footnote_recall": {
+      "count": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "footnote_direction": {
+      "count": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "rotated_table_numbers": {
+      "count": 54,
+      "denominator": 54,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "upright_table_numbers": {
+      "count": 54,
+      "denominator": 54,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "numeric_exact": {
+      "count": 108,
+      "denominator": 108,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "sign": {
+      "count": 108,
+      "denominator": 108,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "decimal": {
+      "count": 108,
+      "denominator": 108,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "cer": {
+      "count": 10,
+      "denominator": 1181,
+      "value": 0.00846740050804403,
+      "threshold": 0.05,
+      "passed": true
+    },
+    "routing_recall": {
+      "count": 4,
+      "denominator": 5,
+      "value": 0.8,
+      "threshold": 0.95,
+      "passed": false
+    },
+    "routing_false_positive": {
+      "count": 0,
+      "denominator": 3,
+      "value": 0.0,
+      "threshold": 0.05,
+      "passed": true
+    },
+    "landmark_error": {
+      "value": 0.2172958233505372,
+      "threshold": 1.0,
+      "passed": true
+    },
+    "omission_control": {
+      "passed": true,
+      "controlled_detector_omissions": 1,
+      "false_full_claims": 0,
+      "scope": "One injected detector omission plus the typed absence of a fully-covered output state"
+    }
+  }
+}

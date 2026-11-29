@@ -1,0 +1,107 @@
+[
+  {
+    "id": "zero-letter",
+    "visible": "10.00",
+    "native": "1O.00"
+  },
+  {
+    "id": "one-letter",
+    "visible": "111.01",
+    "native": "1Il.01"
+  },
+  {
+    "id": "five-letter",
+    "visible": "5.05",
+    "native": "S.05"
+  },
+  {
+    "id": "six-eight",
+    "visible": "6,600",
+    "native": "8,600"
+  },
+  {
+    "id": "three-eight",
+    "visible": "3,900",
+    "native": "8,900"
+  },
+  {
+    "id": "two-letter",
+    "visible": "2.02",
+    "native": "Z.02"
+  },
+  {
+    "id": "decimal",
+    "visible": "63.08",
+    "native": "6308"
+  },
+  {
+    "id": "negative",
+    "visible": "-90.25",
+    "native": "90.25"
+  },
+  {
+    "id": "parentheses",
+    "visible": "(75.64)",
+    "native": "75.64"
+  },
+  {
+    "id": "unicode-minus",
+    "visible": "\u221242.80",
+    "native": "-42.80"
+  },
+  {
+    "id": "separator",
+    "visible": "5,083",
+    "native": "5.083"
+  },
+  {
+    "id": "repeated",
+    "visible": "1,111",
+    "native": "1,11"
+  },
+  {
+    "id": "leading",
+    "visible": "19,251",
+    "native": "9,251"
+  },
+  {
+    "id": "superscript",
+    "visible": "19.2\u00b9",
+    "native": "19.21"
+  },
+  {
+    "id": "percent",
+    "visible": "9.25%",
+    "native": "9.25"
+  },
+  {
+    "id": "currency",
+    "visible": "$350",
+    "native": "350"
+  },
+  {
+    "id": "thousands",
+    "visible": "1.234,50",
+    "native": "1,234.50"
+  },
+  {
+    "id": "zero-blank",
+    "visible": "0",
+    "native": ""
+  },
+  {
+    "id": "blank-zero",
+    "visible": "",
+    "native": "0"
+  },
+  {
+    "id": "dash",
+    "visible": "\u2014",
+    "native": "0"
+  },
+  {
+    "id": "em-dash-sign",
+    "visible": "\u2014 8",
+    "native": "-8"
+  }
+]

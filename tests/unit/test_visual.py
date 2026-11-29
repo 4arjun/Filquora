@@ -1,0 +1,131 @@
+from uuid import UUID
+
+import pytest
+from filquora_contracts.ingestion import Task
+from filquora_contracts.visual import Reading, VisualLine, VisualRequest, VisualResult
+from filquora_geometry.space import IDENTITY, corners, project, rotate
+from filquora_visual_ocr.policy import iou, tiles
+from filquora_visual_ocr.reconcile import group
+from hypothesis import given
+from hypothesis import strategies as st
+from pydantic import ValidationError
+
+
+def request() -> VisualRequest:
+    uid = UUID(int=1)
+    task = Task(tenant=uid, document=uid, version=uid, attempt=uid, size=5, sha256="0" * 64)
+    return VisualRequest(
+        task=task,
+        trace=uid,
+        page=0,
+        space="page",
+        image_sha256="1" * 64,
+        image_size=(100, 80),
+        canonical_to_pixel=IDENTITY,
+        crop=(0, 0, 100, 80),
+        region="r",
+    )
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"crop": (-1, 0, 50, 50)},
+        {"crop": (0, 0, 101, 80)},
+        {"crop": (0, 0, 0, 5)},
+        {"max_pixels": 10},
+        {"orientations": []},
+        {"orientations": [0, 0]},
+        {"canonical_to_pixel": [0] * 9},
+        {"image_size": [100, 0]},
+        {"max_seconds": float("nan")},
+        {"languages": ["unknown"]},
+    ],
+)
+def test_visual_input_limits(changes: dict[str, object]) -> None:
+    data = request().model_dump(mode="json")
+    data.update(changes)
+    with pytest.raises(ValidationError):
+        VisualRequest.model_validate(data)
+
+
+@given(st.integers(1, 3000), st.integers(1, 3000), st.integers(2, 500))
+def test_subdivision_leaves_no_gaps(w: int, h: int, side: int) -> None:
+    boxes = tiles((0, 0, w, h), side, side // 4)
+    assert len(boxes) <= ((w // (side - side // 4)) + 1) * ((h // (side - side // 4)) + 1)
+    for y in {0, h // 2, h - 1}:
+        intervals = sorted({(x, r) for x, top, r, bottom in boxes if top <= y < bottom})
+        last = 0
+        for start, end in intervals:
+            assert start <= last
+            last = max(last, end)
+        assert last == w
+
+
+@given(st.floats(-180, 180, allow_nan=False, allow_infinity=False))
+def test_polygon_overlap_is_rotation_invariant(angle: float) -> None:
+    a, b = corners((0, 0, 10, 10)), corners((5, 0, 15, 10))
+    matrix = rotate(angle)
+    assert iou(
+        tuple(project(matrix, p) for p in a), tuple(project(matrix, p) for p in b)
+    ) == pytest.approx(1 / 3)
+
+
+def line(region: str, text: str, x: float = 0) -> VisualLine:
+    poly = corners((x, 0, x + 10, 10))
+    reading = Reading(
+        engine="control",
+        engine_identity="0" * 64,
+        image_hash="0" * 64,
+        stages=[],
+        direction=0,
+        text=text,
+        score=1,
+        local_polygon=poly,
+        page_polygon=poly,
+        raw={"text": text},
+    )
+    return VisualLine(
+        index=0, region=region, polygon=poly, readings=[reading], preferred=0, status="OBSERVED"
+    )
+
+
+def test_duplicates_and_one_digit_conflict_preserve_all_observations() -> None:
+    observations = [line("a", "3900"), line("b", "8900"), line("c", "3900", 30)]
+    merged = group(observations)
+    assert len(merged) == 2 and merged[0].text is None
+    assert [m.readings[0].text for m in merged[0].members] == ["3900", "8900"]
+    assert merged[1].text == "3900"
+
+
+def test_same_crop_repeated_values_do_not_collapse() -> None:
+    assert len(group([line("a", "10"), line("a", "10")])) == 2
+
+
+def test_success_cannot_assert_complete_coverage() -> None:
+    data = dict(
+        request=request(),
+        engines={},
+        stages=[],
+        raw_detection={},
+        lines=[],
+        detected=0,
+        next_cursor=None,
+        coverage="COMPLETE",
+        issues=[],
+        unexplained_ink_components=0,
+        elapsed_seconds=1,
+        peak_rss_bytes=1,
+    )
+    with pytest.raises(ValidationError):
+        VisualResult.model_validate(data)
+
+
+def test_crop_fragment_retains_raw_reading_and_full_observation() -> None:
+    complete = line("a", "3900")
+    fragment = line("b", "900")
+    fragment.polygon = corners((3, 0, 10, 10))
+    fragment.clipped = True
+    result = group([fragment, complete])
+    assert len(result) == 1 and result[0].text == "3900"
+    assert [member.readings[0].text for member in result[0].members] == ["3900", "900"]

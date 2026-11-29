@@ -1,0 +1,294 @@
+{
+  "financial_cases": [
+    {
+      "id": "zero-letter",
+      "observed": {
+        "paddle": [
+          "10.00"
+        ],
+        "tesseract": [
+          "10.00"
+        ]
+      },
+      "visible_exact_in_readings": true,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "one-letter",
+      "observed": {
+        "paddle": [
+          "111.01"
+        ],
+        "tesseract": [
+          "111.01"
+        ]
+      },
+      "visible_exact_in_readings": true,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "five-letter",
+      "observed": {
+        "paddle": [
+          "5.05"
+        ],
+        "tesseract": [
+          "5.05"
+        ]
+      },
+      "visible_exact_in_readings": true,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "six-eight",
+      "observed": {
+        "paddle": [
+          "6,600"
+        ],
+        "tesseract": [
+          "6,600"
+        ]
+      },
+      "visible_exact_in_readings": true,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "three-eight",
+      "observed": {
+        "paddle": [
+          "3,900"
+        ],
+        "tesseract": [
+          "3,900"
+        ]
+      },
+      "visible_exact_in_readings": true,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "two-letter",
+      "observed": {
+        "paddle": [
+          "2.02"
+        ],
+        "tesseract": [
+          "2.02"
+        ]
+      },
+      "visible_exact_in_readings": true,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "decimal",
+      "observed": {
+        "paddle": [
+          "63.08"
+        ],
+        "tesseract": [
+          "63.08"
+        ]
+      },
+      "visible_exact_in_readings": true,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "negative",
+      "observed": {
+        "paddle": [
+          "-90.25"
+        ],
+        "tesseract": [
+          "-90.25"
+        ]
+      },
+      "visible_exact_in_readings": true,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "parentheses",
+      "observed": {
+        "paddle": [
+          "(75.64)"
+        ],
+        "tesseract": [
+          "(75.64)"
+        ]
+      },
+      "visible_exact_in_readings": true,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "unicode-minus",
+      "observed": {
+        "paddle": [
+          "042.80"
+        ],
+        "tesseract": [
+          "Xl42.80"
+        ]
+      },
+      "visible_exact_in_readings": false,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "separator",
+      "observed": {
+        "paddle": [
+          "5,083"
+        ],
+        "tesseract": [
+          "5,083"
+        ]
+      },
+      "visible_exact_in_readings": true,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "repeated",
+      "observed": {
+        "paddle": [
+          "1,111"
+        ],
+        "tesseract": [
+          "1,111"
+        ]
+      },
+      "visible_exact_in_readings": true,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "leading",
+      "observed": {
+        "paddle": [
+          "19,251"
+        ],
+        "tesseract": [
+          "19,251"
+        ]
+      },
+      "visible_exact_in_readings": true,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "superscript",
+      "observed": {
+        "paddle": [
+          "19.20"
+        ],
+        "tesseract": [
+          "19.2X"
+        ]
+      },
+      "visible_exact_in_readings": false,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "percent",
+      "observed": {
+        "paddle": [
+          "9.25%"
+        ],
+        "tesseract": [
+          "9.25%"
+        ]
+      },
+      "visible_exact_in_readings": true,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "currency",
+      "observed": {
+        "paddle": [
+          "$350"
+        ],
+        "tesseract": [
+          "$350"
+        ]
+      },
+      "visible_exact_in_readings": true,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "thousands",
+      "observed": {
+        "paddle": [
+          "1.234,50"
+        ],
+        "tesseract": [
+          "1.234,50"
+        ]
+      },
+      "visible_exact_in_readings": true,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "zero-blank",
+      "observed": {},
+      "visible_exact_in_readings": false,
+      "disputed": false,
+      "missing_detection": true
+    },
+    {
+      "id": "blank-zero",
+      "observed": {},
+      "visible_exact_in_readings": false,
+      "disputed": false,
+      "missing_detection": true
+    },
+    {
+      "id": "dash",
+      "observed": {
+        "paddle": [
+          "X"
+        ],
+        "tesseract": [
+          "Xx"
+        ]
+      },
+      "visible_exact_in_readings": false,
+      "disputed": true,
+      "missing_detection": false
+    },
+    {
+      "id": "em-dash-sign",
+      "observed": {
+        "paddle": [
+          "8"
+        ],
+        "tesseract": [
+          "X8"
+        ]
+      },
+      "visible_exact_in_readings": false,
+      "disputed": true,
+      "missing_detection": false
+    }
+  ],
+  "detector_omission": "pass",
+  "corrupt_raster": "pass",
+  "changed_weights": "pass",
+  "partial_resume_detected": 2,
+  "landmark_error_pixels": [
+    0.2172958233505372,
+    0.21729582335052508,
+    0.2172958233505134,
+    0.2172958233505255
+  ]
+}

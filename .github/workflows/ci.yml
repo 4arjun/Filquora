@@ -46,3 +46,15 @@ jobs:
       - run: python3 -m scripts.ingestion.limits
       - run: sh scripts/ingestion/dev.sh down
         if: always()
+
+  visual-ocr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 scripts/ocr/provision.py .local/ocr-models
+      - run: docker build --platform linux/amd64 --build-context ocrmodels=.local/ocr-models -f infra/docker/Ocr.Dockerfile -t filquora-ocr:part4 .
+      - run: docker build -f infra/docker/Dockerfile -t filquora-service:dev .
+      - run: docker build -f infra/docker/Launcher.Dockerfile -t filquora-launcher:dev .
+      - run: |
+          docker run --rm --network none --user 0 --entrypoint sh             -v /var/run/docker.sock:/var/run/docker.sock             filquora-launcher:dev -c 'python scripts/ocr/sandbox_check.py && python scripts/ocr/confinement.py'

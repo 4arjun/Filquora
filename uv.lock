@@ -11,6 +11,7 @@ members = [
     "filquora-geometry",
     "filquora-ingestion",
     "filquora-pdf-core",
+    "filquora-visual-ocr",
     "filquora-worker",
 ]
 
@@ -388,6 +389,7 @@ dependencies = [
     { name = "alembic" },
     { name = "boto3" },
     { name = "filquora-contracts" },
+    { name = "filquora-visual-ocr" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pydantic" },
     { name = "sqlalchemy" },
@@ -398,6 +400,7 @@ requires-dist = [
     { name = "alembic", specifier = "==1.20.1" },
     { name = "boto3", specifier = "==1.44.7" },
     { name = "filquora-contracts", editable = "packages/contracts" },
+    { name = "filquora-visual-ocr", editable = "packages/visual_ocr" },
     { name = "psycopg", extras = ["binary"], specifier = "==3.3.9" },
     { name = "pydantic", specifier = "==2.14.4" },
     { name = "sqlalchemy", specifier = "==2.1.9" },
@@ -426,6 +429,23 @@ requires-dist = [
     { name = "pillow", specifier = "==13.0.0" },
     { name = "pypdf", specifier = "==7.1.1" },
     { name = "pypdfium2", specifier = "==5.15.2" },
+]
+
+[[package]]
+name = "filquora-visual-ocr"
+version = "1.0.0"
+source = { editable = "packages/visual_ocr" }
+dependencies = [
+    { name = "filquora-contracts" },
+    { name = "filquora-geometry" },
+    { name = "pillow" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "filquora-contracts", editable = "packages/contracts" },
+    { name = "filquora-geometry", editable = "packages/geometry" },
+    { name = "pillow", specifier = "==13.0.0" },
 ]
 
 [[package]]

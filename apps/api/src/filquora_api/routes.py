@@ -297,7 +297,9 @@ def structural_page(
             raise Failure("NOT_FOUND", 404)
         if row.state != "DONE":
             raise Failure(
-                "ANALYSIS_UNAVAILABLE" if row.state in ("FAILED", "CANCELLED") else "ANALYSIS_PENDING",
+                "ANALYSIS_UNAVAILABLE"
+                if row.state in ("FAILED", "CANCELLED")
+                else "ANALYSIS_PENDING",
                 409,
             )
         if row.observation is None or row.damaged:
@@ -496,3 +498,51 @@ def verified_png(blob: bytes | None, digest: str | None, state: str) -> Response
         media_type="image/png",
         headers={"Cache-Control": "private, no-store", "ETag": f'"{digest}"'},
     )
+
+
+@router.post("/documents/{doc}/versions/{version}/ocr/resume", status_code=202)
+def resume_visual(request: Request, doc: UUID, version: UUID, principal: Upload) -> dict[str, Any]:
+    from filquora_ingestion.visual import resume
+
+    with service(request).db.tx(principal.tenant, lock=True) as c:
+        return resume(c, principal.tenant, doc, version)
+
+
+@router.get("/documents/{doc}/versions/{version}/ocr")
+def visual_status(
+    request: Request,
+    doc: UUID,
+    version: UUID,
+    principal: Read,
+    start: Annotated[int, Query(ge=0)] = 0,
+    region_offset: Annotated[int, Query(ge=0)] = 0,
+) -> dict[str, Any]:
+    from filquora_ingestion.visual import status
+
+    with service(request).db.tx(principal.tenant) as c:
+        return status(c, doc, version, start,region_offset)
+
+
+@router.get("/documents/{doc}/versions/{version}/ocr/attempts/{job}/evidence")
+def visual_evidence(
+    request: Request, doc: UUID, version: UUID, job: UUID, principal: Read
+) -> Response:
+    with service(request).db.tx(principal.tenant) as c:
+        row = run(
+            c,
+            """SELECT a.evidence,a.digest FROM fq.ocr_attempts a JOIN fq.versions v ON a.tenant=v.tenant AND a.version=v.id WHERE v.document=:d AND v.id=:v AND a.job=:j""",
+            d=doc,
+            v=version,
+            j=job,
+        ).first()
+        if row is None:
+            raise Failure("NOT_FOUND", 404)
+        if row.evidence is None:
+            raise Failure("OCR_UNAVAILABLE", 409)
+        if hashlib.sha256(row.evidence).hexdigest() != row.digest:
+            raise Failure("DERIVATIVE_INTEGRITY", 503)
+        return Response(
+            bytes(row.evidence),
+            media_type="application/zip",
+            headers={"Cache-Control": "private, no-store", "ETag": f'"{row.digest}"'},
+        )
